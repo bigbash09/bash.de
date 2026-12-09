@@ -145,7 +145,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
   const stations = {};
   const roofNodes = [];
-  new GLTFLoader().load('model.glb', gltf => {
+  new GLTFLoader().load('model.json', gltf => {
     const root = gltf.scene;
     const lights = [];
     root.traverse(o => {

@@ -12,6 +12,7 @@ lighting grid, openings and the corridor. Finishes and artwork are left out on p
 | `make_all.py` | Headless pipeline: build, save `.blend`, export `.glb`, render every camera. |
 | `output/rrb_gallery_structure.blend` | Blender 5.3 scene, organised in collections. |
 | `output/rrb_gallery_structure.glb` | Same scene as glTF 2.0 (Y-up, with lights and cameras) for VR, three.js, Unity or Unreal. |
+| `viewer/` | Browser viewer (three.js): orbit, walk mode, photo-matched camera stations, hide roof. `model.json` is the scene as glTF with the buffer embedded. Serve the folder with the renders beside it. |
 | `renders/` | Clay renders from camera stations matched to the reference photos (`CAM_xx_..._IMG55xx`). |
 
 ```bash
