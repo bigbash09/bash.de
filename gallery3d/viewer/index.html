@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery 3D structure</title>
+<meta name="claude:search" content="An interactive 3D viewer for a clay structural model of a university art gallery and its entry corridor. Orbit or walk through the white room with exposed bar joists, track lighting grid and spiral duct, jump to camera stations matched to site photos, hide the roof, and browse rendered views. Like an architectural walkthrough or digital twin preview.">
+<style>
+/*
+VOICE: quiet, exact, like gallery wall text: white cube, black type, nothing loud.
+IDEA: a gallery's printed floor guide: the model is the room, views are numbered stations.
+PICTURE: the live 3D model itself, filling the first screen.
+COLOUR and TYPE: white wall #f6f5f2, ink #141414, maple accent #c8a774; Archivo for labels and title.
+LAYOUT: thin title bar, full-bleed viewer, station chips under it, render strip as a native scroller.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#121212);--ink:light-dark(#141414,#ecebe7);--mute:light-dark(#5d5b57,#a4a29d);--line:light-dark(#dedbd4,#2b2a28);--chip:light-dark(#ffffff,#1c1c1b);--acc:#c8a774}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:18px max(4vw,16px) 12px}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+header p{margin:0;color:var(--mute);font-size:14px}
+.stage{position:relative;height:min(68vh,760px);min-height:360px;background:#d9d8d4;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#333;font-size:15px;background:#e9e8e4}
+.hud{position:absolute;left:12px;bottom:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.hud>*{pointer-events:auto}
+.tip{background:rgba(20,20,20,.72);color:#fff;font-size:13px;padding:6px 10px;border-radius:6px;max-width:100%}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hud button{background:rgba(255,255,255,.92);color:#141414;border-color:#bbb}
+.hud button[aria-pressed=true]{background:#141414;color:#fff}
+.views{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px);scroll-snap-type:x proximity;border-bottom:1px solid var(--line)}
+.views button{flex:none;scroll-snap-align:start}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}
+h2{font-size:22px;margin:0 0 4px}
+.band>p{margin:0 0 16px;color:var(--mute);max-width:70ch}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{flex:none;margin:0;scroll-snap-align:start;width:min(78vw,520px)}
+.strip figure.p{width:min(44vw,250px)}
+.strip img{width:100%;display:block;border-radius:4px;background:#ddd}
+.strip figcaption{font-size:13px;color:var(--mute);padding-top:6px}
+.nav{display:flex;gap:8px;margin-top:10px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 28px;margin:0}
+dt{font-size:13px;color:var(--mute)}dd{margin:0;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.stage{height:58vh}.tip{display:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <h1>Gallery structure model, pass 1</h1>
+  <p>Clay massing of the room, exposed ceiling, track grid and entry corridor. Dimensions are estimates from photos.</p>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="c" aria-label="3D model of the gallery"></canvas>
+  <div id="load">Loading model…</div>
+  <div class="hud">
+    <button id="mode" aria-pressed="false">Walk mode</button>
+    <button id="roof" aria-pressed="false">Hide roof</button>
+    <span class="tip" id="tip">Drag to orbit, scroll to zoom, right-drag to pan</span>
+  </div>
+</main>
+
+<nav class="views" id="views" aria-label="Camera stations"></nav>
+
+<section class="band">
+  <h2>Rendered views</h2>
+  <p>Clay renders from camera stations placed to match the reference photos. The IMG number is the photo each one is matched to.</p>
+  <div class="strip" id="strip"></div>
+  <div class="nav"><button id="prev">Previous</button><button id="next">Next</button></div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--line)">
+  <h2>Key dimensions (estimated)</h2>
+  <p>Read from photos, using doors, windows and ceiling and floor tiles as scale. A few tape measurements will calibrate the model.</p>
+  <dl>
+    <div><dt>Gallery, inside</dt><dd>21.0 × 12.0 m</dd></div>
+    <div><dt>Underside of joists / deck</dt><dd>4.45 / 5.08 m</dd></div>
+    <div><dt>Track rails</dt><dd>4.02 m</dd></div>
+    <div><dt>Windows</dt><dd>0.82 × 1.40 m, sill 0.95 m</dd></div>
+    <div><dt>Exit doors</dt><dd>1.00 × 2.20 m</dd></div>
+    <div><dt>Entry opening</dt><dd>1.40 × 2.18 m</dd></div>
+    <div><dt>Corridor width / ceiling</dt><dd>2.70 / 2.74 m</dd></div>
+    <div><dt>Spiral duct</dt><dd>Ø 0.72 m at 3.85 m</dd></div>
+  </dl>
+</section>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+{
+  const VIEWS = [
+    ['CAM_01', 'Corridor entry', 'IMG 5541'], ['CAM_02', 'Corridor long', 'IMG 5536'],
+    ['CAM_03', 'Corridor TV wall', 'IMG 5538'], ['CAM_04', 'Window wall', 'IMG 5519'],
+    ['CAM_05', 'Ceiling grid', 'IMG 5520'], ['CAM_06', 'West corner', 'IMG 5527'],
+    ['CAM_07', 'South wall, east', 'IMG 5522'], ['CAM_08', 'Reception and entry', 'IMG 5532'],
+    ['CAM_09', 'Partition', 'IMG 5530'], ['CAM_10', 'Ceiling corner', 'IMG 5526'],
+    ['CAM_11', 'Axon cutaway', 'no photo'], ['CAM_12', 'Plan', 'no photo'],
+  ];
+  const PORTRAIT = ['CAM_01', 'CAM_02', 'CAM_03', 'CAM_08', 'CAM_09', 'CAM_10'];
+  const RENDERS = {
+    CAM_01: 'CAM_01_Corridor_Entry_IMG5541', CAM_02: 'CAM_02_Corridor_Long_IMG5536', CAM_03: 'CAM_03_Corridor_TVwall_IMG5538',
+    CAM_04: 'CAM_04_Gallery_WindowWall_IMG5519', CAM_05: 'CAM_05_Ceiling_Grid_IMG5520', CAM_06: 'CAM_06_West_Corner_IMG5527',
+    CAM_07: 'CAM_07_South_Wall_East_IMG5522', CAM_08: 'CAM_08_Reception_Entry_IMG5532', CAM_09: 'CAM_09_Partition_IMG5530',
+    CAM_10: 'CAM_10_Ceiling_Corner_IMG5526', CAM_11: 'CAM_11_Axon_Cutaway', CAM_12: 'CAM_12_Plan_Ortho',
+  };
+  const ROOF = ['Roof_Slab_Above_Deck', 'Metal_Deck', 'Insulation_Tubes', 'Bar_Joists', 'Sprinkler_Pipes', 'Ledger_Angles',
+    'Girder_NS', 'Ceiling_Tiles', 'Ceiling_TBar_Grid', 'Downlight_Trims', 'Downlight_Lenses', 'Ceiling_Sprinklers', 'Exterior_Ground', 'Exterior_Building_Across_Plaza'];
+
+  const strip = document.getElementById('strip');
+  strip.innerHTML = VIEWS.map(([k, label, ref]) =>
+    `<figure class="${PORTRAIT.includes(k) ? 'p' : ''}"><img loading="lazy" src="renders/${RENDERS[k]}.jpg" alt="${label} render"><figcaption>${label} · ${ref}</figcaption></figure>`).join('');
+  const step = d => { const f = strip.querySelector('figure'); strip.scrollBy({ left: d * (f.offsetWidth + 14), behavior: 'smooth' }); };
+  document.getElementById('prev').onclick = () => step(-1);
+  document.getElementById('next').onclick = () => step(1);
+  strip.tabIndex = 0;
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+  const stage = document.getElementById('stage');
+  const canvas = document.getElementById('c');
+  const loadEl = document.getElementById('load');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.8;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xb9c7dc);
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.45;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8170, 0.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-6, 14, 9); scene.add(sun);
+
+  const cam = new THREE.PerspectiveCamera(60, 1, 0.05, 300);
+  cam.position.set(4, 1.6, -3);
+  const orbit = new OrbitControls(cam, canvas);
+  orbit.target.set(10.5, 1.8, -6);
+  orbit.enableDamping = true;
+
+  const stations = {};
+  const roofNodes = [];
+  new GLTFLoader().load('model.glb', gltf => {
+    const root = gltf.scene;
+    const lights = [];
+    root.traverse(o => {
+      if (o.isLight) lights.push(o);
+      if (o.isMesh) {
+        const m = o.material;
+        if (m.name === 'Glass') { m.transmission = 0; m.transparent = true; m.opacity = 0.22; m.color.set(0xd4e6f7); m.depthWrite = false; }
+        if (m.name === 'Mirror') { m.roughness = 0.05; }
+      }
+      if (ROOF.includes(o.name)) roofNodes.push(o);
+      if (o.isCamera || /^CAM_\d\d/.test(o.name)) {
+        const key = (o.name.match(/^CAM_\d\d/) || [o.parent && (o.parent.name.match(/^CAM_\d\d/) || [])[0]])[0];
+        if (key && o.isCamera) stations[key] = o;
+      }
+    });
+    lights.forEach(l => l.parent.remove(l));
+    scene.add(root);
+    root.updateMatrixWorld(true);
+    loadEl.remove();
+    goTo('CAM_04');
+  }, e => {
+    const mb = (e.loaded / 1048576).toFixed(1);
+    loadEl.textContent = e.total ? `Loading model… ${Math.round(100 * e.loaded / e.total)}% (${mb} MB)` : `Loading model… ${mb} MB`;
+  }, () => { loadEl.textContent = 'The model could not be loaded.'; });
+
+  const views = document.getElementById('views');
+  views.innerHTML = VIEWS.map(([k, label]) => `<button data-k="${k}" aria-pressed="false">${label}</button>`).join('');
+  views.addEventListener('click', e => { const b = e.target.closest('button'); if (b) goTo(b.dataset.k); });
+
+  function goTo(k) {
+    const c = stations[k];
+    if (!c) return;
+    views.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    const p = new THREE.Vector3(), d = new THREE.Vector3();
+    c.getWorldPosition(p); c.getWorldDirection(d);
+    const aerial = k === 'CAM_11' || k === 'CAM_12';
+    setRoof(aerial);
+    if (k === 'CAM_12') { p.set(10.5, 34, -2.85); d.set(0, -1, -0.0001); }
+    setWalk(false);
+    cam.position.copy(p);
+    const dist = aerial ? 25 : 3;
+    orbit.target.copy(p).addScaledVector(d, dist);
+    orbit.update();
+  }
+
+  const roofBtn = document.getElementById('roof');
+  function setRoof(hide) { roofNodes.forEach(n => n.visible = !hide); roofBtn.setAttribute('aria-pressed', hide); roofBtn.textContent = hide ? 'Show roof' : 'Hide roof'; }
+  roofBtn.onclick = () => setRoof(roofBtn.getAttribute('aria-pressed') !== 'true');
+
+  // Walk mode: drag to look, WASD / arrows to move at eye height 1.6 m
+  const modeBtn = document.getElementById('mode');
+  const tip = document.getElementById('tip');
+  let walk = false, yaw = 0, pitch = 0;
+  const keys = new Set();
+  function setWalk(on) {
+    walk = on; orbit.enabled = !on;
+    modeBtn.setAttribute('aria-pressed', on); modeBtn.textContent = on ? 'Orbit mode' : 'Walk mode';
+    tip.textContent = on ? 'Drag to look, W A S D or arrow keys to walk' : 'Drag to orbit, scroll to zoom, right-drag to pan';
+    if (on) {
+      cam.position.y = 1.6;
+      const d = new THREE.Vector3(); cam.getWorldDirection(d);
+      yaw = Math.atan2(-d.x, -d.z); pitch = 0;
+      canvas.focus();
+    }
+  }
+  modeBtn.onclick = () => setWalk(!walk);
+  canvas.tabIndex = 0;
+  let drag = null;
+  canvas.addEventListener('pointerdown', e => { if (walk) { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); } });
+  canvas.addEventListener('pointermove', e => {
+    if (!walk || !drag) return;
+    yaw += (e.clientX - drag[0]) * 0.004; pitch += (e.clientY - drag[1]) * 0.004;
+    pitch = Math.max(-1.3, Math.min(1.3, pitch)); drag = [e.clientX, e.clientY];
+  });
+  canvas.addEventListener('pointerup', () => drag = null);
+  addEventListener('keydown', e => { if (walk && /^(Key[WASD]|Arrow)/.test(e.code)) { keys.add(e.code); e.preventDefault(); } });
+  addEventListener('keyup', e => keys.delete(e.code));
+
+  const clock = new THREE.Clock();
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(resize); ro.observe(stage);
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (walk) {
+      cam.rotation.set(pitch, yaw, 0, 'YXZ');
+      const f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), r = new THREE.Vector3(-f.z, 0, f.x);
+      const v = new THREE.Vector3();
+      if (keys.has('KeyW') || keys.has('ArrowUp')) v.add(f);
+      if (keys.has('KeyS') || keys.has('ArrowDown')) v.sub(f);
+      if (keys.has('KeyD') || keys.has('ArrowRight')) v.add(r);
+      if (keys.has('KeyA') || keys.has('ArrowLeft')) v.sub(r);
+      if (v.lengthSq()) cam.position.addScaledVector(v.normalize(), 2.2 * dt);
+    } else orbit.update();
+    renderer.render(scene, cam);
+  });
+}
+</script>
+</body>
+</html>
