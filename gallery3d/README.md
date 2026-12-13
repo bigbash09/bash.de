@@ -13,6 +13,7 @@ lighting grid, openings and the corridor. Finishes and artwork are left out on p
 | `output/rrb_gallery_structure.blend` | Blender 5.3 scene, organised in collections. |
 | `output/rrb_gallery_structure.glb` | Same scene as glTF 2.0 (Y-up, with lights and cameras) for VR, three.js, Unity or Unreal. |
 | `viewer/` | Browser viewer (three.js): orbit, walk mode, photo-matched camera stations, hide roof. `model.json` is the scene as glTF with the buffer embedded. Serve the folder with the renders beside it. |
+| `plan/floor_plan.{png,pdf,svg}` | Dimensioned floor plan drawn from the same parameters (`make_plan.py`), for marking up corrections. |
 | `renders/` | Clay renders from camera stations matched to the reference photos (`CAM_xx_..._IMG55xx`). |
 
 ```bash
