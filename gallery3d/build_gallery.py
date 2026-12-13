@@ -363,12 +363,13 @@ def build_openings():
         f = 0.05
         frames.box(a, fy0, z0, a + f, fy1, z1)
         frames.box(b - f, fy0, z0, b, fy1, z1)
-        frames.box(a, fy0, z0, b, fy1, z0 + 0.07)
-        frames.box(a, fy0, z1 - f, b, fy1, z1)
-        frames.box(x - 0.016, fy0 + 0.01, z0, x + 0.016, fy1 - 0.01, z1)        # centre mullion
+        frames.box(a + f, fy0, z0, b - f, fy1, z0 + 0.07)                       # (no coincident faces:
+        frames.box(a + f, fy0, z1 - f, b - f, fy1, z1)                          #  pieces butt, not overlap)
+        frames.box(x - 0.016, fy0 + 0.01, z0 + 0.07, x + 0.016, fy1 - 0.01, z1 - f)   # centre mullion
         for k in (1, 2):                                                         # 2 x 3 lites
             zz = z0 + 0.07 + (z1 - z0 - 0.12) * k / 3
-            frames.box(a, fy0 + 0.015, zz - 0.012, b, fy1 - 0.015, zz + 0.012)
+            frames.box(a + f, fy0 + 0.015, zz - 0.012, x - 0.016, fy1 - 0.015, zz + 0.012)
+            frames.box(x + 0.016, fy0 + 0.015, zz - 0.012, b - f, fy1 - 0.015, zz + 0.012)
         glass.box(a + f, D + 0.218, z0 + 0.07, b - f, D + 0.222, z1 - f)
         # interior stool + apron, as in the photos
         sills.box(a - 0.07, D - 0.05, z0 - 0.035, b + 0.07, D + 0.19, z0)
@@ -384,7 +385,7 @@ def build_openings():
         jf = 0.05
         dfr.box(a, D + 0.12, 0, a + jf, D + 0.30, dh)
         dfr.box(b - jf, D + 0.12, 0, b, D + 0.30, dh)
-        dfr.box(a, D + 0.12, dh - jf, b, D + 0.30, dh)
+        dfr.box(a + jf, D + 0.12, dh - jf, b - jf, D + 0.30, dh)
         la, lb, lt = a + jf + 0.003, b - jf - 0.003, dh - jf - 0.003
         ly0, ly1 = D + 0.20, D + 0.245
         st, tr, br = 0.085, 0.09, 0.14
@@ -793,14 +794,14 @@ def build_corridor():
         y = yN
         while y >= ry0 - 1e-6:
             if y <= ry1 + 1e-6:
-                grid.box(rx0, y - 0.012, hC, rx1, y + 0.012, hC + 0.035)
+                grid.box(rx0, y - 0.012, hC - 0.001, rx1, y + 0.012, hC + 0.034)    # offset: no z-fight at crossings
             y -= ct
         for xx in (rx0, rx1):
             grid.box(xx - 0.02, ry0, hC - 0.002, xx + 0.02, ry1, hC + 0.02)
         for yy in (ry0, ry1):
             if ry1 == yS and yy == yS:
                 continue                       # shared edge with the corridor rectangle: trimmed once
-            grid.box(rx0, yy - 0.02, hC - 0.002, rx1, yy + 0.02, hC + 0.02)
+            grid.box(rx0, yy - 0.02, hC - 0.003, rx1, yy + 0.02, hC + 0.019)
 
     LIGHT_SPECS_CORR.clear()
     lights_xy = [(x, yN - 0.95) for x in [x0 + 0.9 + 1.83 * i for i in range(7)] if x < xE - 0.5]
@@ -825,9 +826,9 @@ def build_corridor():
     jf = 0.05
     for xa in (ex0, ex1 - jf):
         fr.box(xa, -Ti - 0.015, 0, xa + jf, 0.015, eh)
-    fr.box(ex0, -Ti - 0.015, eh - jf, ex1, 0.015, eh)
-    fr.box(ex0 - 0.03, -Ti - 0.016, 0, ex0, -Ti, eh + 0.03)                     # casing faces
-    fr.box(ex1, -Ti - 0.016, 0, ex1 + 0.03, -Ti, eh + 0.03)
+    fr.box(ex0 + jf, -Ti - 0.015, eh - jf, ex1 - jf, 0.015, eh)
+    fr.box(ex0 - 0.03, -Ti - 0.016, 0, ex0, -Ti, eh)                            # casing faces
+    fr.box(ex1, -Ti - 0.016, 0, ex1 + 0.03, -Ti, eh)
     fr.box(ex0 - 0.03, -Ti - 0.016, eh, ex1 + 0.03, -Ti, eh + 0.03)
     fr.box(ex0, -Ti - 0.03, 0, ex1, 0.03, 0.012)                                 # saddle
     lw, lt = (ex1 - ex0) - 2 * jf - 0.006, 0.045
@@ -851,7 +852,7 @@ def build_corridor():
     oa, ob = office[0] - office[1] / 2, office[0] + office[1] / 2
     for xa in (oa, ob - jf):
         ofr.box(xa, yS - 0.165, 0, xa + jf, yS + 0.015, office[3])
-    ofr.box(oa, yS - 0.165, office[3] - jf, ob, yS + 0.015, office[3])
+    ofr.box(oa + jf, yS - 0.165, office[3] - jf, ob - jf, yS + 0.015, office[3])
     ol.box(oa + jf, yS - 0.10, 0.01, ob - jf, yS - 0.055, office[3] - jf)
     og.box(oa + 0.20, yS - 0.054, 1.05, oa + 0.30, yS - 0.052, 1.85)
 
