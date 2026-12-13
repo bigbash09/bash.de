@@ -1,8 +1,10 @@
 """
 Build the gallery, save .blend + .glb, and render the camera stations.
 
-    python make_all.py                 # build + export + render all cameras
+    python make_all.py                 # surfaced build + Unity package + colour renders
+    python make_all.py --clay          # structure-only clay build (output/, renders/)
     python make_all.py --no-render     # build + export only
+    python make_all.py --no-zip        # skip zipping the Unity package
     python make_all.py --cams 01 04    # render only cameras whose name contains these
     python make_all.py --preview       # fast low-sample renders
 
@@ -21,6 +23,8 @@ import build_gallery  # noqa: E402
 
 OUT = os.path.join(HERE, 'output')
 REN = os.path.join(HERE, 'renders')
+REN_COLOR = os.path.join(HERE, 'renders_color')
+EXPOSURE_COLOR = 0.35
 
 
 def args():
@@ -30,7 +34,8 @@ def args():
         i = a.index('--cams') + 1
         while i < len(a) and not a[i].startswith('--'):
             cams.append(a[i]); i += 1
-    return dict(render='--no-render' not in a, preview='--preview' in a, cams=cams)
+    return dict(render='--no-render' not in a, preview='--preview' in a, cams=cams,
+                clay='--clay' in a, zip='--no-zip' not in a)
 
 
 def render_setup(scn, preview):
@@ -68,8 +73,14 @@ def main():
     o = args()
     t0 = time.time()
     scn = build_gallery.build()
+    ren = REN
+    lights = probes = None
+    if not o['clay']:
+        import materials
+        lights, probes = materials.apply()
+        ren = REN_COLOR
     os.makedirs(OUT, exist_ok=True)
-    os.makedirs(REN, exist_ok=True)
+    os.makedirs(ren, exist_ok=True)
     render_setup(scn, o['preview'])
 
     nverts = sum(len(ob.data.vertices) for ob in bpy.data.objects if ob.type == 'MESH')
@@ -77,15 +88,21 @@ def main():
     nlights = sum(1 for ob in bpy.data.objects if ob.type == 'LIGHT')
     print(f"built in {time.time() - t0:.1f}s: {nverts} verts, {nfaces} faces, {nlights} lights")
 
-    blend = os.path.join(OUT, 'rrb_gallery_structure.blend')
-    bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True)
-    glb = os.path.join(OUT, 'rrb_gallery_structure.glb')
-    bpy.ops.export_scene.gltf(filepath=glb, export_format='GLB', export_lights=True,
-                              export_cameras=True, export_apply=True, export_yup=True)
-    print('saved', blend, 'and', glb)
+    if o['clay']:
+        blend = os.path.join(OUT, 'rrb_gallery_structure.blend')
+        bpy.context.preferences.filepaths.save_version = 0
+        bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True)
+        glb = os.path.join(OUT, 'rrb_gallery_structure.glb')
+        bpy.ops.export_scene.gltf(filepath=glb, export_format='GLB', export_lights=True,
+                                  export_cameras=True, export_apply=True, export_yup=True)
+        print('saved', blend, 'and', glb)
+    else:
+        import export_unity
+        root = export_unity.export(lights, probes)
+        print('Unity package written to', root, flush=True)
 
     if not o['render']:
+        finish(o, ren)
         return
     long_side, short_side = (960, 540) if o['preview'] else (1440, 810)
     for ob in sorted([ob for ob in bpy.data.objects if ob.type == 'CAMERA'], key=lambda b: b.name):
@@ -101,13 +118,27 @@ def main():
         bg = scn.world.node_tree.nodes['Background']
         bg.inputs['Color'].default_value = (0.8, 0.8, 0.8, 1) if aerial else (0.42, 0.56, 0.82, 1)
         bg.inputs['Strength'].default_value = 0.9 if aerial else 1.2
-        scn.view_settings.exposure = -0.9 if aerial else 0.2
+        if o['clay']:
+            scn.view_settings.exposure = -0.9 if aerial else 0.2
+        else:
+            scn.view_settings.exposure = -0.6 if aerial else EXPOSURE_COLOR
         scn.camera = ob
-        scn.render.filepath = os.path.join(REN, ob.name + '.jpg')
+        scn.render.filepath = os.path.join(ren, ob.name + '.jpg')
         t = time.time()
         bpy.ops.render.render(write_still=True)
         print(f"rendered {ob.name} in {time.time() - t:.0f}s", flush=True)
         set_hidden(['G_Ceiling_Structure', 'C_Ceiling', 'Context', 'G_Track_Lighting', 'G_HVAC', 'Lights'], False)
+    finish(o, ren)
+
+
+def finish(o, ren):
+    if o['clay']:
+        return
+    import export_unity
+    export_unity.add_renders(ren)
+    if o['zip']:
+        z = export_unity.zip_package()
+        print('zipped', z, f'{os.path.getsize(z) / 1e6:.1f} MB', flush=True)
 
 
 if __name__ == '__main__':
