@@ -391,14 +391,15 @@ def build_openings():
         st, tr, br = 0.085, 0.09, 0.14
         dleaf.box(la, ly0, 0.01, la + st, ly1, lt)
         dleaf.box(lb - st, ly0, 0.01, lb, ly1, lt)
-        dleaf.box(la, ly0, lt - tr, lb, ly1, lt)
-        dleaf.box(la, ly0, 0.01, lb, ly1, 0.01 + br)
+        dleaf.box(la + st, ly0, lt - tr, lb - st, ly1, lt)                      # rails butt the stiles
+        dleaf.box(la + st, ly0, 0.01, lb - st, ly1, 0.01 + br)
         ga, gb, gz0, gz1 = la + st, lb - st, 0.01 + br, lt - tr
         mx = (ga + gb) / 2
         dleaf.box(mx - 0.012, ly0 + 0.012, gz0, mx + 0.012, ly1 - 0.012, gz1)   # 2 x 4 lites
         for k in (1, 2, 3):
             zz = gz0 + (gz1 - gz0) * k / 4
-            dleaf.box(ga, ly0 + 0.012, zz - 0.011, gb, ly1 - 0.012, zz + 0.011)
+            dleaf.box(ga, ly0 + 0.012, zz - 0.011, mx - 0.012, ly1 - 0.012, zz + 0.011)
+            dleaf.box(mx + 0.012, ly0 + 0.012, zz - 0.011, gb, ly1 - 0.012, zz + 0.011)
         dglass.box(ga, D + 0.2205, gz0, gb, D + 0.2245, gz1)
         # panic bar + closer, interior face
         hw.box(la + 0.05, ly0 - 0.075, 0.98, lb - 0.04, ly0 - 0.045, 1.04)
