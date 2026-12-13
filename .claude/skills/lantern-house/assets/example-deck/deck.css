@@ -74,3 +74,9 @@ th{font-weight:700;}
 @keyframes pop{from{opacity:0;transform:scale(0.85);}to{opacity:1;transform:scale(1);}}
 .in{animation:rise 500ms ease-out both;animation-delay:calc(var(--i,0) * 120ms);}
 .pop{animation:pop 400ms ease-out both;animation-delay:calc(var(--i,0) * 250ms + 300ms);}
+
+/* rendered panels */
+.frame img.shot{position:absolute;left:0;top:0;width:446px;height:792px;object-fit:cover;}
+.bubble.tail::after{content:"";position:absolute;bottom:-18px;left:var(--tx,40px);border-style:solid;border-width:20px 11px 0 11px;border-color:#fbf6ec transparent transparent transparent;}
+.bubble.whisper.tail::after{border-color:#5b3f78 transparent transparent transparent;}
+.dots{position:absolute;width:14px;height:14px;border-radius:7px;background:#fbf6ec;border:3px dashed #5b3f78;box-sizing:border-box;}

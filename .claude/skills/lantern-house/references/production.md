@@ -9,8 +9,28 @@
     character sheets. Previews: `z_image` (~0.15).
   - Video: Seedance 2.5 (720p ≈ 7 credits/second) for key acting shots; MAGI-2
     (~15 credits per 6 s clip at 1080p) for the rest.
-  - Upload a character sheet with `media_upload` → curl PUT → `media_confirm`,
-    then pass its media ID in `medias` with the model's reference role.
+  - Upload a character sheet with `media_upload` → curl PUT (send headers
+    `Content-Type` and `If-None-Match: *`) → `media_confirm`, then pass its media
+    ID in `medias` with role `image_references`. The cloud environment must allow
+    `upload.higgsfield.ai` (added December 2026). Media IDs expire with the account
+    library, so re-upload from `assets/characters/` if one stops working.
+  - Uploaded December 2026: Kareem sheet `134fbc30-50c9-406e-8489-297a34cd901f`,
+    Rayan sheet `089ec093-e2d0-431b-84b6-672f7e83f698`, Jiddo sheet
+    `f7ebb676-d3d8-4ca2-b629-c87be9bed900`, Whisper sheet
+    `6f45d356-f36f-4a05-8f68-755b6bc8a951`.
+  - **Method that worked for episode 1:** generate panel 1 (the establishing wide)
+    alone, check it, then generate every other panel in one batch with panel 1's
+    job ID as the first reference ("same courtyard, car, light and style as the
+    first attached image") plus only the sheets of the characters in that shot.
+    The set, props and light stayed consistent across all 7 panels first time.
+    `nano_banana_2` runs as nano_banana_flash at 1k (768x1376), 1.5 credits each.
+- **Animating an episode (lesson from episode 1):** never animate each panel on its
+  own (that gives a slideshow of hard cuts). Make one MAGI-2 clip per link, panel N
+  as `start_image` and panel N+1 as `end_image`, describing the action in between
+  and the camera move; the clips then join seamlessly. MAGI-2 minimum is 4 s
+  (about 10 credits), so 7 panels make a ~25 s story: plan the Standard tier.
+  No speech bubbles in the video. Epidemic Sound downloads need the host
+  `pdn.epidemicsound.com` allowed in the environment.
 - **Gemini TTS** (`gemini-2.5-flash-preview-tts`, free tier, network secret on
   generativelanguage.googleapis.com, header `x-goog-api-key`): English narration.
   Voices tested: Algieba (warm), Charon (deep), Sadaltager (teacherly). Ask the

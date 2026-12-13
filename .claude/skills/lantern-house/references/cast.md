@@ -3,7 +3,8 @@
 Canonical looks come from the user's approved character turnaround sheets
 (front, side, back, top, bottom, close-up, MS, MLS on a beige studio background,
 December 2026). Every image prompt names these exact details and attaches the
-sheet. Complexions are warm midtone to deep brown. Style: stylised 3D feature
+sheet. The sheets themselves are in `assets/characters/` (Kareem, Rayan, Jiddo:
+turnaround sheet plus a front view; Salma: front view; the Whisper: sheet). Complexions are warm midtone to deep brown. Style: stylised 3D feature
 animation, big expressive eyes, soft global illumination.
 
 ## Core family
@@ -12,7 +13,8 @@ animation, big expressive eyes, soft global illumination.
 - **Look:** white ankle-length thobe (jalabiya) with a stand collar and small
   buttons; white knitted kufi cap with a thin gold band; cream shawl draped over
   both shoulders with a gold embroidered border; gold-trimmed cuffs; wooden
-  prayer-bead bracelet; white socks and brown leather sandals; short white beard
+  prayer-bead bracelet; white socks and brown leather sandals (the turnaround sheet
+  has socks; the single front view does not: socks are canon); short white beard
   and moustache, white side hair, large ears, warm smile lines.
 - **Personality:** patient, funny, wise. Opens with "Come, my son, let me tell
   you something…". Hosts Seerah Nights on the rooftop.
@@ -26,9 +28,12 @@ animation, big expressive eyes, soft global illumination.
   the mistakes and does the growing. Calls Rayan "my boy"; Rayan calls him "Baba".
 
 ### Salma, 35: the heart (mother)
-- **Look:** dusty-rose hijab over a white under-scarf; long sage-green abaya with
-  gold embroidered bands at the cuffs; thin gold bangle; cream flat shoes; soft
-  round face, brown eyes.
+- **Look (updated December 2026, user-approved):** rust/terracotta hijab wrapped
+  under the chin; ankle-length kaftan in a blue, burnt-orange and mustard African
+  wax print with a centre placket and patterned hem and cuffs; stacked gold bangles
+  on both wrists; navy slide sandals; soft round face, brown eyes. Reference:
+  `assets/characters/salma-front.webp`. (The earlier dusty-rose hijab and sage
+  abaya look is retired.) Needs a full turnaround sheet before her first episode.
 - **Personality:** warm and sharp, the quiet conscience of the home. Often has
   the line that carries the lesson in dialogue.
 
@@ -47,6 +52,13 @@ animation, big expressive eyes, soft global illumination.
   Comic, never scary, never horned, never a demon. He loses and dissolves into
   smoke the moment the right choice is made. Never inside the masjid.
 - **Speech bubbles:** violet bubble, italic text.
+
+## Designed but not yet assigned
+- **Elder with a cane** (`assets/characters/elder-unassigned-front.webp`): elderly
+  man, cream kaftan with mint-green geometric embroidery on the chest, matching
+  embroidered cap, short white beard, wooden prayer beads at the neck, wooden
+  cane, brown sandals. The user has not said who he is (the imam? Uncle Sadiq?
+  someone else?). Ask before using him.
 
 ## Neighbourhood (introduce gradually, one at a time)
 
