@@ -1,4 +1,4 @@
-# Rebecca Randall Bryan Art Gallery: 3D structure model (pass 1)
+# Rebecca Randall Bryan Art Gallery: 3D structure model (pass 2)
 
 A clay massing model of the gallery and its entry corridor, built from the site photos.
 This pass covers **structure only**: size, alignment, placement, the exposed ceiling, the
@@ -46,14 +46,19 @@ Origin: inside south-west corner of the gallery, at floor level. Units are meter
 - Reception counter: L-shaped, top at 1.0 m, with open brochure shelves facing the entry.
 - Fixtures kept for scale: TVs, the pendant dish, EXIT signs, strobes and pull stations, security domes.
 
-**Corridor and lobby stub**
+**Corridor and lobby** (pass 2: moved to the east side, per the marked-up plan)
+- The corridor runs north-south along the gallery's east wall (X 21.2 to 23.9) and ends in a wall at Y 4.02.
+  The gallery entry E is in the east wall at Y 2.50 to 3.90, beside reception.
+- The corridor is built in its own local frame and rotated onto the east side by `place_corridor()`:
+  world (x, y) = (GAL_W - y_local, x_local - CORR_SHIFT).
 - Blue corridor, 2.70 m wide, with a 2.74 m drop ceiling: 2'x2' lay-in tiles, T-bar grid, recessed downlights in a row near the gallery wall,
   sprinklers and a dome camera.
 - 12" vinyl tile floor and dark rubber cove base.
 - Gallery entry: 1.40 m opening with a hollow-metal frame. The single leaf stands open 90 degrees into the corridor, against the end wall.
   It has a push bar, vertical rod, closer and kick plate.
-- Logo wall opposite, with an office door near the end. Mirror on the end wall. Bulkhead soffit at the corridor mouth.
-- A short white-walled lobby stub where the corridor meets the main hallway.
+- Logo wall opposite (east side), with the office door OD at Y 3.2. Mirror on the end wall. Bulkhead soffit at the corridor mouth (Y -0.4 to 0).
+- TV on the wall south of the gallery corner (X 21.2, Y -1.5 to 0).
+- Lobby south-east of the gallery: X 21.2 to 27.5, Y -5.5 to -0.15, with a white north wall and bulletin board. Its south and east walls are assumed.
 
 **Context**: plaza ground outside the windows and a simple building mass across it, so the windows read correctly.
 
@@ -84,7 +89,8 @@ Known open questions:
 - The photos disagree about which jamb of the entry door is hinged: from the corridor (IMG_5541) it looks east, from inside (IMG_5532) it looks west.
   The model follows the corridor photo.
 - The exact track grid layout is simplified. Tracks were placed to match the density in the photos, not fixture by fixture.
-- The east wall, and the corridor west of the TV, are inferred because no photo covers them directly.
+- The lobby's south and east extent follows the marked-up plan. No photo covers it.
+- The bulkhead sits at the corridor mouth. The markup showed it about 1.6 m further south; this needs confirming.
 
 ## Next passes
 

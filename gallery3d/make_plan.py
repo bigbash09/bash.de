@@ -18,7 +18,7 @@ import bpy  # noqa: E402,F401  (makes bmesh importable outside Blender)
 from build_gallery import P, CAMERAS  # noqa: E402
 
 S = 52.0                       # pixels per metre
-XMIN, XMAX = -2.4, 23.6
+XMIN, XMAX = -2.4, 29.2
 YMIN, YMAX = -8.9, 15.0
 W_PX, H_PX = (XMAX - XMIN) * S, (YMAX - YMIN) * S
 
@@ -32,7 +32,19 @@ def X(x): return (x - XMIN) * S
 def Y(y): return (YMAX - y) * S
 
 
+# The corridor block is drawn in its own local frame (the frame build_corridor()
+# uses) and rotated onto the east side of the gallery, exactly as the model is.
+TF = [False]
+
+
+def T(x, y):
+    if TF[0]:
+        return P['GAL_W'] - y, x - P['CORR_SHIFT']
+    return x, y
+
+
 def rect(x0, y0, x1, y1, fill='none', stroke='none', sw=1, dash=None, extra=''):
+    x0, y0 = T(x0, y0); x1, y1 = T(x1, y1)
     x0, x1 = sorted((x0, x1)); y0, y1 = sorted((y0, y1))
     d = f' stroke-dasharray="{dash}"' if dash else ''
     out.append(f'<rect x="{X(x0):.1f}" y="{Y(y1):.1f}" width="{(x1-x0)*S:.1f}" height="{(y1-y0)*S:.1f}" '
@@ -40,6 +52,7 @@ def rect(x0, y0, x1, y1, fill='none', stroke='none', sw=1, dash=None, extra=''):
 
 
 def line(x0, y0, x1, y1, stroke, sw=1, dash=None, extra=''):
+    x0, y0 = T(x0, y0); x1, y1 = T(x1, y1)
     d = f' stroke-dasharray="{dash}"' if dash else ''
     out.append(f'<line x1="{X(x0):.1f}" y1="{Y(y0):.1f}" x2="{X(x1):.1f}" y2="{Y(y1):.1f}" '
                f'stroke="{stroke}" stroke-width="{sw}"{d} {extra}/>')
@@ -56,6 +69,8 @@ def text(x, y, s, size=12, anchor='middle', fill=None, weight=400, rot=0, px=Fal
 
 def arc(cx, cy, r, a0, a1, stroke, sw=1, dash='5 4'):
     """quarter-style arc in model coords, angles in degrees (CCW from +X)."""
+    if TF[0]:
+        cx, cy = T(cx, cy); a0 += 90; a1 += 90
     p0 = (X(cx + r * math.cos(math.radians(a0))), Y(cy + r * math.sin(math.radians(a0))))
     p1 = (X(cx + r * math.cos(math.radians(a1))), Y(cy + r * math.sin(math.radians(a1))))
     sweep = 0 if a1 > a0 else 1           # SVG y is flipped
@@ -103,16 +118,18 @@ def dim_v(y0, y1, x, label=None, ext_from=None, size=11):
 def build_svg():
     W, D, Ti, Te = P['GAL_W'], P['GAL_D'], P['WALL_INT_T'], P['WALL_EXT_T']
     gx = P['GIRDER_X']
-    ex0, ex1 = P['ENTRY_X0'], P['ENTRY_X1']
+    ex0, ex1 = P['ENTRY_X0'], P['ENTRY_X1']                 # corridor-local
+    ey0, ey1 = ex0 - P['CORR_SHIFT'], ex1 - P['CORR_SHIFT']   # world, on the east wall
+    cxw = lambda x, y: T(x, y) if TF[0] else (P['GAL_W'] - y, x - P['CORR_SHIFT'])  # local -> world
     yN = -Ti
     yS = yN - P['CORR_W']
     xE, x0c, xL, yL = P['CORR_END_X'], P['CORR_X0'], P['LOGO_WALL_X0'], P['LOBBY_Y0']
     office_c, office_w = 19.42, 0.95
 
     # ---- 1 m reference grid -------------------------------------------------
-    for gxl in range(-2, 24):
+    for gxl in range(-2, 30):
         line(gxl, YMIN + 0.5, gxl, YMAX - 0.9, COL['grid5'] if gxl % 5 == 0 else COL['grid'], 0.8)
-        if gxl % 1 == 0 and -1 <= gxl <= 22:
+        if gxl % 1 == 0 and -1 <= gxl <= 28:
             text(gxl, YMAX - 0.45, f'{gxl}', 10, fill='#8d8a82')
     for gyl in range(-7, 14):
         line(XMIN + 0.6, gyl, XMAX - 0.3, gyl, COL['grid5'] if gyl % 5 == 0 else COL['grid'], 0.8)
@@ -121,9 +138,11 @@ def build_svg():
 
     # ---- floor fills ----------------------------------------------------------
     rect(0, 0, W, D, fill='#fbf7ee')                                     # maple
+    TF[0] = True
     rect(x0c, yS, xE, yN, fill='#f3f3f1')                                # VCT corridor
     rect(x0c, yL, xL - 0.15, yS, fill='#f3f3f1')
-    rect(ex0, -Ti, ex1, 0, fill='#fbf7ee')
+    TF[0] = False
+    rect(W, ey0, W + Ti, ey1, fill='#fbf7ee')                           # threshold
 
     # ---- overhead (dashed): joists, girder, duct, tracks, bulkhead, downlights
     y = P['JOIST_SPACING'] / 2
@@ -143,23 +162,26 @@ def build_svg():
               (15.6, ys_, 15.6, yn_), (5.4, 6.3, 15.6, 6.3)]
     for t in tracks:
         line(*t, COL['track'], 1.6, '1 3', extra='stroke-linecap="round"')
+    TF[0] = True
     rect(xL - 0.40, yS, xL, yN, stroke=COL['over'], sw=1, dash='7 4')         # bulkhead
+    TF[0] = False
     lights = [(x0c + 0.9 + 1.83 * i, yN - 0.95) for i in range(7) if x0c + 0.9 + 1.83 * i < xE - 0.5]
-    lights += [(x, yL + 1.6) for x in (x0c + 1.5, x0c + 3.9)] + [(x, -4.4) for x in (x0c + 1.5, x0c + 3.9)]
+    lights += [(x, y) for x in (x0c + 1.5, x0c + 3.9) for y in (yS - 1.0, yL + 1.0)]
+    lights = [cxw(*q) for q in lights]
     for lx, ly in lights:
         out.append(f'<circle cx="{X(lx):.1f}" cy="{Y(ly):.1f}" r="{0.115*S:.1f}" fill="none" stroke="{COL["over"]}" stroke-dasharray="3 2"/>')
     out.append(f'<circle cx="{X(gx-0.75):.1f}" cy="{Y(D-1.0):.1f}" r="{0.36*S:.1f}" fill="none" stroke="{COL["over"]}" stroke-dasharray="5 3"/>')
 
     # ---- walls (cut) ----------------------------------------------------------
     wf = COL['wall']
-    for a, b in segs(-Ti, W + Ti, [(ex0, ex1)]):
-        rect(a, -Ti, b, 0, fill=wf)
+    rect(-Ti, -Ti, W + Ti, 0, fill=wf)                                   # south wall, solid
     north_gaps = [(x - P['WIN_W'] / 2, x + P['WIN_W'] / 2) for x in P['WINDOWS']]
     north_gaps += [(x - P['DOOR_W'] / 2, x + P['DOOR_W'] / 2) for x in P['EXIT_DOORS']]
     for a, b in segs(-Ti, W + Ti, north_gaps):
         rect(a, D, b, D + Te, fill=wf)
     rect(-Ti, -Ti, 0, D + Te, fill=wf)
-    rect(W, -Ti, W + Ti, D + Te, fill=wf)
+    for a, b in segs(-Ti, D + Te, [(ey0, ey1)]):                         # east wall, entry E
+        rect(W, a, W + Ti, b, fill=wf)
     for p in ((gx - 0.3, D - 0.3, gx + 0.3, D), (gx - 0.3, 0, gx + 0.3, 0.3), (W - 0.45, D - 0.4, W, D)):
         rect(*p, fill=wf)
     # windows: jamb lines, frame/glass lines, interior stool
@@ -176,7 +198,8 @@ def build_svg():
         hx, hy, lw = b - 0.05, D + Te, P['DOOR_W'] - 0.1
         rect(hx - 0.045, hy, hx, hy + lw, fill='#ffffff', stroke=wf, sw=1)
         arc(hx, hy, lw, 180, 90, wf, 0.8)
-    # corridor walls
+    # corridor walls (local frame, rotated onto the east side)
+    TF[0] = True
     for a, b in segs(xL, xE + 0.15, [(office_c - office_w / 2, office_c + office_w / 2)]):
         rect(a, yS - 0.15, b, yS, fill=wf)
     rect(xE, yS - 0.15, xE + 0.15, yN, fill=wf)
@@ -184,6 +207,7 @@ def build_svg():
     hatch = 'url(#hatch)'
     rect(x0c - 0.15, yL - 0.15, x0c, yN, fill=hatch, stroke=COL['assumed'], sw=0.8)
     rect(x0c - 0.15, yL - 0.15, xL, yL, fill=hatch, stroke=COL['assumed'], sw=0.8)
+    rect(x0c - 0.15, yN, xL, 0.0, fill=wf)                              # TV wall, south of gallery corner
     # entry door: frame + leaf open 90 deg into corridor, hinge on east jamb
     rect(ex0, -Ti - 0.015, ex0 + 0.05, 0.015, fill=wf); rect(ex1 - 0.05, -Ti - 0.015, ex1, 0.015, fill=wf)
     lw = (ex1 - ex0) - 0.106
@@ -195,6 +219,11 @@ def build_svg():
     rect(oa, yS - 0.15, oa + 0.05, yS, fill=wf); rect(ob - 0.05, yS - 0.15, ob, yS, fill=wf)
     line(ob - 0.05, yS - 0.15, ob - 0.05, yS - 0.15 - (office_w - 0.1), wf, 1)
     arc(ob - 0.05, yS - 0.15, office_w - 0.1, 270, 180, wf, 0.8)
+    rect(14.70, yN - 0.07, 16.16, yN, fill='#333')                         # TV corridor
+    rect(xE - 0.02, yS + 0.45, xE, yS + 1.05, fill='#7fb3dd')              # mirror
+    rect(17.80, yN - 0.04, 18.42, yN, fill='#8d8a82')                      # plaque
+    rect(xL - 0.19, -4.6, xL - 0.15, -3.5, fill='#8d8a82')                 # bulletin board
+    TF[0] = False
 
     # ---- fixtures --------------------------------------------------------------
     f = COL['fix']
@@ -210,8 +239,6 @@ def build_svg():
     for k in range(1, 4):                                                   # shelf hint (open east)
         line(18.36, 0.66 + k * 0.4, 18.2, 0.66 + k * 0.4, f, 0.6)
     rect(gx - 0.64, D - 0.37, gx + 0.64, D - 0.30, fill='#333')           # TV gallery
-    rect(14.70, yN - 0.07, 16.16, yN, fill='#333')                         # TV corridor
-    rect(xE - 0.02, yS + 0.45, xE, yS + 1.05, fill='#7fb3dd')              # mirror
     for bx, by in [(1.1, 5.2), (6.0, 6.2), (9.4, 3.0), (11.5, 8.6), (14.2, 6.0), (6.6, 9.8), (17.4, 7.6)]:
         rect(bx - 0.11, by - 0.07, bx + 0.11, by + 0.07, fill='#ffffff', stroke=f, sw=0.8)
 
@@ -238,8 +265,9 @@ def build_svg():
         text(x, D + Te + 0.72, f'W{i}', 11, weight=700)
     for i, x in enumerate(P['EXIT_DOORS'], 1):
         text(x + 0.9, D + Te + 0.72, f'D{i}', 11, weight=700)
-    text(ex0 - 0.3, -0.6, 'E', 11, weight=700)
-    text(office_c, yS - 0.5, 'OD', 11, weight=700)
+    text(20.62, ey0 + 0.62, 'E', 11, weight=700)
+    ox, oy = cxw(office_c, yS)
+    text(ox + 1.25, oy - 0.08, 'OD', 11, weight=700)
 
     # ---- room labels -----------------------------------------------------------
     text(8.0, 9.25, 'GALLERY 129', 20, weight=700)
@@ -248,18 +276,25 @@ def build_svg():
     text(17.1, 0.33, 'desk, top 1.00 m', 9.5, fill=COL['fix'])
     text(18.62, 2.0, 'shelves', 9.5, fill=COL['fix'], rot=-90)
     text(15.72, 2.65, 'partition 3 × 1.22', 9.5, fill=COL['fix'], rot=-90)
-    text(17.0, -1.75, 'CORRIDOR (blue walls)', 13, weight=700)
-    text(17.0, -2.15, 'VCT floor, drop ceiling 2.74', 10, fill=COL['fix'])
-    text(11.8, -4.15, 'LOBBY / MAIN HALL', 12, weight=700)
-    text(11.8, -4.55, 'stub only, extent assumed', 10, fill=COL['assumed'])
-    text(19.4, -4.55, 'OFFICE (not modelled)', 10, fill=COL['assumed'])
-    text(13.9, 12.72, 'EXTERIOR: plaza', 11, fill=COL['assumed'])
-    text(gx + 0.25, 5.6, 'girder above', 9.5, fill=COL['over'], rot=-90, anchor='middle')
-    text(8.6, 1.15, 'spiral duct Ø0.72 above, CL @ 3.85', 10, fill=COL['over'])
-    text(15.4, -0.55, 'TV', 9.5, fill=COL['fix'])
-    text(gx, D - 0.6, 'TV', 9.5, fill=COL['fix'])
-    text(xE - 0.25, yS + 0.75, 'mirror', 9, fill=COL['fix'], rot=-90)
-    text(14.25, -1.55, 'bulkhead', 9, fill=COL['over'], rot=-90)
+    cw0, cw1 = W + Ti, W + Ti + P['CORR_W']                              # corridor, world X
+    yEnd = xE - P['CORR_SHIFT']                                          # end wall face, world Y
+    xLob = W - yL                                                        # lobby east (cut) face
+    yLob = x0c - P['CORR_SHIFT']                                         # lobby south (cut) face
+    yLN = xL - 0.15 - P['CORR_SHIFT']                                    # lobby north wall, south face
+    cm = (cw0 + cw1) / 2
+    text(cm + 0.12, 2.2, 'CORRIDOR', 13, weight=700)
+    text(cm + 0.12, 1.86, 'blue walls', 9.5, fill=COL['fix'])
+    text(cm + 0.12, 1.6, 'VCT floor', 9.5, fill=COL['fix'])
+    text(cm - 0.5, 0.45, 'ceiling 2.74', 9.5, fill=COL['fix'])
+    text((cw1 + xLob) / 2 - 0.4, -2.5, 'LOBBY / MAIN HALL', 12, weight=700)
+    text((cw1 + xLob) / 2 - 0.4, -2.9, 'extent per your markup', 10, fill=COL['assumed'])
+    text(26.3, 2.2, 'OFFICE', 11, weight=700, fill=COL['assumed'])
+    text(26.3, 1.82, '(not modelled)', 10, fill=COL['assumed'])
+    text(W + Ti + 0.42, -0.78, 'TV', 9.5, fill=COL['fix'], rot=-90)
+    text(W + Ti + 0.42, 1.92, 'plaque', 9, fill=COL['fix'], rot=-90)
+    text(cw1 - 0.75, yEnd + 0.38, 'mirror', 9, fill=COL['fix'])
+    text(cw1 - 0.55, -0.72, 'bulkhead', 9, fill=COL['over'])
+    text(25.05, -0.55, 'bulletin', 9, fill=COL['fix'])
     text(gx - 0.75, D - 1.55, 'pendant', 9, fill=COL['over'])
 
     # ---- dimensions -------------------------------------------------------------
@@ -279,15 +314,16 @@ def build_svg():
     # partition position from west wall, desk
     dim_h(0, px, 4.25, f'{px:.2f} to partition CL', size=10)
     dim_v(0, yy, 14.85, f'{yy:.2f}', size=9.5)
-    # entry opening and corridor
-    dim_h(xL, ex0, -3.75, None, ext_from=yS - 0.15, size=10)
-    dim_h(ex0, ex1, -3.75, None, ext_from=yS - 0.15, size=10)
-    dim_h(ex1, xE, -3.75, '', ext_from=yS - 0.15, size=9)
-    dim_v(yS, yN, 21.95, f'{P["CORR_W"]:.2f}', ext_from=xE + 0.15)
-    dim_v(-Ti, 0, 21.95, '0.20', size=9)
-    dim_h(x0c, xL, -7.35, None, ext_from=yL - 0.15)
-    dim_h(xL, xE, -7.35, None, ext_from=yS - 0.15)
-    dim_v(yL, yN, 8.25, None, ext_from=x0c - 0.15)
+    # entry E on the east wall, corridor and lobby
+    dim_v(0, ey0, 20.15, None, ext_from=W, size=10)
+    dim_v(ey0, ey1, 20.15, None, ext_from=W, size=10)
+    dim_v(0, yEnd, 19.45, f'{yEnd:.2f} to end wall', ext_from=W, size=9.5)
+    dim_h(cw0, cw1, yEnd + 0.95, f'{P["CORR_W"]:.2f}', ext_from=yEnd + 0.15)
+    dim_h(cw0, cw1, yLob - 0.8, None, ext_from=yLob - 0.15, size=10)
+    dim_h(cw1, xLob, yLob - 0.8, None, ext_from=yLob - 0.15, size=10)
+    dim_h(cw0, xLob, yLob - 1.55, None, ext_from=yLob - 0.15)
+    dim_v(yLob, yLN, xLob + 0.85, None, ext_from=xLob + 0.15)
+    dim_v(yLN, 0, xLob + 0.85, '', ext_from=xLob, size=9)
     dim_v(D, D + Te, 21.95, '0.35', size=9)
 
     # ---- legend / title block -----------------------------------------------------
@@ -297,7 +333,7 @@ def build_svg():
     tx = bx0 + 14
     ty = by0 + 26
     text(tx, ty, 'Rebecca Randall Bryan Art Gallery', 16, anchor='start', weight=700, px=True)
-    text(tx, ty + 19, 'Floor plan of 3D model, pass 1: for correction', 12.5, anchor='start', px=True)
+    text(tx, ty + 19, 'Floor plan of 3D model, pass 2: entry on east wall', 12.5, anchor='start', px=True)
     notes = ['Dimensions in metres, to inside faces. Grid = 1 m.',
              'Cut at ~1.0 m. Items above the cut are dashed.',
              'Model north = window wall (not true north).',

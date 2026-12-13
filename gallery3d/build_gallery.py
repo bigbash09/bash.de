@@ -58,19 +58,38 @@ P = dict(
     EXIT_DOORS=[3.2, 17.8],
     WIN_W=0.82, WIN_SILL=0.95, WIN_HEAD=2.35,
     DOOR_W=1.00, DOOR_H=2.20,
-    # Entry from the corridor (south wall)
+    # Entry from the corridor, through the EAST wall (corridor-local X; world Y = X - CORR_SHIFT)
     ENTRY_X0=18.70, ENTRY_X1=20.10, ENTRY_H=2.18,
     # Movable partition behind reception
     PART_X=16.0, PART_PANELS=3, PANEL_W=1.22, PANEL_H=3.35,
     # Corridor / lobby
-    CORR_W=2.70, CORR_CEIL=2.74, CORR_X0=9.0, CORR_END_X=20.22,
-    LOGO_WALL_X0=14.6, LOBBY_Y0=-6.5,
+    CORR_W=2.70, CORR_CEIL=2.74, CORR_X0=10.7, CORR_END_X=20.22,
+    LOGO_WALL_X0=16.2, LOBBY_Y0=-6.5,
+    # The corridor is built in its own local frame (as first drawn along the south wall)
+    # and rotated 90 deg onto the east side: world (x, y) = (GAL_W - y_local, x_local - CORR_SHIFT)
+    CORR_SHIFT=16.2,
     TILE=0.3048, CEIL_TILE=0.6096,
     # Floors
     BOARD_W=0.057,
 )
 
 random.seed(129)  # room 129, keeps the layout repeatable
+
+
+def corr_matrix():
+    """Corridor-local frame -> world: rotate 90 deg CCW and move onto the east wall."""
+    return Matrix(((0, -1, 0, P['GAL_W']), (1, 0, 0, -P['CORR_SHIFT']), (0, 0, 1, 0), (0, 0, 0, 1)))
+
+
+def cxf(p):
+    """Corridor-local point (x, y[, z]) -> world."""
+    x, y = p[0], p[1]
+    out = (P['GAL_W'] - y, x - P['CORR_SHIFT'])
+    return out + tuple(p[2:])
+
+
+def entry_world_y():
+    return P['ENTRY_X0'] - P['CORR_SHIFT'], P['ENTRY_X1'] - P['CORR_SHIFT']
 
 # --------------------------------------------------------------------------
 # Scene / collections / materials
@@ -256,9 +275,9 @@ def build_gallery_shell():
     W, D, Ti, Te, H = P['GAL_W'], P['GAL_D'], P['WALL_INT_T'], P['WALL_EXT_T'], P['WALL_TOP']
     c = coll('Gallery/Shell')
 
-    south = MB('Wall_South_Corridor', c)
-    wall(south, 'x', -Ti, W + Ti, -Ti, 0.0, 0.0, H,
-         [((P['ENTRY_X0'] + P['ENTRY_X1']) / 2, P['ENTRY_X1'] - P['ENTRY_X0'], 0.0, P['ENTRY_H'])])
+    south = MB('Wall_South', c)
+    south.box(-Ti, -Ti, 0.0, W + Ti, 0.0, H)
+    ey0, ey1 = entry_world_y()
 
     north = MB('Wall_North_Windows', c)
     ops = [(x, P['WIN_W'], P['WIN_SILL'], P['WIN_HEAD']) for x in P['WINDOWS']]
@@ -267,8 +286,8 @@ def build_gallery_shell():
 
     west = MB('Wall_West', c)
     west.box(-Ti, 0, 0, 0, D, H)
-    east = MB('Wall_East', c)
-    east.box(W, 0, 0, W + Ti, D, H)
+    east = MB('Wall_East_Entry', c)
+    wall(east, 'y', 0.0, D, W, W + Ti, 0.0, H, [((ey0 + ey1) / 2, ey1 - ey0, 0.0, P['ENTRY_H'])])
 
     roof = MB('Roof_Slab_Above_Deck', coll('Gallery/Ceiling_Structure'))
     roof.box(-Ti, -Ti, P['DECK_Z'] + 0.08, W + Ti, D + Te, H + 0.12)
@@ -283,14 +302,15 @@ def build_gallery_shell():
     # White baseboard, 9 cm
     base = MB('Baseboard', c)
     bh, bt = 0.09, 0.012
-    for s0, s1 in run_segments(0, W, [(P['ENTRY_X0'], P['ENTRY_X1']), (gx - 0.3, gx + 0.3)]):
+    for s0, s1 in run_segments(0, W, [(gx - 0.3, gx + 0.3)]):
         base.box(s0, 0, 0, s1, bt, bh)
     gaps = [(x - P['DOOR_W'] / 2, x + P['DOOR_W'] / 2) for x in P['EXIT_DOORS']]
     gaps += [(gx - 0.3, gx + 0.3), (W - 0.45, W)]
     for s0, s1 in run_segments(0, W, gaps):
         base.box(s0, D - bt, 0, s1, D, bh)
     base.box(0, 0, 0, bt, D, bh)
-    base.box(W - bt, 0, 0, W, D - 0.4, bh)
+    for s0, s1 in run_segments(0, D - 0.4, [(ey0, ey1)]):
+        base.box(W - bt, s0, 0, W, s1, bh)
     for y0, y1, sgn in ((D - 0.30, D, -1), (0, 0.30, 1)):   # wrap the pilasters
         yf = y0 if sgn < 0 else y1
         base.box(gx - 0.30 - bt, min(yf, yf + sgn * bt), 0, gx + 0.30 + bt, max(yf, yf + sgn * bt), bh)
@@ -318,7 +338,8 @@ def build_gallery_floor():
                 boards.box(xa, y0, 0.0, xb, y1, 0.019 + random.uniform(-0.0004, 0.0004))
             x += L
     # Boards continue into the entry threshold
-    boards.box(P['ENTRY_X0'], -P['WALL_INT_T'] + 0.03, 0, P['ENTRY_X1'], 0.0, 0.019)
+    ey0, ey1 = entry_world_y()
+    boards.box(W, ey0, 0, W + P['WALL_INT_T'] - 0.03, ey1, 0.019)
     # Flush electrical floor boxes
     fb = MB('Floor_Boxes', c, 'Clay_Mid')
     for x, y in [(1.1, 5.2), (6.0, 6.2), (9.4, 3.0), (11.5, 8.6), (14.2, 6.0), (6.6, 9.8), (17.4, 7.6)]:
@@ -673,9 +694,9 @@ def build_fixtures():
     for x in P['EXIT_DOORS']:
         ex.box(x - 0.17, D - 0.06, 2.60, x + 0.17, D, 2.82)
         exf.box(x - 0.12, D - 0.062, 2.66, x + 0.12, D - 0.06, 2.76)
-    xe = (P['ENTRY_X0'] + P['ENTRY_X1']) / 2
-    ex.box(xe - 0.17, 0, 2.48, xe + 0.17, 0.06, 2.70)
-    exf.box(xe - 0.12, 0.06, 2.54, xe + 0.12, 0.062, 2.64)
+    ye = sum(entry_world_y()) / 2                                            # above the east entry
+    ex.box(W - 0.06, ye - 0.17, 2.48, W, ye + 0.17, 2.70)
+    exf.box(W - 0.062, ye - 0.12, 2.54, W - 0.06, ye + 0.12, 2.64)
 
     fa = MB('Fire_Alarm_Strobes', c, 'Clay_Mid')
     for x in P['EXIT_DOORS']:
@@ -709,6 +730,7 @@ def build_corridor():
     walls.box(xL - 0.40, yS, hC - 0.30, xL, yN, hC + 0.3)                        # bulkhead soffit
     walls.box(x0 - 0.15, yL - 0.15, 0, x0, yN, hC + 0.3)                        # lobby stub, cut wall W
     walls.box(x0 - 0.15, yL - 0.15, 0, xL, yL, hC + 0.3)                        # lobby stub, cut wall S
+    walls.box(x0 - 0.15, yN, 0, xL, 0.0, hC + 0.3)                              # TV wall, south of gallery corner
 
     base = MB('Corridor_Rubber_Base', c, 'Clay_Dark')
     bt, bh = 0.006, 0.10
@@ -780,8 +802,7 @@ def build_corridor():
 
     LIGHT_SPECS_CORR.clear()
     lights_xy = [(x, yN - 0.95) for x in [x0 + 0.9 + 1.83 * i for i in range(7)] if x < xE - 0.5]
-    lights_xy += [(x, yL + 1.6) for x in (x0 + 1.5, x0 + 3.9)]
-    lights_xy += [(x, -4.4) for x in (x0 + 1.5, x0 + 3.9)]
+    lights_xy += [(x, y) for x in (x0 + 1.5, x0 + 3.9) for y in (yS - 1.0, yL + 1.0)]
     for x, y in lights_xy:
         trim.cyl((x, y, hC - 0.006), (x, y, hC + 0.01), 0.115, seg=28)
         dl.cyl((x, y, hC - 0.008), (x, y, hC - 0.006), 0.085, seg=28)
@@ -882,6 +903,17 @@ def add_spot(name, loc, direction, power, size_deg, col):
     col.objects.link(ob)
 
 
+def place_corridor():
+    """Rotate everything built in the corridor-local frame onto the east side."""
+    M = corr_matrix()
+    for key, c in COLS.items():
+        if key.startswith('Corridor/'):
+            for ob in c.objects:
+                if ob.type == 'MESH':
+                    ob.data.transform(M)
+    LIGHT_SPECS_CORR[:] = [cxf(p) for p in LIGHT_SPECS_CORR]
+
+
 def build_lights():
     c = coll('Lights')
     for i, (p, d, pw, sz) in enumerate(LIGHT_SPECS):
@@ -912,18 +944,19 @@ def build_lights():
 
 # Camera stations matched to the reference photos (name, location, target, lens mm, portrait?)
 CAMERAS = [
-    ('CAM_01_Corridor_Entry_IMG5541',   (17.25, -2.65, 1.55), (19.75, -0.25, 1.45), 15, True),
-    ('CAM_02_Corridor_Long_IMG5536',    (13.20, -2.60, 1.55), (20.2, -1.35, 1.25), 15, True),
-    ('CAM_03_Corridor_TVwall_IMG5538',  (13.60, -2.70, 1.60), (17.6, -0.25, 1.60), 15, True),
+    # corridor stations are given in the corridor-local frame and mapped with cxf()
+    ('CAM_01_Corridor_Entry_IMG5541',   cxf((17.25, -2.65, 1.55)), cxf((19.75, -0.25, 1.45)), 15, True),
+    ('CAM_02_Corridor_Long_IMG5536',    cxf((13.20, -2.60, 1.55)), cxf((20.2, -1.35, 1.25)), 15, True),
+    ('CAM_03_Corridor_TVwall_IMG5538',  cxf((13.60, -2.70, 1.60)), cxf((17.6, -0.25, 1.60)), 15, True),
     ('CAM_04_Gallery_WindowWall_IMG5519', (5.2, 3.0, 1.60), (11.5, 12.0, 2.6), 14, False),
     ('CAM_05_Ceiling_Grid_IMG5520',     (7.5, 3.2, 1.60), (12.5, 10.0, 4.6), 13, False),
     ('CAM_06_West_Corner_IMG5527',      (6.6, 4.6, 1.60), (0.6, 11.4, 1.9), 15, False),
     ('CAM_07_South_Wall_East_IMG5522',  (1.6, 2.6, 1.55), (15.0, 0.4, 1.9), 15, False),
-    ('CAM_08_Reception_Entry_IMG5532',  (19.0, 4.6, 1.60), (19.2, 0.0, 2.4), 15, True),
+    ('CAM_08_Reception_Entry_IMG5532',  (17.6, 5.2, 1.60), (21.0, 2.9, 2.2), 15, True),
     ('CAM_09_Partition_IMG5530',        (14.4, 6.6, 1.55), (16.6, 1.6, 1.8), 16, True),
     ('CAM_10_Ceiling_Corner_IMG5526',   (4.5, 4.0, 1.55), (0.6, 0.8, 4.4), 14, True),
-    ('CAM_11_Axon_Cutaway',             (-3.0, -12.5, 29.0), (10.5, 3.0, 0.0), 30, False),
-    ('CAM_12_Plan_Ortho',               (10.5, 2.85, 30.0), (10.5, 2.8501, 0.0), 0, False),
+    ('CAM_11_Axon_Cutaway',             (-1.0, -13.5, 30.0), (12.8, 3.0, 0.0), 30, False),
+    ('CAM_12_Plan_Ortho',               (13.7, 3.35, 30.0), (13.7, 3.3501, 0.0), 0, False),
 ]
 
 
@@ -933,7 +966,7 @@ def build_cameras():
         cd = bpy.data.cameras.new(name)
         if lens == 0:                     # orthographic plan
             cd.type = 'ORTHO'
-            cd.ortho_scale = 34.5
+            cd.ortho_scale = 34.0
         else:
             cd.lens = lens
         cd.sensor_width = 36
@@ -967,6 +1000,7 @@ def build():
     build_corridor()
     build_context()
     finish_all()
+    place_corridor()
     build_lights()
     build_cameras()
     return bpy.context.scene
