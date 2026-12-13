@@ -730,7 +730,7 @@ def build_corridor():
     walls.box(xL - 0.40, yS, hC - 0.30, xL, yN, hC + 0.3)                        # bulkhead soffit
     walls.box(x0 - 0.15, yL - 0.15, 0, x0, yN, hC + 0.3)                        # lobby stub, cut wall W
     walls.box(x0 - 0.15, yL - 0.15, 0, xL, yL, hC + 0.3)                        # lobby stub, cut wall S
-    walls.box(x0 - 0.15, yN, 0, xL, 0.0, hC + 0.3)                              # TV wall, south of gallery corner
+    walls.box(x0 - 0.15, yN, 0, xL + yN, 0.0, hC + 0.3)                         # TV wall, up to the gallery's south wall
 
     base = MB('Corridor_Rubber_Base', c, 'Clay_Dark')
     bt, bh = 0.006, 0.10
@@ -798,6 +798,8 @@ def build_corridor():
         for xx in (rx0, rx1):
             grid.box(xx - 0.02, ry0, hC - 0.002, xx + 0.02, ry1, hC + 0.02)
         for yy in (ry0, ry1):
+            if ry1 == yS and yy == yS:
+                continue                       # shared edge with the corridor rectangle: trimmed once
             grid.box(rx0, yy - 0.02, hC - 0.002, rx1, yy + 0.02, hC + 0.02)
 
     LIGHT_SPECS_CORR.clear()

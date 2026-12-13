@@ -207,7 +207,7 @@ def build_svg():
     hatch = 'url(#hatch)'
     rect(x0c - 0.15, yL - 0.15, x0c, yN, fill=hatch, stroke=COL['assumed'], sw=0.8)
     rect(x0c - 0.15, yL - 0.15, xL, yL, fill=hatch, stroke=COL['assumed'], sw=0.8)
-    rect(x0c - 0.15, yN, xL, 0.0, fill=wf)                              # TV wall, south of gallery corner
+    rect(x0c - 0.15, yN, xL + yN, 0.0, fill=wf)                            # TV wall, south of gallery corner
     # entry door: frame + leaf open 90 deg into corridor, hinge on east jamb
     rect(ex0, -Ti - 0.015, ex0 + 0.05, 0.015, fill=wf); rect(ex1 - 0.05, -Ti - 0.015, ex1, 0.015, fill=wf)
     lw = (ex1 - ex0) - 0.106
