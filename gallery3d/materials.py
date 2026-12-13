@@ -431,6 +431,7 @@ def light_markers():
     if c.name not in bpy.context.scene.collection.children:
         bpy.context.scene.collection.children.link(c)
     out = []
+    bpy.context.view_layer.update()                       # make matrix_world current
     for ob in [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type in ('SPOT', 'AREA')]:
         d = ob.matrix_world.to_3x3() @ Vector((0, 0, -1))
         e = bpy.data.objects.new('LT_' + ob.name, None)
