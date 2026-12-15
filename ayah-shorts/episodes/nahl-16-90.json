@@ -1,0 +1,41 @@
+{
+  "id": "nahl-16-90",
+  "surah_title": "Suratul Nahl",
+  "chapter_label": "Chapter 16:90",
+  "_chapter_note": "The design file reads 17:90. An-Nahl is surah 16, so the verse shown is 16:90.",
+  "reciter": "Maher Al-Muaiqly",
+  "audio": "audio/maher_016090.mp3",
+  "audio_source": "https://everyayah.com/data/MaherAlMuaiqly128kbps/016090.mp3",
+  "_timing_note": "Word starts read from the spectrogram (consonant onsets, fricative noise, stop gaps), then confirmed by transcribing slices cut at each boundary. The reciter stops on يَعِظُكُمْ, breathes, and repeats it (repeat_at).",
+  "words": [
+    {"ar": "إِنَّ", "s": 0.03, "line": 0},
+    {"ar": "ٱللَّهَ", "s": 0.60, "line": 0},
+    {"ar": "يَأْمُرُ", "s": 1.27, "line": 0},
+    {"ar": "بِٱلْعَدْلِ", "s": 1.95, "line": 0},
+    {"ar": "وَٱلْإِحْسَٰنِ", "s": 2.66, "line": 0},
+    {"ar": "وَإِيتَآئِ", "s": 3.45, "line": 0},
+    {"ar": "ذِى", "s": 5.46, "line": 1},
+    {"ar": "ٱلْقُرْبَىٰ", "s": 5.68, "line": 1},
+    {"ar": "وَيَنْهَىٰ", "s": 6.58, "line": 1},
+    {"ar": "عَنِ", "s": 7.63, "line": 1},
+    {"ar": "ٱلْفَحْشَآءِ", "s": 7.98, "line": 1},
+    {"ar": "وَٱلْمُنكَرِ", "s": 9.70, "line": 1},
+    {"ar": "وَٱلْبَغْىِ", "s": 10.92, "line": 2, "mark": "ۚ"},
+    {"ar": "يَعِظُكُمْ", "s": 11.74, "line": 2, "repeat_at": 12.78},
+    {"ar": "لَعَلَّكُمْ", "s": 13.45, "line": 2},
+    {"ar": "تَذَكَّرُونَ", "s": 14.35, "e": 15.98, "line": 2}
+  ],
+  "translation_lines": [
+    "Indeed, Allah commands justice,",
+    "grace, as well as generosity to",
+    "close relatives. He forbids",
+    "indecency, wickedness, and",
+    "aggression. He instructs you so",
+    "perhaps you will be mindful."
+  ],
+  "timeline": {
+    "recite_at": 1.0,
+    "typewriter_cps": 30,
+    "hold_after": 2.6
+  }
+}

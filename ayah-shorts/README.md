@@ -1,4 +1,52 @@
-# Ayah Shorts: motion-design pilot
+# Ayah Shorts
+
+## Series format (chosen): format B on the user's template, no character
+
+Each episode is the design template, animated: surah title and chapter at the top in Cinzel, the verse
+inside the arch synced to the recitation, then the English meaning typed out in Cinzel. There is no
+narrator or character.
+
+| File (`out/`) | Size | Length |
+|---|---|---|
+| `nahl-16-90_2160x3474.mp4` | 2160×3474 (2× the template), 30 fps, H.264 High 5.2, AAC 256k | 28.7 s |
+| `nahl-16-90_1080x1736.mp4` | 1080×1736 | 28.7 s |
+
+**Episode 1:** An-Nahl 16:90, recited by Maher Al-Muaiqly (EveryAyah `MaherAlMuaiqly128kbps/016090.mp3`,
+16.1 s). Husary's recitation of this verse runs 33.5 s and would break the 30 s limit before the
+translation even starts.
+
+### Timeline (`src/build_episode.py` → `timing/nahl-16-90.json`)
+
+| Time | What happens |
+|---|---|
+| 0.1–1.3 s | Title opens from the centre; the chapter line rises in, its rules draw outward and the diamonds pop |
+| 0.45 s | The full verse fades in as a 36% ghost |
+| 1.0–17.0 s | Recitation. A gold pill springs from word to word on each onset; the word inside turns cream, then settles to ink once recited. The pill's glow and scale follow the reciter's loudness, and it pulses when Maher repeats يَعِظُكُمْ |
+| 17.2 s | A gold shimmer runs right-to-left across the finished verse |
+| 17.8 s | The divider draws out from the centre; its diamonds pop |
+| 18.4–26.1 s | The translation types out character by character (30 cps, small pauses at commas and full stops) with a gold caret |
+| 26.1–28.7 s | Hold on the finished card |
+
+### Making a new episode
+
+1. Copy `episodes/nahl-16-90.json`. Set the title, chapter label, audio file, the words (Arabic, start
+   time in the clip, line 0–2, optional waqf `mark`, optional `repeat_at` when the reciter repeats a
+   word) and the six translation lines exactly as they should break.
+2. `python3 src/build_episode.py <episode>` builds the timeline and the audio mix.
+3. `node src/render_episode.mjs <episode> --stills 2,10,20` checks frames; without `--stills` it renders
+   both videos.
+
+The layout (`LAY` in `src/template.html`) was calibrated against the design file
+(`assets/design-nahl-16-90.webp`) to within 1–3 px. The background (`assets/bg-nahl@2x.png`) is the
+template rebuilt at 2× with the title removed, so the text is live and sharp at 2160 px.
+
+**Font note:** the Arabic is set in Amiri Quran. The design uses a slightly different Uthmani face, so a
+few letter shapes differ. Swap the `@font-face` in `src/template.html` if the design font file is
+available.
+
+---
+
+# Pilot (earlier): three formats compared on Ad-Duha 93:3
 
 One verse per episode, 4:5 (1080×1350, 30 fps), 30 s maximum. The Arabic is animated in sync with a
 reciter, and the meaning follows once the verse ends. Three formats are built from the same verse so

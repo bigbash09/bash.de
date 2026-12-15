@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ayah template compositor</title>
+<!--
+  Template-faithful compositor (design: assets/design-nahl-16-90.webp).
+  Layout is in the design's own pixels (1080x1737); the renderer captures at 2x.
+  window.EP (timing/<id>.json) is injected by render_episode.mjs; render(t) draws time t.
+-->
+<style>
+@font-face { font-family: "Amiri Quran"; src: url("../assets/fonts/AmiriQuran-Regular.ttf"); }
+@font-face { font-family: "Cinzel"; src: url("../assets/fonts/Cinzel[wght].ttf"); font-weight: 400 900; }
+:root { --ink: #2c4631; --gold: #a8873f; --gold2: #d6b462; --cream: #fff8ea; }
+html, body { margin: 0; background: #000; }
+#frame { position: relative; width: 1080px; height: 1737px; overflow: hidden; }
+#stage { position: absolute; inset: 0; transform-origin: 540px 820px; }
+#bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1737px; }
+.abs { position: absolute; }
+
+#title { position: absolute; left: 0; width: 1080px; text-align: center; font: 400 65.8px/1 Cinzel; color: var(--ink); white-space: nowrap; }
+#chapter { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 0; }
+#chapter .txt { font: 400 46px/1 Cinzel; color: var(--gold); white-space: nowrap; padding: 0 14px; }
+.rule { height: 2px; background: var(--ink); opacity: .85; }
+.dia { width: 12px; height: 12px; background: var(--ink); transform: rotate(45deg); flex: none; }
+
+#arabic { position: absolute; }
+#arabic .line { position: absolute; right: 0; display: flex; direction: rtl; white-space: nowrap; }
+.w { position: relative; display: inline-block; font-family: "Amiri Quran"; color: var(--ink); line-height: 1; }
+/* waqf sign: hung above the gap after its word, as in the design, so it never drifts into the line above */
+.w .mk { position: absolute; left: -0.3em; top: 0.66em; font-family: "Amiri Quran"; color: var(--ink); opacity: .9; }
+#pill { position: absolute; border-radius: 16px; background: linear-gradient(180deg, #d9b763 0%, #b78f37 100%); }
+
+#divider { position: absolute; display: flex; align-items: center; }
+#divider .rule { background: var(--gold); opacity: 1; height: 2px; }
+
+#english { position: absolute; left: 0; width: 1080px; }
+#english .ln { position: absolute; left: 0; width: 1080px; text-align: center; font: 400 34px/1 Cinzel; color: var(--ink); white-space: pre; }
+#english .ln span { opacity: 0; }
+#caret { position: absolute; width: 3px; background: var(--gold); border-radius: 2px; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="stage">
+    <img id="bg" src="../assets/bg-nahl@2x.png">
+    <div id="title"></div>
+    <div id="chapter"><div class="dia d0"></div><div class="rule r0"></div><div class="txt"></div><div class="rule r1"></div><div class="dia d1"></div></div>
+    <div id="arabic"><div id="pill"></div></div>
+    <div id="divider"><div class="dia d0"></div><div class="rule"></div><div class="dia d1"></div></div>
+    <div id="english"><div id="caret"></div></div>
+  </div>
+</div>
+<script>
+const E = window.EP, M = E.marks, FPS = E.fps;
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeOut = (p) => 1 - Math.pow(1 - clamp(p), 3);
+const easeInOut = (p) => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+const spring = (p) => { p = clamp(p); return p >= 1 ? 1 : 1 - Math.exp(-6.5 * p) * Math.cos(10.5 * p); };
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const mix = (c1, c2, p) => `rgb(${c1.map((v, i) => Math.round(lerp(v, c2[i], clamp(p)))).join(',')})`;
+const INK = [44, 70, 49], GOLD = [184, 140, 52], CREAM = [255, 248, 234];
+
+/* layout, in design pixels (calibrated against the design file) */
+const LAY = {
+  title: { y: 79 }, chapter: { y: 152, rule: 40 },
+  arabic: { x: 202, w: 663, top: 468, pitch: 87, size: 47.5, gap: 20 },
+  divider: { x: 334, w: 413, y: 790 },
+  english: { top: 884, pitch: 41.6 },
+};
+
+const W = E.words;
+let wordEls = [], rects = [], chars = [];
+function build() {
+  $('#title').textContent = E.surah_title.toUpperCase();
+  $('#title').style.top = LAY.title.y + 'px';
+  $('#chapter .txt').textContent = E.chapter_label.toUpperCase();
+  $('#chapter').style.top = LAY.chapter.y + 'px';
+  $$('#chapter .rule').forEach(r => r.style.width = LAY.chapter.rule + 'px');
+
+  const A = $('#arabic'), L = LAY.arabic;
+  Object.assign(A.style, { left: L.x + 'px', top: L.top + 'px', width: L.w + 'px', height: (L.pitch * 3) + 'px' });
+  const lines = [0, 1, 2].map(i => { const d = document.createElement('div'); d.className = 'line'; d.style.top = (i * L.pitch) + 'px'; A.appendChild(d); return d; });
+  W.forEach((w, i) => {
+    const s = document.createElement('span'); s.className = 'w'; s.style.fontSize = L.size + 'px';
+    s.innerHTML = w.ar + (w.mark ? `<span class="mk">\u00a0${w.mark}</span>` : '');
+    lines[w.line].appendChild(s); wordEls[i] = s;
+  });
+  // first two lines justified to the block, last line set from the right with the same spacing as line 2
+  // as in the design: line 2 is justified to the block; lines 1 and 3 sit at natural spacing from the right
+  lines[1].style.width = L.w + 'px'; lines[1].style.justifyContent = 'space-between';
+  lines[0].style.gap = lines[2].style.gap = L.gap + 'px';
+  const ar = A.getBoundingClientRect();
+  rects = wordEls.map(el => { const r = el.getBoundingClientRect(); return { x: r.left - ar.left, y: r.top - ar.top, w: r.width, h: r.height }; });
+
+  const D = LAY.divider;
+  Object.assign($('#divider').style, { left: D.x + 'px', top: (D.y - 6) + 'px', width: D.w + 'px' });
+  $('#divider .rule').style.width = (D.w - 24) + 'px';
+
+  const EN = $('#english');
+  E.translation_lines.forEach((line, li) => {
+    const d = document.createElement('div'); d.className = 'ln'; d.style.top = (LAY.english.top + li * LAY.english.pitch) + 'px';
+    d.innerHTML = [...line].map(ch => `<span>${ch === ' ' ? ' ' : ch.replace('&', '&amp;')}</span>`).join('');
+    EN.appendChild(d);
+  });
+  const fr = $('#frame').getBoundingClientRect();
+  const lns = [...EN.querySelectorAll('.ln')];
+  chars = E.chars.map(c => { const sp = lns[c.l].children[c.c]; const r = sp.getBoundingClientRect(); return { ...c, el: sp, x: r.right - fr.left, y: r.top - fr.top, h: r.height }; });
+}
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+function env(t) { return E.env[Math.floor(t * FPS)] || 0; }
+
+function renderHeader(t) {
+  // title opens from the centre while its tracking settles
+  const p = easeOut(prog(t, 0.1, 0.9));
+  const ti = $('#title');
+  ti.style.clipPath = `inset(0 ${(1 - p) * 50}% 0 ${(1 - p) * 50}%)`;
+  ti.style.letterSpacing = lerp(0.14, 0, easeOut(prog(t, 0.1, 1.2))) + 'em';
+  ti.style.opacity = clamp((t - 0.1) / 0.3);
+  // chapter: text rises in, rules draw outward, diamonds pop
+  const tx = $('#chapter .txt'), q = easeOut(prog(t, 0.45, 0.5));
+  tx.style.opacity = q; tx.style.transform = `translateY(${(1 - q) * 10}px)`;
+  const r = easeOut(prog(t, 0.6, 0.45));
+  $$('#chapter .rule').forEach((el, i) => { el.style.transform = `scaleX(${r})`; el.style.transformOrigin = i ? 'left center' : 'right center'; });
+  const d = spring(prog(t, 0.95, 0.4));
+  $$('#chapter .dia').forEach(el => el.style.transform = `rotate(45deg) scale(${d})`);
+}
+
+function renderArabic(t) {
+  const A = env(t);
+  const ghost = clamp((t - 0.45) / 0.45);
+  let active = -1;
+  W.forEach((w, i) => { if (t >= w.s - 0.03 && t < w.e) active = i; });
+  const seal = M.seal;
+  W.forEach((w, i) => {
+    const el = wordEls[i];
+    let col = INK, op;
+    if (t < w.s - 0.03) op = 0.36 * ghost;
+    else op = 1;
+    if (i === active) col = CREAM;
+    // after the last word, a gold shimmer travels right-to-left across the verse
+    const k = Math.sin(Math.PI * prog(t, seal + i * 0.045, 0.5));
+    el.style.color = i === active ? mix(INK, CREAM, easeOut(prog(t, w.s - 0.03, 0.12))) : mix(col, GOLD, k);
+    el.style.opacity = op;
+    // the word just recited eases from cream back to ink
+    if (i !== active && t >= w.e && t < w.e + 0.35) el.style.color = mix(CREAM, INK, prog(t, w.e, 0.3));
+  });
+
+  // pill: springs from word to word on each onset, breathes with the voice, pulses when a word is repeated
+  const pill = $('#pill');
+  if (active < 0 && !(t >= W[0].s - 0.2 && t < M.rec_end + 0.35)) { pill.style.opacity = 0; return; }
+  let i = active >= 0 ? active : (t < W[0].s ? 0 : W.length - 1);
+  const cur = W[i], r1 = rects[i];
+  const prev = i > 0 ? rects[i - 1] : r1;
+  const sameLine = i > 0 && W[i - 1].line === cur.line;
+  const p = sameLine ? spring(prog(t, cur.s - 0.05, 0.3)) : 1;
+  const pop = sameLine ? 1 : spring(prog(t, cur.s - 0.05, 0.3));
+  const R = { x: lerp(prev.x, r1.x, p), y: lerp(prev.y, r1.y, p), w: lerp(prev.w, r1.w, p), h: lerp(prev.h, r1.h, p) };
+  const on = spring(prog(t, W[0].s - 0.18, 0.35)) * (1 - prog(t, M.rec_end, 0.3));
+  let sc = on * pop * (1 + 0.045 * A);
+  if (cur.repeat_at && t >= cur.repeat_at) sc *= 1 + 0.12 * Math.sin(Math.PI * prog(t, cur.repeat_at, 0.4));
+  const padX = 12, top = r1.h * 0.10, bot = r1.h * 0.10;
+  Object.assign(pill.style, { left: (R.x - padX) + 'px', top: (R.y + top) + 'px', width: (R.w + padX * 2) + 'px', height: (R.h - top - bot) + 'px',
+    opacity: clamp(on * 1.4), transform: `scale(${sc})`,
+    boxShadow: `0 6px 18px rgba(120,90,30,.25), 0 0 ${(10 + 34 * A).toFixed(0)}px rgba(214,170,70,${(0.25 + 0.4 * A).toFixed(2)})` });
+}
+
+function renderDivider(t) {
+  const p = easeOut(prog(t, M.divider, 0.55));
+  const r = $('#divider .rule'); r.style.transform = `scaleX(${p})`; r.style.transformOrigin = 'center';
+  const d = spring(prog(t, M.divider + 0.35, 0.4));
+  $$('#divider .dia').forEach(el => { el.style.transform = `rotate(45deg) scale(${d})`; });
+}
+
+function renderEnglish(t) {
+  let last = null;
+  for (const c of chars) {
+    const v = clamp((t - c.t) / 0.07);
+    c.el.style.opacity = v;
+    if (t >= c.t) last = c;
+  }
+  const caret = $('#caret');
+  if (t < M.type_start - 0.25) { caret.style.opacity = 0; return; }
+  const ref = last || chars[0];
+  const x = last ? ref.x + 3 : ref.x - ref.el.getBoundingClientRect().width;
+  // blinks while waiting, solid while typing, then leaves after two blinks
+  const typing = t >= M.type_start && t < M.type_end;
+  let op = typing ? 1 : (Math.floor(t * 2.2) % 2 ? 0.0 : 1);
+  if (t > M.type_end + 1.6) op = 0;
+  Object.assign(caret.style, { left: x + 'px', top: (ref.y + ref.h * 0.08) + 'px', height: (ref.h * 0.8) + 'px', opacity: op });
+}
+
+function renderCamera(t) {
+  const s = window.NOCAM ? 1 : 1 + 0.022 * easeInOut(t / E.duration);
+  $('#stage').style.transform = `scale(${s})`;
+}
+
+window.render = function (t) {
+  renderCamera(t); renderHeader(t); renderArabic(t); renderDivider(t); renderEnglish(t);
+};
+
+(async () => {
+  await new Promise(r => { const i = $('#bg'); if (i.complete) r(); else i.onload = r; });
+  await Promise.all([document.fonts.load('48px "Amiri Quran"', 'إِنَّ ٱللَّهَ ۚ'), document.fonts.load('40px Cinzel', 'SURATUL')]);
+  await document.fonts.ready;
+  build();
+  window.render(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
