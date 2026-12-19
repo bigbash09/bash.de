@@ -5,9 +5,11 @@
 - **Tier:** standard, 30 s · **Panels:** 10 + lantern card
 - **Cast:** Jiddo, Rayan. No Whisper (the complaint itself is the pull), no new
   characters.
-- **Status:** story approved by the user (chosen over "Not Enough Beads", kept
-  below as an alternative). Storyboard rendered December 2026; awaiting the
-  user's review. Sheet: `assets/episodes/lights-out/storyboard.jpg`.
+- **Status:** story approved (chosen over "Not Enough Beads", kept below).
+  Storyboard approved with two fixes (stairs in panels 8 and 10 must go DOWN).
+  Animation pass 1 (30 s, Minshawi) delivered December 2026 for review:
+  `assets/episodes/lights-out/lights-out_30s.mp4`. Sheet:
+  `assets/episodes/lights-out/storyboard.jpg`.
 
 ## Source block
 
@@ -26,12 +28,12 @@ Scholar to confirm: the translation wording, and the framing of Rayan's complain
   as the verse's "unfair, ungrateful".
 ```
 
-**Recitation:** Maher Al-Muaiqly, real recording, EveryAyah
-`MaherAlMuaiqly128kbps/014034.mp3`, 17.48 s. Rough phrase breaks from the
-loudness envelope (to verify word by word before the edit): about 4.6 s after
-سَأَلْتُمُوهُ and about 12.2 s after تُحْصُوهَآ. Other lengths measured: Shuraym
-16.3 s, Sudais 19.3 s, Hudhaify 20.6 s, Alafasy 23.1 s, Husary 34.1 s (too long
-for 30 s).
+**Recitation (user's choice):** Muhammad Siddiq al-Minshawi (murattal), real
+recording, EveryAyah `Minshawy_Murattal_128kbps/014034.mp3`, 20.07 s. Voice runs
+0.3–19.4 s; pauses at 5.9–6.6 s (after سَأَلْتُمُوهُ) and 12.7–13.5 s (after
+تُحْصُوهَآ). Never sped up or altered. Other lengths measured: Maher 17.5 s,
+Shuraym 16.3 s, Sudais 19.3 s, Hudhaify 20.6 s, Alafasy 23.1 s, Husary 34.1 s.
+Confirm the rights for a monetised channel before publishing.
 
 ## The story
 
@@ -67,8 +69,9 @@ moon. Not chosen yet; ask the user.
 
 ## Panels
 
-No one speaks over the recitation: every line is in the first 12.5 s. The
-recitation starts on the lantern card.
+Storyboard version (all lines). **The 30 s cut differs** (user's choice, because
+Minshawi's 20 s leaves 10.5 s for the story): only the lines of panels 2, 5 and 6
+are voiced; panels 7–10 play silently under the recitation. See "Animation pass 1".
 
 | # | Time | Shot | What we see | Bubble / text | Light |
 |---|---|---|---|---|---|
@@ -104,10 +107,50 @@ frame as the first reference plus the sheets of the characters in shot. Images i
 | 9 | 3f542130-8440-4ea9-a3be-9ab8b09c0516 | |
 | 10 | b475fc7e-fb4e-4a3a-9d9e-64ca16bf9124 | Doorway lit: correct, the power is back |
 
+Stairs fix (user's note: they climb UP in panel 4, so from the roof the stairs
+must go DOWN): panel 8 = 253bd351-9148-4018-884b-4109a0f914d5 and panel 10 =
+801efbdd-031e-4f7c-87ea-679b8a479c24 (Nano Banana edits; Seedream versions
+cd4e2d57-93fe-4606-97ea-5393e887fda1 / b9778d07-40bf-4729-8816-f80889669214 also
+worked). Asking for "steps going down" kept rising steps; what worked was "remove
+every visible step; a handrail sloping DOWN into an opening in the floor; light
+from below".
+
 Lessons: an establishing frame used as a reference can bring its characters along
 (panel 3 copied the armchair Jiddo into a shot where he had already stood up), so
 say where each character is NOT. Nano Banana lights open doorways by default; ask
 for a dark interior during a power cut.
+
+## Animation pass 1 (MAGI-2, linked, 9:16, 1080p, no model audio)
+
+| Link | Job | Used in the cut |
+|---|---|---|
+| P1→P2 | 3cb48024-11d0-45ef-ae28-b2a2a777e3a3 | 0.6–3.7 s; graded darker after 2.95 s (the clip brightens towards the P2 frame) |
+| P2→P3 | 3667e361-23ea-44a8-b586-486dfff8c8a8 | 1.6–4.24 s at 1.3x (the lantern pops in at ~1 s, so start after it) |
+| P4 | d7d34576-82d5-415d-a18b-da39d55ede94 | 0.7–1.6 s (start frame only; hard cut in and out) |
+| P5→P6 | cc78dd59-f822-4ad5-862e-979fbc73a18b | full, slowed to 4.67 s |
+| P6→P7 | 3b011c8e-7e22-4dab-9d05-44bb0e7ccf99 | full |
+| P7→P8 | 730a7f51-39b3-4873-8b6e-f29b9945d25e | full (stars sparkle as he counts) |
+| P8→P9 | f4d035cf-5ef4-4640-a642-6169e3e323c8 | full |
+| P9→P10 | e76b65a0-3e7c-404e-8cb9-1ea743ac5cf5 | full; the town lights come on at ~0.8 s |
+
+**Voices (no captions, user's choice):** Seed Audio 1.0 on Higgsfield with the
+character's picture as the voice reference (`image_references`), which gave a real
+child's voice for Rayan; Gemini TTS voices all read as adults. Rayan "Nothing ever
+works here!" 870caf8a-6379-496d-bbef-8fe407bc1ef9 (panel 2 frame as reference);
+Rayan "The stars… two." 0f0e0f54-f484-4619-befb-89142e3ddd29 (Rayan sheet);
+Jiddo a77177fb-4a7d-4c83-b40a-bab5f63a109f (Jiddo sheet; the take referenced on
+the rooftop frame added "Astaghfirullah", rejected). Pauses inside the lines
+tightened in the edit.
+
+**Edit (30.0 s):** 25→30 fps (minterpolate mci). Rayan 1.3 s, match 4.05 s, Jiddo
+5.85–9.1 s, Rayan 9.0–10.6 s; recitation from 10.45 s (voice 10.75–29.85 s):
+"He has granted you all that you asked" over the counting start, "if you tried
+to count… never number them" over the counting, flop and Jiddo's smile, the last
+phrase as the town lights up; the card (Amiri Quran Arabic in its three phrases,
+short English, reference, reciter) fades in from 26.9 s. Sound: Epidemic Sound
+motor shut-down, match strike, village night crickets (ducked under the
+recitation), town ambience as the lights return. No music. -14 LUFS. Script:
+`assemble.py` (kept in the session scratchpad).
 
 ## Continuity sheet
 
@@ -115,7 +158,8 @@ for a dark interior during a power cut.
   moon high on the left.
 - **Positions:** living room: Rayan front, Jiddo in the armchair behind on the
   left. Rooftop: Jiddo LEFT, Rayan RIGHT for the whole scene; the green minaret
-  in the background left; the stairwell door behind Rayan on the right.
+  in the background left; the stairwell door behind Rayan on the right, its
+  stairs going DOWN into the house (they climbed up in panel 4).
 - **Props:** the brass lantern, lit from panel 3, set on the parapet behind Jiddo
   (on his left) from panel 5 and stays there. The tablet stays in the living room (not on the
   roof). The standing fan by the window. Jiddo's wooden bead bracelet in every
