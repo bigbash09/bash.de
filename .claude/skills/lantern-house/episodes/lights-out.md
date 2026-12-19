@@ -8,7 +8,9 @@
 - **Status:** story approved (chosen over "Not Enough Beads", kept below).
   Storyboard approved with two fixes (stairs in panels 8 and 10 must go DOWN).
   Animation pass 1 (30 s, Minshawi) delivered December 2026 for review:
-  `assets/episodes/lights-out/lights-out_30s.mp4`. Sheet:
+  `assets/episodes/lights-out/lights-out_30s.mp4` (Jiddo: Seed Audio, sheet
+  reference) and `lights-out_30s_landon-jiddo.mp4` (same picture, Jiddo voiced by
+  the "Landon" preset the user picked). Choose one. Sheet:
   `assets/episodes/lights-out/storyboard.jpg`.
 
 ## Source block
@@ -140,7 +142,11 @@ works here!" 870caf8a-6379-496d-bbef-8fe407bc1ef9 (panel 2 frame as reference);
 Rayan "The stars… two." 0f0e0f54-f484-4619-befb-89142e3ddd29 (Rayan sheet);
 Jiddo a77177fb-4a7d-4c83-b40a-bab5f63a109f (Jiddo sheet; the take referenced on
 the rooftop frame added "Astaghfirullah", rejected). Pauses inside the lines
-tightened in the edit.
+tightened in the edit. Alternate Jiddo: the "Landon" preset (voice_id
+dc1c0a41-53cd-53af-aec5-ab637840505f, picked by the user in the voice list), take
+1f8dde26-4e1d-41a4-b0bb-43cf1d61561b, placed at 6.05 s. Landon is a deep adult
+voice (F0 ~105–135 Hz), so it was tried for Jiddo, never Rayan. Audio-only remix
+script: `mix_alt.py` (scratchpad).
 
 **Edit (30.0 s):** 25→30 fps (minterpolate mci). Rayan 1.3 s, match 4.05 s, Jiddo
 5.85–9.1 s, Rayan 9.0–10.6 s; recitation from 10.45 s (voice 10.75–29.85 s):
