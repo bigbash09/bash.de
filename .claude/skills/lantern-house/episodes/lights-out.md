@@ -116,8 +116,8 @@ for a dark interior during a power cut.
 - **Positions:** living room: Rayan front, Jiddo in the armchair behind on the
   left. Rooftop: Jiddo LEFT, Rayan RIGHT for the whole scene; the green minaret
   in the background left; the stairwell door behind Rayan on the right.
-- **Props:** the brass lantern, lit from panel 3, set on the parapet between them
-  from panel 5 and stays there. The tablet stays in the living room (not on the
+- **Props:** the brass lantern, lit from panel 3, set on the parapet behind Jiddo
+  (on his left) from panel 5 and stays there. The tablet stays in the living room (not on the
   roof). The standing fan by the window. Jiddo's wooden bead bracelet in every
   panel he is in.
 - **Outfits:** canonical (cast.md). Rayan has no backpack at home; Jiddo wears
