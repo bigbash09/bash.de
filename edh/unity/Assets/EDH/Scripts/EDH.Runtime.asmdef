@@ -1,0 +1,1 @@
+{ "name": "EDH.Runtime", "rootNamespace": "EDH", "references": ["Unity.XR.Oculus"], "includePlatforms": [], "excludePlatforms": [], "autoReferenced": true }

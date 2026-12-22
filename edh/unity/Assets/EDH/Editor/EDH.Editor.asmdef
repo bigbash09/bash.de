@@ -1,0 +1,1 @@
+{ "name": "EDH.Editor", "rootNamespace": "EDH.EditorTools", "references": ["EDH.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.XR.Oculus", "Unity.XR.Management", "Unity.XR.Management.Editor"], "includePlatforms": ["Editor"], "excludePlatforms": [], "autoReferenced": true }
