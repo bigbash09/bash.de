@@ -1,6 +1,6 @@
 # Ten Seconds (Surah Al-Fatihah, picture story)
 
-- **Status:** story approved by the user December 2026; pictures to be made in Claude chat, none generated yet.
+- **Status:** story approved by the user December 2026; pictures to be made on Higgsfield, none generated yet.
 - **Cast (user's choice):** Rayan, his mother Salma (first episode) and his father Kareem. No Jiddo.
 - **Replaces** "He Answers You" (reused video frames, one room) and "Say It Again" (journey with Jiddo; commit 85a10c4).
 - **Format:** 20 single 4:5 pictures, 3D look, one picture per image with a bubble and/or short line. A new place in
@@ -12,8 +12,8 @@
 - **Credits:** the user wants none spent. Unlimited is refused in Claude Code, so pictures are made in Claude chat.
 
 ## Workflow
-1. In Claude chat with Higgsfield connected, attach `claude-chat-handoff.md` and say "Follow this file".
-2. Bring the job ids back; download each into `art/<n>.png`; set bubbles in `place.json`; run `node compose.mjs`.
+1. On higgsfield.ai (user's choice): paste `higgsfield-paste.md`. Or in Claude chat: attach `claude-chat-handoff.md`.
+2. Find the pictures in the Higgsfield library (or by job id); download each into `art/<n>.png`; set bubbles in `place.json`; run `node compose.mjs`.
 `build.py` is the single source for text and prompts.
 
 ## Pictures

@@ -68,7 +68,7 @@ for s in out:
 rows='\n'.join(f"| {s['n']} | {s['place']} | {s['bubble']['speaker']+': '+s['bubble']['text'] if s['bubble'] else ''} | {' '.join(x for x in [s['verse'] and '1:%d.'%s['verse']['num'],s['answer'] and s['answer']['text'],s['caption']] if x)} |" for s in out)
 (H/'README.md').write_text(f"""# Ten Seconds (Surah Al-Fatihah, picture story)
 
-- **Status:** story approved by the user December 2026; pictures to be made in Claude chat, none generated yet.
+- **Status:** story approved by the user December 2026; pictures to be made on Higgsfield, none generated yet.
 - **Cast (user's choice):** Rayan, his mother Salma (first episode) and his father Kareem. No Jiddo.
 - **Replaces** "He Answers You" (reused video frames, one room) and "Say It Again" (journey with Jiddo; commit 85a10c4).
 - **Format:** 20 single 4:5 pictures, 3D look, one picture per image with a bubble and/or short line. A new place in
@@ -80,8 +80,8 @@ rows='\n'.join(f"| {s['n']} | {s['place']} | {s['bubble']['speaker']+': '+s['bub
 - **Credits:** the user wants none spent. Unlimited is refused in Claude Code, so pictures are made in Claude chat.
 
 ## Workflow
-1. In Claude chat with Higgsfield connected, attach `claude-chat-handoff.md` and say "Follow this file".
-2. Bring the job ids back; download each into `art/<n>.png`; set bubbles in `place.json`; run `node compose.mjs`.
+1. On higgsfield.ai (user's choice): paste `higgsfield-paste.md`. Or in Claude chat: attach `claude-chat-handoff.md`.
+2. Find the pictures in the Higgsfield library (or by job id); download each into `art/<n>.png`; set bubbles in `place.json`; run `node compose.mjs`.
 `build.py` is the single source for text and prompts.
 
 ## Pictures
@@ -104,3 +104,32 @@ rows='\n'.join(f"| {s['n']} | {s['place']} | {s['bubble']['speaker']+': '+s['bub
 - Allah's words appear only in a gold box with the reference; nothing is drawn.
 """)
 print(len(out),'pictures')
+
+# --- higgsfield-paste.md: for higgsfield.ai itself (chat assistant, or image tool one prompt at a time)
+NAME=dict(rayan='rayan-sheet.jpg',salma='salma-front.webp',kareem='kareem-sheet.jpg',whisper='whisper-sheet.jpg')
+P=["""# TEN SECONDS: 20 pictures
+
+Make 20 separate pictures that tell one story, one picture per prompt below.
+
+**Settings for every picture**
+- Model: Nano Banana (whichever version is Unlimited on my plan) or Seedream 4.5 Unlimited. Use the same model for all 20.
+- Unlimited must be ON. If a picture would cost credits, stop and tell me instead of making it.
+- Shape: 4:5 portrait (use 3:4 if 4:5 is not offered). One picture per prompt.
+- Do not add text, speech bubbles, panels or borders. I add those later.
+- Do not use any of my older pictures or videos as a reference, only the character pictures listed here.
+
+**Character pictures (already in my uploads)**
+
+| Name | File | Library id |
+|---|---|---|
+"""+'\n'.join(f"| {w.title() if w!='whisper' else 'The Whisper'} | {NAME[w]} | {REF[w]} |" for w in NAME)+"""
+
+**Order:** make pictures 3, 5 and 7 first and show them to me. After I say they look right, make the rest in number order.
+
+---
+"""]
+for s in out:
+    att=' + '.join('The Whisper' if w=='whisper' else w.title() for w in s['who'])
+    if s['pair']: att+=f" + the finished picture {s['pair']} (same place)"
+    P.append(f"## Picture {s['n']}: {s['place']}\nAttach: **{att}**\n\n```\n{s['prompt']}\n```\n")
+(H/'higgsfield-paste.md').write_text('\n'.join(P))
