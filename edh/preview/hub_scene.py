@@ -107,7 +107,7 @@ o=box((.06,0,.355),(.56,.60,.012),canvas,a,.004,(0,-.285,0)); o=box((-.345,0,.60
 for s in(-1,1): box((0,s*w,.594),(.5,.055,.012),canvas,a,.004)
 a=A(ped(4,'EasternEurope'),1.40,.2)          # red wedge and circle
 cyl((0,.05,0),.15,.05,ivory,a,(0,math.pi/2,0),bevel=.004)
-me=bpy.data.meshes.new('w'); P=[(-.05,-.23,.17),(-.05,-.13,-.12),(-.05,.09,-.01)]; V=P+[(x+.12,y,z) for x,y,z in P]; me.from_pydata(V,[],[(0,1,2),(3,5,4),(0,3,4,1),(1,4,5,2),(2,5,3,0)]); o=bpy.data.objects.new('w',me); C.objects.link(o); fin(o,red,a,bevel=.003)
+me=bpy.data.meshes.new('w'); P=[(-.05,-.23,.17),(-.05,-.13,-.12),(-.05,.09,-.01)]; V=P+[(x+.12,y,z) for x,y,z in P]; me.from_pydata(V,[],[(0,1,2),(3,5,4),(0,3,4,1),(1,4,5,2),(2,5,3,0)]); import bmesh as bmh_; bw=bmh_.new(); bw.from_mesh(me); bmh_.ops.recalc_face_normals(bw,faces=bw.faces); bw.to_mesh(me); bw.free(); o=bpy.data.objects.new('w',me); C.objects.link(o); fin(o,red,a,bevel=.003)
 a=A(ped(5,'TheAmericas'),1.36,.2)            # stone with Maya bar-and-dot numeral 13
 box((0,0,0),(.11,.30,.32),stone,a,.018)
 for z in(-.085,-.03): box((.058,0,z),(.03,.21,.038),stone,a,.01)

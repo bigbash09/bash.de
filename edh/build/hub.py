@@ -3,7 +3,7 @@ import os, sys, math
 sys.path[:0]=[os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','preview'),os.path.dirname(os.path.abspath(__file__))]
 import hub_scene as hs, bpy
 from edhlib import *
-fast='--fast' in sys.argv; S=bpy.context.scene; cycles(); q=(lambda a,b:b if fast else a)
+fast='--fast' in sys.argv; only=next((a[7:] for a in sys.argv if a.startswith('--only=')),'abcd'); S=bpy.context.scene; cycles(); q=(lambda a,b:b if fast else a)
 if 'Pedestals' in bpy.data.objects: bpy.data.objects.remove(bpy.data.objects['Pedestals'])
 for c in bpy.data.curves: 
     if c.name.startswith('txt'): c.resolution_u=5; c.bevel_resolution=3
@@ -41,7 +41,9 @@ for n,objs in dyn.items():
 col=lambda o:o.users_collection[0].name
 grp=dict(G_Ceiling_Structure='b',G_Track_Lighting='b',G_HVAC='b',C_Shell='c',C_Floor='c',C_Ceiling='c',C_Doors='c',C_Fixtures='c',Context='d'); parts={k:[] for k in 'abcd'}
 for o in static:
-    m=world_mesh(o,dg); ensure_uv(m); parts[grp.get(col(o),'a')].append(link(m,o.name,W))
+    m=world_mesh(o,dg); ensure_uv(m)
+    if o.name.startswith('Metal_Deck'): m.flip_normals()     # modelled facing the roof; the headset only draws front sides
+    parts[grp.get(col(o),'a')].append(link(m,o.name,W))
 for o in geo: o.hide_render=True; o.hide_viewport=True
 views=[(x+.13*(i%3),y,z) for i,(x,y,z) in enumerate((x,y,z) for x in(.5,3,6,9,12,15,18,20.4) for y in(.5,3.2,6,9,11.5) for z in(.35,1.6,2.3))]
 plain=[]; R=Room('Hub'); keep={}
@@ -69,12 +71,12 @@ if not '--geometry' in sys.argv:
             for n in m.node_tree.nodes:
                 if n.type=='BSDF_PRINCIPLED':
                     metal.append((m,n,n.inputs['Metallic'].default_value,[l.from_socket for l in n.inputs['Metallic'].links]))
-    panorama('Hub',(12.0,6.0,1.6),q(64,16))
+    if only=='abcd': panorama('Hub',(12.0,6.0,1.6),q(64,16))
     for m,n,v,ls in metal:
         [m.node_tree.links.remove(l) for l in list(n.inputs['Metallic'].links)]; n.inputs['Metallic'].default_value=0
 for o in seen:
     g=o.name.split('_')[1][0]; unwrap(o,{'a':.0035,'b':.0012,'c':.004,'d':.01}[g])
-    if '--geometry' not in sys.argv: bake(o,size[g],samp[g],'Hub_'+g)
+    if '--geometry' not in sys.argv and g in only: bake(o,size[g],samp[g],'Hub_'+g)
     R.add(o,lightmap='Hub_'+g,name='Static_'+g)
 if '--geometry' not in sys.argv:
     for m,n,v,ls in metal:

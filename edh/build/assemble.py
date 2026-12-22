@@ -3,7 +3,7 @@ import os, sys, shutil, glob, json, zipfile
 H=os.path.dirname(os.path.abspath(__file__)); O=H+'/out'; U=os.path.abspath(H+'/../unity'); A=U+'/Assets/EDH'
 def fresh(d): shutil.rmtree(d,ignore_errors=True); os.makedirs(d); return d
 def copy(pat,d,need=1): f=sorted(glob.glob(pat)); assert len(f)>=need,pat; [shutil.copy2(x,d) for x in f]; return len(f)
-rooms=['Hub','Bauhaus1','Common']; d=fresh(A+'/Rooms'); [copy(f'{O}/rooms/{r}.edhroom',d) for r in rooms if os.path.exists(f'{O}/rooms/{r}.edhroom')]
+rooms=['Hub','Bauhaus1','Common']; d=fresh(A+'/Rooms'); [copy(f'{O}/{"rooms" if r=="Common" else "unity"}/{r}.edhroom',d,'--zip' in sys.argv) for r in rooms]
 d=fresh(A+'/Light'); n=copy(O+'/unity/*.png',d); copy(O+'/unity/*.edhcube',d); copy(O+'/unity/*_light.json',d)
 used=set()
 for r in glob.glob(A+'/Rooms/*.edhroom'):

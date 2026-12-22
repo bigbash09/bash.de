@@ -201,7 +201,7 @@ namespace EDH
                 var s = Copy(common, "Study_" + names[i], root); var slot = info.Point("Study_" + (i + 1)); if (s == null) continue;
                 Vector3 p; Quaternion q; Slot(slot, out p, out q); s.localPosition = p; s.localRotation = q;
             }
-            root.SetPositionAndRotation(at.pos, Quaternion.Euler(0, at.yaw, 0));
+            root.SetPositionAndRotation(at.pos, Quaternion.Euler(0, at.yaw - 90f, 0));      // the frame is modelled facing +X
             return root;
         }
 

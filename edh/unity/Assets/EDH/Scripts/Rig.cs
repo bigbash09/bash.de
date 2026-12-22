@@ -64,6 +64,7 @@ namespace EDH
             QualitySettings.vSyncCount = 0;
             if (VR)
             {
+                XRDevice.DisableAutoXRCameraTracking(cam, true);        // this script moves the camera
                 XRSettings.eyeTextureResolutionScale = 1.15f;
                 Application.targetFrameRate = -1;
 #if UNITY_ANDROID && !UNITY_EDITOR

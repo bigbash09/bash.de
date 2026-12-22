@@ -1,13 +1,24 @@
-# Experiential Design History (EDH)
+# Experiential Design History: Quest app
 
-VR experience for Meta Quest 3S, built in Unity on top of the gallery in `../gallery3d`.
+| Folder | What it holds |
+|---|---|
+| `unity/` | The Unity 2022.3.62f3 project: scripts, shaders, one-click setup. Its rooms, light, pictures and sounds are made by `build/` and not kept in git. |
+| `build/` | Everything that makes those files. |
+| `preview/` | The gallery scene (`hub_scene.py`) and preview renders. |
 
-- `preview/hub_preview.py` builds the hub (welcome panel, globe, six pedestals, floating title) inside the gallery `.blend` and renders it.
-  - Needs `gallery3d/export/` first: `python ../gallery3d/make_all.py --no-render`
-  - Then: `python preview/hub_preview.py welcome hub popup` (`--fast` for quick tests)
-- `preview/ui/` holds the panel and label designs (HTML); `node preview/ui/shoot.js` turns them into `preview/tex/*.png`.
-- `preview/renders/` holds the finished previews.
+## Remaking the content (Blender 5 as a Python module, Node with Playwright)
 
-Fonts: Jost and Fredoka, both under the SIL Open Font License. Map outline: Natural Earth (public domain).
+```
+python build/studio_textures.py ; node build/art/make_art.js
+python build/hub.py ; python build/studio.py ; python build/common.py   # rooms and baked light
+python build/finish.py Hub Bauhaus1                                     # denoise, reflections, textures
+node build/make_ui.js ; python build/make_voice.py ; python build/make_sound.py
+python build/assemble.py --zip                                          # build/out/EDH_Quest_Build1.zip
+```
 
-Not built yet: the Unity project, controllers, voice, and the Bauhaus rooms. The flow and build order are in the "Flow and build plan" tab of the project document.
+`hub.py --only=bcd` rebakes single light maps, `--geometry` changes moving parts and named points without baking.
+
+## Checks
+
+`build/check/view.js` draws the finished files with the headset's formulas. `compile_scripts.py` and `compile_shaders.py`
+compile the C# and shaders against an unpacked copy of Unity's own libraries (paths at the top of each file).

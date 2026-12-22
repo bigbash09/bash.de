@@ -1,8 +1,10 @@
 """Turn raw bakes into headset files: denoised lightmaps, the reflection cube, resized textures.   python finish.py Hub [Bauhaus1 ...]"""
 import os, sys, json, struct, glob, ctypes, numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
+from scipy.ndimage import gaussian_filter, uniform_filter, label, find_objects, distance_transform_edt
 H=os.path.dirname(os.path.abspath(__file__)); O=os.path.join(H,'out'); D=os.path.join(O,'unity'); os.makedirs(D,exist_ok=True)
 import oidn
+from stitch import stitch
 dev=oidn.NewDevice(); oidn.CommitDevice(dev)
 def denoise(a):
     a=np.ascontiguousarray(a.astype(np.float32)); r=np.zeros_like(a); f=oidn.NewFilter(dev,'RTLightmap'); h,w,_=a.shape
@@ -15,13 +17,41 @@ def fill(a,mask,n=64):
     low=a/np.maximum(m,1e-6)[...,None]*(m>0)[...,None]+(m==0)[...,None]*a[m>0].mean(0)
     for a,m in reversed(pyr): low=low.repeat(2,0).repeat(2,1); low=np.where(m[...,None]>0,a,low)
     return low
+def outline(room,lm,N):
+    """which light map pixels lie on a surface, from the room file (the bake also smears noisy edge pixels outwards)"""
+    b=open(f'{O}/rooms/{room}.edhroom','rb').read(); n=int.from_bytes(b[8:12],'little'); d=json.loads(b[12:12+n]); st=12+n; im=Image.new('1',(N,N)); dr=ImageDraw.Draw(im)
+    for m in d['meshes']:
+        if m['lightmap']!=lm: continue
+        p=np.frombuffer(b,np.float32,m['verts']*11,st+m['vo']).reshape(-1,11)[:,8:10]*[N,-N]+[-.5,N-.5]
+        for q in p[np.concatenate([np.frombuffer(b,np.uint32,s['count'],st+s['io']) for s in m['subs']]).reshape(-1,3)].tolist(): dr.polygon([tuple(x) for x in q],fill=1)
+    return np.array(im)
+def around(a,mask,sig):
+    """average of nearby surface pixels"""
+    w=gaussian_filter(mask.astype(np.float32),sig); return np.dstack([gaussian_filter(a[...,k]*mask,sig) for k in range(3)])/np.maximum(w,1e-6)[...,None],w>1e-3
+def grow(a,mask,n=5):
+    a=a*mask[...,None]; m=mask.copy()
+    for _ in range(n):
+        f=uniform_filter(a,(3,3,1)); w=uniform_filter(m.astype(np.float32),3); new=(w>.05)&~m; a[new]=(f/np.maximum(w,1e-6)[...,None])[new]; m|=new
+    return a,m
+def strips(a,mask,sig=5.):
+    """thin strips are too narrow for the denoiser, so average each one along its own length"""
+    L,n=label(mask,np.ones((3,3))); near=distance_transform_edt(mask)
+    for i,s in enumerate(find_objects(L),1):
+        m=L[s]==i; t=near[s][m].max()
+        if t>7: continue
+        w=gaussian_filter(m.astype(np.float32),sig); k=np.clip((7.5-t)/3,0,1)
+        b=np.dstack([gaussian_filter(a[s][...,j]*m,sig) for j in range(3)])/np.maximum(w,1e-6)[...,None]; a[s][m]=(a[s]*(1-k)+b*k)[m]
+    return a
 def srgb(x): x=np.clip(x,0,1); return np.where(x<=.0031308,12.92*x,1.055*x**(1/2.4)-.055)     # what the headset undoes when it reads the picture
 def enc(a,R): return (srgb(a/R)*255+.5).astype(np.uint8)
 def dither(a,R): x=srgb(a/R)*255; return np.clip(x+np.random.default_rng(0).random(x.shape),0,255).astype(np.uint8)
 def room(n):
+    stitch(f'{O}/rooms/{n}.edhroom',f'{D}/{n}.edhroom')
     meta={}
-    for p in sorted(glob.glob(f'{O}/raw/{n}_?.npy')):
-        a=np.load(p); k=os.path.basename(p)[:-4]; m=a[...,3]>0; c=np.minimum(a[...,:3],40); c=fill(c,m); c=np.maximum(denoise(c),0); R=float(np.clip(np.percentile(c[m],99.8),2,8)); meta[k]=round(R,3)
+    for p in sorted(glob.glob(f'{O}/raw/{n}_[a-z].npy')):
+        a=np.load(p); k=os.path.basename(p)[:-4]; m=a[...,3]>0; c=np.minimum(a[...,:3],40); u=outline(n,k,len(a)); fit=(u&m).sum()/u.sum(); assert fit>.98,(k,'does not match its room file',fit); u&=m; c=strips(c,u)
+        s_,ok=around(c,u,3.); one=np.maximum(denoise(fill(np.where(u[...,None],c,s_),u|ok)),0)      # first pass: only to get clean borders
+        e,g=grow(one,u,9); two=np.maximum(denoise(fill(np.where(u[...,None],c,e),g)),0); c,g=grow(two,u); c=fill(c,g); m=u; R=float(np.clip(np.percentile(c[m],99.8),2,8)); meta[k]=round(R,3)
         Image.fromarray(dither(c,R)).save(f'{D}/{k}.png'); print(k,c.shape,'range %.2f'%R)
     e=np.load(f'{O}/raw/{n}_pano.npy').astype(np.float64); h,w,_=e.shape; R=16.; th=(np.arange(h)+.5)/h*np.pi; ph=(np.arange(w)+.5)/w*2*np.pi-np.pi
     # Blender panorama camera looks along +Y at the centre, +X to the right -> Unity +Z centre, +X right

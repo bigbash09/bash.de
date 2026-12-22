@@ -69,6 +69,7 @@ def bake(o,size,samples,name):
     a=np.empty(size*size*4,np.float32); im.pixels.foreach_get(a); a=a.reshape(size,size,4); d=os.path.join(OUT,'raw'); os.makedirs(d,exist_ok=True)
     np.save(os.path.join(d,name+'.npy'),a[::-1]); log('baked',name,'%.0fs'%(time.time()-t),'max',float(a[...,:3].max()),'fill %.2f'%(a[...,3]>0).mean())
 def bake_ao(o):
+    bpy.context.scene.world.light_settings.distance=.22      # only close contact darkens a moving object
     me=o.data; c=me.color_attributes.get('AO') or me.color_attributes.new('AO','BYTE_COLOR','CORNER'); me.color_attributes.active_color=c; S=bpy.context.scene; S.cycles.samples=48
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
     bpy.ops.object.bake(type='AO',target='VERTEX_COLORS')
@@ -85,10 +86,9 @@ def material_info(m,extra={}):
     if b:
         i=b.inputs; d['base']=img(i['Base Color']); d['color']=[1,1,1] if d['base'] else srgb(i['Base Color'].default_value); d['normal']=img(i['Normal'])
         r=img(i['Roughness'])
-        if r:
-            im=bpy.data.images.load(r,check_existing=True); a=np.empty(im.size[0]*im.size[1]*im.channels,np.float32); im.pixels.foreach_get(a); d['rough']=round(float(a.reshape(-1,im.channels)[:,0].mean()),3)
-        else: d['rough']=round(i['Roughness'].default_value,3)
-        mt=img(i['Metallic']); d['metal']=.9 if mt else round(i['Metallic'].default_value,3)
+        def mean(p): im=bpy.data.images.load(p,check_existing=True); a=np.empty(im.size[0]*im.size[1]*im.channels,np.float32); im.pixels.foreach_get(a); return round(float(a.reshape(-1,im.channels)[:,0].mean()),3)
+        d['rough']=mean(r) if r else round(i['Roughness'].default_value,3)
+        mt=img(i['Metallic']); d['metal']=mean(mt) if mt else round(i['Metallic'].default_value,3)
         e=i['Emission Strength'].default_value; ei=img(i['Emission Color'])
         if e>0 and ei: d.update(kind='unlit',base=ei,color=[1,1,1],emission=e)
         elif e>0 and max(i['Emission Color'].default_value[:3])>0: d.update(kind='unlit',base='',color=srgb(i['Emission Color'].default_value),emission=e)
