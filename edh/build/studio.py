@@ -44,6 +44,7 @@ def ball(l,r,m,name='ball',parent=None,s=(1,1,1),seg=24):
     def f(b): bmesh.ops.create_uvsphere(b,u_segments=seg,v_segments=seg//2,radius=r); bmesh.ops.scale(b,vec=s,verts=b.verts)
     return new(bm(f),m,name,l,(0,0,0),parent,True)
 def lathe(l,prof,m,name='lathe',parent=None,v=28,rot=(0,0,0)):
+    if sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(prof,prof[1:]+prof[:1]))<0: prof=prof[::-1]      # outside must face out
     def f(b):
         rings=[[b.verts.new((r*math.cos(2*pi*i/v),r*math.sin(2*pi*i/v),z)) for i in range(v)] for r,z in prof]
         for a,c in zip(rings,rings[1:]):
@@ -85,12 +86,17 @@ box((X/2,.01,.07),(X,.03,.14),frame,'Skirt'); box((X-.01,Y/2,.07),(.03,Y,.14),fr
 for y0,y1 in((0,8.),(9.2,Y)): box((.008,(y0+y1)/2,1.16),(.03,y1-y0,.05),frame,'Rail')
 box((X-.008,Y/2,1.16),(.03,Y,.05),frame,'Rail'); box((X/2,.008,1.16),(X,.03,.05),frame,'Rail')
 bd=quad(30,13.2,mat('Backdrop',img='backdrop',e=1.15),(4,24,3.7),-pi/2,name='BACKDROP')
+for s_ in(-1,1):                                       # mirrored copies, so the street carries on past the picture
+    k=quad(30,13.2,mat('Backdrop'),(4+30*s_,24,3.7),-pi/2,name='BACKDROP')
+    for u in k.data.uv_layers['UVMap'].data: u.uv=(1-u.uv[0],u.uv[1])
 # door, hinged on its north side, opening away from the room
 for y in(8.0,9.2): box((-.1,y,1.14),(.34,.1,2.28),frame,'DoorFrame')
 box((-.1,8.6,2.31),(.34,1.3,.1),frame,'DoorFrame')
 hinge=empty((-.03,9.15,0),0,'P_Door'); d=lambda l,s,m=pine,**k: box(l,s,m,'DOOR',hinge,**k)
 d((-.02,-.55,1.11),(.045,1.08,2.2)); [d((.012,-.55,z),(.03,1.0,.14),beam) for z in(.25,1.1,1.95)]; cyl((.05,-1.0,1.08),.016,.06,brass,'DOOR',hinge,(0,pi/2,0)); box((.075,-.94,1.08),(.02,.15,.022),brass,'DOOR',hinge)
-quad(1.5,2.6,mat('Door_Light','fff0d2',e=3.2),(-.62,8.6,1.2),0,name='DOORGLOW')
+quad(1.36,2.4,mat('Door_Light','fff0d2',e=3.2),(-2.3,8.6,1.2),0,name='DOORGLOW')      # a short passage, bright at its far end
+box((-1.29,8.6,-.02),(2.06,1.36,.04),mat('Studio_Floor'),'passage',bevel=0); box((-1.29,8.6,2.42),(2.06,1.36,.04),mat('Studio_Plaster'),'passage',bevel=0); [box((-1.29,y,1.2),(2.06,.04,2.44),mat('Studio_Plaster'),'passage',bevel=0) for y in(7.9,9.3)]
+l=bpy.data.lights.new('p','AREA'); l.shape='RECTANGLE'; l.size=1.3; l.size_y=2.3; l.energy=30; l.color=(1,.9,.74); o=bpy.data.objects.new('p',l); C.objects.link(o); o.location=(-2.27,8.6,1.2); o.rotation_euler=(0,-pi/2,0)
 # ---- stove, pipe, coal ----
 st=empty((7.35,4.55,0),0,'stove'); cyl((0,0,.62),.23,.78,iron,'stove',st); cyl((0,0,1.03),.26,.05,iron,'stove',st,bevel=.01); cyl((0,0,.24),.27,.05,iron,'stove',st,bevel=.01); [cyl((.17*math.cos(a),.17*math.sin(a),.11),.02,.22,iron,'stove',st) for a in(.8,2.4,3.9,5.5)]
 [cyl((0,0,z),.238,.02,iron,'stove',st) for z in(.45,.62,.8)]; box((-.225,0,.52),(.05,.2,.2),iron,'stove',st); quad(.13,.05,mat('Embers','ff7a22',e=6),(-.253,0,.47),pi,st)
@@ -135,7 +141,7 @@ for i in range(6): box((6.65+random.uniform(-.05,.05),8.1+random.uniform(-.03,.0
 lathe((1.35,5.75,.78),[(0,.003),(.05,.003),(.055,.13),(.05,.13),(.045,.01)],terra,'pot'); [tube([(1.35,5.75,.8),(1.35+random.uniform(-.07,.07),5.75+random.uniform(-.07,.07),1.03)],.005,pine,'brush') for _ in range(5)]; box((1.0,5.5,.785),(.4,.52,.008),paper,'sheet',bevel=0,rot=(0,0,.2))
 # hanging lamps
 for i,(x,y) in enumerate([(4.05,5.3),(1.75,5.6),(6.6,7.7)]):
-    lathe((x,y,2.35),[(.03,.17),(.05,.16),(.06,.1),(.21,.0),(.205,-.004),(.055,.09),(.02,.09)],mat('Enamel_Green','2f4a3c',.3),'lamp'); tube([(x,y,2.5),(x,y,Z-.02 if abs(y-5)>.12 else 3.85)],.004,ink,'cord',res=1); ball((x,y,2.4),.032,mat('Bulb','ffd9a0',e=22),'BULB',seg=12)
+    lathe((x,y,2.35),[(.02,.09),(.055,.09),(.205,-.004),(.21,.0),(.06,.1),(.05,.16),(.03,.17)],mat('Enamel_Green','2f4a3c',.3),'lamp'); tube([(x,y,2.5),(x,y,Z-.02 if abs(y-5)>.12 else 3.85)],.004,ink,'cord',res=1); ball((x,y,2.4),.032,mat('Bulb','ffd9a0',e=22),'BULB',seg=12)
     l=bpy.data.lights.new('l','POINT'); l.energy=26; l.color=(1,.72,.42); l.shadow_soft_size=.05; o=bpy.data.objects.new('l',l); C.objects.link(o); o.location=(x,y,2.33)
 # ---- the five objects, and the piece to make ----
 piv={}
@@ -158,7 +164,7 @@ p=at('Mat_Glass',(.05,.08,.09)); box((0,0,0),(.09,.012,.1),mat('Glass_Green','7f
 p=at('Mat_Wool',(.17,.06,.1)); ball((0,0,0),.052,mat('Wool_Ochre'),'mwo',p); [tube([(.053*math.cos(a)*math.cos(q),.053*math.sin(a)*math.cos(q)*math.cos(j)-.053*math.sin(q)*math.sin(j),.053*math.sin(a)*math.cos(q)*math.sin(j)+.053*math.sin(q)*math.cos(j)) for a in [2*pi*n/22 for n in range(22)]],.0028,mat('Wool_Ochre'),'mwo',p,True,1) for j in(0,.7,1.4,2.1) for q in(-.25,0,.25)]
 p=at('Mat_Fur',(.12,-.08,.08)); ball((0,0,0),.07,mat('Fur'),'mf',p,(1.1,.75,.35))
 #  4 light and dark, on the easel: five loose layers
-b=easel(5.55,7.25,-2.0,.69,.92,None,.95); bpy.context.view_layer.update()
+b=easel(5.55,7.25,-2.0,.69,.92,None,.95); bpy.context.view_layer.update(); tones=b.matrix_world.copy()
 for i in range(5):
     e=dyn('Tone_%d'%(i+1),b.matrix_world@Vector((.003+.002*i,0,0))); e.rotation_mode='QUATERNION'; e.rotation_quaternion=b.matrix_world.to_quaternion(); quad(.69,.92,mat('Tone%d'%(i+1),img='tone_%d'%(i+1),r=.85,alpha=i>0),(0,0,0),0,e)
 #  5 three plaster shapes on a shelf, east wall
@@ -182,6 +188,12 @@ for a,b in wins:
     l=bpy.data.lights.new('sky','AREA'); l.shape='RECTANGLE'; l.size=b-a; l.size_y=zt-zb; l.energy=260; l.color=(.82,.91,1); o=bpy.data.objects.new('sky',l); C.objects.link(o); o.location=((a+b)/2,Y+.32,(zb+zt)/2); o.rotation_euler=(-pi/2-.0,0,0); o.visible_camera=False
 bpy.context.view_layer.update()
 # ---- finish: evaluate, uv, group ----
+if '--backs' in sys.argv:                              # which surfaces would vanish in the headset because they face away?
+    from collections import Counter; k=Counter(); g_=bpy.context.evaluated_depsgraph_get(); random.seed(3)
+    for _ in range(60000):
+        d=Vector([random.gauss(0,1) for _ in range(3)]).normalized(); h,p_,n_,f_,o_,m_=S.ray_cast(g_,Vector((random.uniform(.6,7.4),random.uniform(.6,9.4),random.uniform(1.0,1.9))),d)
+        if h and n_.dot(d)>0: k[(o_.name,o_.data.materials[0].name)]+=1
+    print('backs',k.most_common(20)); sys.exit()
 dg=bpy.context.evaluated_depsgraph_get(); geo=[o for o in C.objects if o.type in('MESH','CURVE')]
 def tex_uv(m,q):
     ensure_uv(m); uv=m.uv_layers['UVMap'].data
@@ -221,11 +233,12 @@ st_=join(stat,'Studio'); seen,hid=visible_split([st_],views,W); bpy.data.objects
 glow=[x for n,x in oth.items() if n=='Glass']; [setattr(x,'hide_render',True) for x in glow]; unwrap(o,.0025)
 if not geom:
     panorama('Bauhaus1',(4.0,4.6,1.6),q(64,16)); mt=bpy.data.materials['Steel_Plate'].node_tree.nodes['Principled BSDF']; [setattr(M[k].node_tree.nodes['Principled BSDF'].inputs['Metallic'],'default_value',0) for k in('Steel_Plate','Brass_Old')]
+    [setattr(x,'hide_render',True) for x in made.values()]     # things that move must not leave dark patches behind
     bake(o,q(2048,512),q(72,16),'Bauhaus1_a'); [setattr(M[k].node_tree.nodes['Principled BSDF'].inputs['Metallic'],'default_value',1) for k in('Steel_Plate','Brass_Old')]
 R.add(o,lightmap='Bauhaus1_a',name='Static_a'); [R.add(x,name=n) for n,x in oth.items()]
 for n,x in made.items():
-    if not geom: [setattr(y,'hide_render',True) for y in made.values()]; x.hide_render=False; bake_ao(x)
+    [setattr(y,'hide_render',True) for y in made.values()]; x.hide_render=False; bake_ao(x)
     R.add(x,P[n],name=n)
-R.point('Spawn',(4.0,1.5,0),pi/2); R.point('Programme',(.05,3.0,1.73),0); R.point('Timetable',(.04,5.2,1.86),0); R.point('MaterialBox',(1.95,5.45,.95),-pi/2); R.point('Tones',b.matrix_world.translation,-2.0); R.point('Shapes',(X-.12,2.75,1.45),pi); R.point('Make',(4.05,5.4,1.06),-pi/2); R.point('Door',(.0,8.6,1.2),0)
+R.point('Spawn',(4.0,1.5,0),pi/2); R.point('Programme',(.05,3.0,1.73),0); R.point('Timetable',(.04,5.2,1.86),0); R.point('MaterialBox',(1.95,5.45,.95),-pi/2); R.point('Tones',tones.translation,-2.0); R.point('Shapes',(X-.12,2.75,1.45),pi); R.point('Make',(4.05,5.4,1.06),-pi/2); R.point('Door',(.0,8.6,1.2),0)
 for i,s in enumerate(slots): R.point('Slot_%d'%(i+1),s,-pi/2,tilt=round(math.degrees(.16),1))
-R.save(floor=[dict(min=u3((.4,.45,0)),max=u3((7.6,9.6,0)))],block=[dict(pos=u3((x,y,0)),r=r) for x,y,r in[(7.35,4.55,.5),(2.35,8.35,.55),(6.7,1.75,.5),(5.55,7.25,.5),(1.2,6.35,.3),(2.4,4.85,.3),(4.9,6.15,.3),(5.85,7.7,.3),(3.1,6.25,.3)]],blockBoxes=[dict(min=u3((x-w/2-.18,y-d/2-.18,0)),max=u3((x+w/2+.18,y+d/2+.18,1))) for x,y,w,d in[(1.75,5.6,1.9,.85),(4.05,5.3,1.7,.95),(6.6,7.95,.8,1.7)]],exposure=2**.3,ambient=1.0)
+R.save(floor=[dict(min=u3((.4,.45,0)),max=u3((7.6,9.6,0)))],block=[dict(pos=u3((x,y,0)),r=r) for x,y,r in[(7.35,4.55,.5),(2.35,8.35,.55),(6.7,1.75,.5),(5.55,7.25,.5),(1.2,6.35,.3),(2.4,4.85,.3),(4.9,6.15,.3),(5.85,7.7,.3),(3.1,6.25,.3)]],blockBoxes=[dict(min=u3((x-w/2-.18,y-d/2-.18,0)),max=u3((x+w/2+.18,y+d/2+.18,1))) for x,y,w,d in[(1.75,5.6,1.9,.85),(4.05,5.3,1.7,.95),(6.6,7.95,.8,1.7)]],exposure=2**.3,ambient=1.2)

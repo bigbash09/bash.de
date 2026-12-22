@@ -72,7 +72,8 @@ def bake_ao(o):
     bpy.context.scene.world.light_settings.distance=.22      # only close contact darkens a moving object
     me=o.data; c=me.color_attributes.get('AO') or me.color_attributes.new('AO','BYTE_COLOR','CORNER'); me.color_attributes.active_color=c; S=bpy.context.scene; S.cycles.samples=48
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
-    bpy.ops.object.bake(type='AO',target='VERTEX_COLORS')
+    others=[x for x in S.objects if x is not o and not x.hide_render]; [setattr(x,'hide_render',True) for x in others]      # it will move, so only its own shape counts
+    bpy.ops.object.bake(type='AO',target='VERTEX_COLORS'); [setattr(x,'hide_render',False) for x in others]
 # ---- materials -> json ----
 def srgb(c): return [round(float(12.92*x if x<=.0031308 else 1.055*x**(1/2.4)-.055),4) for x in c[:3]]
 def material_info(m,extra={}):
