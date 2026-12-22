@@ -44,7 +44,7 @@ for n,who,place,scene,bub,cap,verse,ans,pair in S:
          else "Leave calm empty space across the top quarter and along the bottom edge.")
     if n in (10,17): sp=sp.replace("Only these named characters, one copy of each","The named characters appear once each").replace("Exactly one named character in the picture. ","Rayan appears once. ")
     out.append(dict(n=n,title="Ten Seconds" if n==1 else None,place=place,who=who,refs=[REF[w] for w in who],pair=pair,
-     prompt=f"Stylised 3D animated feature film still, vertical 4:5, West Africa. {scene}. {looks}Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. {sp} No text, no letters, no speech bubbles, no watermark.",
+     prompt=f"Stylised 3D animated feature film still, vertical 4:5, West Africa. {scene}. {looks}Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. Use the attached character pictures only for faces, hair and clothes; do NOT copy their stiff standing pose: give a natural acting pose, gesture and expression that fit the moment. One single full-frame picture, not a comic page, not a collage, no panels or borders. {sp} No text, no letters, no speech bubbles, no watermark.",
      bubble=dict(zip(('speaker','text','kind'),bub)) if bub else None,caption=cap,
      verse=dict(num=verse[0],ar=V[verse[0]],en=verse[1]) if verse else None,
      answer=dict(text=ans[0],lead=ans[1],src='Hadith Qudsi · Sahih Muslim 395') if ans else None))
@@ -133,3 +133,14 @@ for s in out:
     if s['pair']: att+=f" + the finished picture {s['pair']} (same place)"
     P.append(f"## Picture {s['n']}: {s['place']}\nAttach: **{att}**\n\n```\n{s['prompt']}\n```\n")
 (H/'higgsfield-paste.md').write_text('\n'.join(P))
+
+# --- copy-page/index.html: one card per picture with a Copy button
+import base64,io,html
+from PIL import Image
+C=H/'../../assets/characters'
+def thumb(f,box):
+    i=Image.open(C/f).convert('RGB').crop(box).resize((150,150)); b=io.BytesIO(); i.save(b,'JPEG',quality=82); return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
+T=dict(rayan=thumb('rayan-front.webp',(380,60,1140,820)),salma=thumb('salma-front.webp',(480,60,1140,720)),kareem=thumb('kareem-front.webp',(520,30,1080,590)),whisper=thumb('whisper-sheet.jpg',(790,0,1330,540)))
+D=[dict(n=s['n'],place=s['place'],who=s['who'],pair=s['pair'],prompt=s['prompt'],line=(s['bubble'] or {}).get('text') or s['caption'] or (s['verse'] or {}).get('en','')) for s in out]
+t=(H/'copy-page/template.html').read_text()
+(H/'copy-page/index.html').write_text(t.replace('/*DATA*/',json.dumps(D,ensure_ascii=False).replace('</','<\\/')).replace('/*THUMBS*/',json.dumps(T)))
