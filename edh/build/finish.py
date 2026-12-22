@@ -38,8 +38,8 @@ def strips(a,mask,sig=5.):
     L,n=label(mask,np.ones((3,3))); near=distance_transform_edt(mask)
     for i,s in enumerate(find_objects(L),1):
         m=L[s]==i; t=near[s][m].max()
-        if t>7: continue
-        w=gaussian_filter(m.astype(np.float32),sig); k=np.clip((7.5-t)/3,0,1)
+        if t>7 and (t>14 or m.sum()>900): continue
+        w=gaussian_filter(m.astype(np.float32),sig); k=np.clip((7.5-t)/3,0,1) if t<=7 else .9      # small patches: too few pixels to denoise
         b=np.dstack([gaussian_filter(a[s][...,j]*m,sig) for j in range(3)])/np.maximum(w,1e-6)[...,None]; a[s][m]=(a[s]*(1-k)+b*k)[m]
     return a
 def srgb(x): x=np.clip(x,0,1); return np.where(x<=.0031308,12.92*x,1.055*x**(1/2.4)-.055)     # what the headset undoes when it reads the picture
