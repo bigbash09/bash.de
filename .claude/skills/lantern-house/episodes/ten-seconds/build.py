@@ -1,4 +1,4 @@
-"""Ten Seconds: single source for the story. Writes slides.json, claude-chat-handoff.md and README.md's table."""
+"""Ten Seconds: single source for the story. Writes slides.json, higgsfield-paste.md, copy-page/index.html and README.md's table."""
 import json, pathlib
 H=pathlib.Path(__file__).parent
 V={i:json.loads((H/'fatihah.json').read_text('utf-8-sig'))['verse'][f'verse_{i}'].replace('\ufeff','') for i in range(1,8)}
@@ -44,7 +44,7 @@ for n,who,place,scene,bub,cap,verse,ans,pair in S:
          else "Leave calm empty space across the top quarter and along the bottom edge.")
     if n in (10,17): sp=sp.replace("Only these named characters, one copy of each","The named characters appear once each").replace("Exactly one named character in the picture. ","Rayan appears once. ")
     out.append(dict(n=n,title="Ten Seconds" if n==1 else None,place=place,who=who,refs=[REF[w] for w in who],pair=pair,
-     prompt=f"Stylised 3D animated feature film still, vertical 4:5, West Africa. {scene}. {looks}Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. Use the attached character pictures only for faces, hair and clothes; do NOT copy their stiff standing pose: give a natural acting pose, gesture and expression that fit the moment. One single full-frame picture, not a comic page, not a collage, no panels or borders. {sp} No text, no letters, no speech bubbles, no watermark.",
+     prompt=f"Stylised 3D animated feature film still, vertical portrait, West Africa. {scene}. {looks}Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. Use the attached character pictures only for faces, hair and clothes; do NOT copy their stiff standing pose: give a natural acting pose, gesture and expression that fit the moment. One single full-frame picture, not a comic page, not a collage, no panels or borders. {sp} No text, no letters, no speech bubbles, no watermark.",
      bubble=dict(zip(('speaker','text','kind'),bub)) if bub else None,caption=cap,
      verse=dict(num=verse[0],ar=V[verse[0]],en=verse[1]) if verse else None,
      answer=dict(text=ans[0],lead=ans[1],src='Hadith Qudsi · Sahih Muslim 395') if ans else None))
@@ -64,7 +64,6 @@ RULES
 """]
 for s in out:
     L.append(f"PICTURE {s['n']}: {s['place']}\nREFS: {', '.join(s['refs'])}\n"+(f"SAME PLACE AS: picture {s['pair']}\n" if s['pair'] else '')+f"PROMPT: {s['prompt']}\n")
-(H/'claude-chat-handoff.md').write_text('\n'.join(L))
 rows='\n'.join(f"| {s['n']} | {s['place']} | {s['bubble']['speaker']+': '+s['bubble']['text'] if s['bubble'] else ''} | {' '.join(x for x in [s['verse'] and '1:%d.'%s['verse']['num'],s['answer'] and s['answer']['text'],s['caption']] if x)} |" for s in out)
 (H/'README.md').write_text(f"""# Ten Seconds (Surah Al-Fatihah, picture story)
 
@@ -77,10 +76,10 @@ rows='\n'.join(f"| {s['n']} | {s['place']} | {s['bubble']['speaker']+': '+s['bub
   to the sea each verse becomes real, until he is lost on the beach and says it slowly for the first time.
 - **Lesson:** Al-Fatihah is not a race; you are talking to Allah, and He answers.
 - **Source:** the user's Tafsir Ibn Kathir text; hadith qudsi Sahih Muslim 395 (Abu Hurayrah).
-- **Credits:** the user wants none spent. Unlimited is refused in Claude Code, so pictures are made in Claude chat.
+- **Credits:** the user wants none spent. Unlimited works only on the higgsfield.ai website (Higgsfield help centre, checked 22 Dec 2026): never through MCP, the CLI, Canvas or Supercomputer, so not in Claude chat either. Unlimited for 365 days on Plus: Kling Image 4.0 (to 2K), Seedream 4.5, Seedream 5.0 Lite, Nano Banana, Flux.2 Pro (to 2K). Nano Banana 3 only on annual Plus, 7 days.
 
 ## Workflow
-1. On higgsfield.ai (user's choice): paste `higgsfield-paste.md`. Or in Claude chat: attach `claude-chat-handoff.md`.
+1. On higgsfield.ai with Kling Image 4.0, 3:4, 2K, Unlimited ON: use the copy page (`copy-page/index.html`), one prompt at a time.
 2. Find the pictures in the Higgsfield library (or by job id); download each into `art/<n>.png`; set bubbles in `place.json`; run `node compose.mjs`.
 `build.py` is the single source for text and prompts.
 
@@ -112,9 +111,9 @@ P=["""# TEN SECONDS: 20 pictures
 Make 20 separate pictures that tell one story, one picture per prompt below.
 
 **Settings for every picture**
-- Model: Nano Banana (whichever version is Unlimited on my plan) or Seedream 4.5 Unlimited. Use the same model for all 20.
+- Model: Kling Image 4.0 at 2K, with the Unlimited toggle ON. Use it for all 20. (Not Nano Banana 3: that one spends credits on a monthly Plus plan.)
 - Unlimited must be ON. If a picture would cost credits, stop and tell me instead of making it.
-- Shape: 4:5 portrait (use 3:4 if 4:5 is not offered). One picture per prompt.
+- Shape: 3:4 portrait. One picture per prompt: the image page treats everything pasted as ONE prompt, so paste one box at a time.
 - Do not add text, speech bubbles, panels or borders. I add those later.
 - Do not use any of my older pictures or videos as a reference, only the character pictures listed here.
 

@@ -9,10 +9,10 @@
   to the sea each verse becomes real, until he is lost on the beach and says it slowly for the first time.
 - **Lesson:** Al-Fatihah is not a race; you are talking to Allah, and He answers.
 - **Source:** the user's Tafsir Ibn Kathir text; hadith qudsi Sahih Muslim 395 (Abu Hurayrah).
-- **Credits:** the user wants none spent. Unlimited is refused in Claude Code, so pictures are made in Claude chat.
+- **Credits:** the user wants none spent. Unlimited works only on the higgsfield.ai website (Higgsfield help centre, checked 22 Dec 2026): never through MCP, the CLI, Canvas or Supercomputer, so not in Claude chat either. Unlimited for 365 days on Plus: Kling Image 4.0 (to 2K), Seedream 4.5, Seedream 5.0 Lite, Nano Banana, Flux.2 Pro (to 2K). Nano Banana 3 only on annual Plus, 7 days.
 
 ## Workflow
-1. On higgsfield.ai (user's choice): paste `higgsfield-paste.md`. Or in Claude chat: attach `claude-chat-handoff.md`.
+1. On higgsfield.ai with Kling Image 4.0, 3:4, 2K, Unlimited ON: use the copy page (`copy-page/index.html`), one prompt at a time.
 2. Find the pictures in the Higgsfield library (or by job id); download each into `art/<n>.png`; set bubbles in `place.json`; run `node compose.mjs`.
 `build.py` is the single source for text and prompts.
 
