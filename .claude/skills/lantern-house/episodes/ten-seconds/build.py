@@ -68,7 +68,7 @@ for s in out:
 rows='\n'.join(f"| {s['n']} | {s['place']} | {s['bubble']['speaker']+': '+s['bubble']['text'] if s['bubble'] else ''} | {' '.join(x for x in [s['verse'] and '1:%d.'%s['verse']['num'],s['answer'] and s['answer']['text'],s['caption']] if x)} |" for s in out)
 (H/'README.md').write_text(f"""# Ten Seconds (Surah Al-Fatihah, picture story)
 
-- **Status:** story and prompts written December 2026, awaiting the user's review; no pictures generated yet.
+- **Status:** story approved by the user December 2026; pictures to be made in Claude chat, none generated yet.
 - **Cast (user's choice):** Rayan, his mother Salma (first episode) and his father Kareem. No Jiddo.
 - **Replaces** "He Answers You" (reused video frames, one room) and "Say It Again" (journey with Jiddo; commit 85a10c4).
 - **Format:** 20 single 4:5 pictures, 3D look, one picture per image with a bubble and/or short line. A new place in
