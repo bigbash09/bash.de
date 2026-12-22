@@ -1,0 +1,472 @@
+[
+ {
+  "n": 1,
+  "title": "Ten Seconds",
+  "place": "Coast road above the sea",
+  "who": [
+   "kareem",
+   "salma",
+   "rayan"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "29471bde-aab5-4e86-8ca9-91c12748ca42",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Epic wide shot from a green hilltop: a red coast road curves down to a sparkling blue sea with palm trees and tiny fishing boats; Kareem, Salma and Rayan stand with their backs to us beside a cream saloon car with a loaded roof rack, Rayan in the middle holding both their hands. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers). Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Kareem, Salma, Rayan. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": "A family story about Surah Al-Fatihah",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 2,
+  "title": null,
+  "place": "School yard, afternoon",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A sunny West African school yard with a mango tree and children playing far behind, out of focus: Rayan jumps in the air, triumphant, holding up a black wristwatch like a trophy. Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Al-Fatihah in TEN seconds! New record!",
+   "kind": "speech"
+  },
+  "caption": "After Qur'an class.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 3,
+  "title": null,
+  "place": "School gate",
+  "who": [
+   "salma"
+  ],
+  "refs": [
+   "29471bde-aab5-4e86-8ca9-91c12748ca42"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Outside a yellow school gate with a pink bougainvillea and a parked bicycle, warm afternoon sun: medium shot of Salma bending slightly forward, hands together, proud and curious, a playful look in her eyes. Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Salma",
+   "text": "MashaAllah! And what did you say to Allah?",
+   "kind": "speech"
+  },
+  "caption": "Mama asks him one question.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 4,
+  "title": null,
+  "place": "Painted school wall",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. In front of a school wall painted with plain bright shapes: close-up of Rayan, his grin fading, eyes looking up to one side, scratching his curls, the black wristwatch dangling from his fingers. Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Um… I don't know.",
+   "kind": "speech"
+  },
+  "caption": "He knew every word, but not what he was saying.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 5,
+  "title": null,
+  "place": "Inside the family car, early morning",
+  "who": [
+   "kareem",
+   "salma",
+   "rayan"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "29471bde-aab5-4e86-8ca9-91c12748ca42",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Inside a cream saloon car seen from the bonnet through the windscreen, early morning light on a busy street: Kareem at the wheel with his hand on the key, Salma in the passenger seat smiling back, Rayan leaning forward between the front seats, his father's black wristwatch, far too big, hanging loose on his left wrist. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers). Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Kareem, Salma, Rayan. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Kareem",
+   "text": "To the sea! What do we say first?",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": {
+   "num": 1,
+   "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+   "en": "In the Name of Allah, the Most Gracious, the Most Merciful."
+  },
+  "answer": null
+ },
+ {
+  "n": 6,
+  "title": null,
+  "place": "Waterfall in the rainforest",
+  "who": [
+   "salma",
+   "rayan"
+  ],
+  "refs": [
+   "29471bde-aab5-4e86-8ca9-91c12748ca42",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A tall waterfall in deep green rainforest, a small rainbow in the spray, blue butterflies, monkeys in the vines: Rayan stands on a wet rock with his arms wide open and his head back in wonder, his father's black wristwatch, far too big, hanging loose on his left wrist; Salma stands beside him, laughing, one hand on his shoulder. Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Salma, Rayan. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Mama… who looks after ALL of this?",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": {
+   "num": 2,
+   "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+   "en": "All praise and thanks be to Allah, the Lord of all that exists."
+  },
+  "answer": null
+ },
+ {
+  "n": 7,
+  "title": null,
+  "place": "Palm grove, dappled light",
+  "who": [
+   "salma",
+   "rayan"
+  ],
+  "refs": [
+   "29471bde-aab5-4e86-8ca9-91c12748ca42",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A quiet palm grove with dappled light and a fallen coconut: Rayan sits on a log with a small scrape on his knee and one tear on his cheek; Salma kneels in front of him, gently tying a clean orange cloth round the knee, looking up at him with great love. Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Salma, Rayan. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": "In Arabic, a mother's womb is ‘raham’. Allah took its name from His own: Ar‑Rahman.",
+  "verse": {
+   "num": 3,
+   "ar": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+   "en": "The Most Gracious, the Most Merciful."
+  },
+  "answer": null
+ },
+ {
+  "n": 8,
+  "title": null,
+  "place": "Potters' village, rows of clay pots",
+  "who": [
+   "rayan",
+   "whisper"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698",
+   "6f45d356-f36f-4a05-8f68-755b6bc8a951"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A potters' village by the road, hundreds of red clay pots drying in rows in the sun, nobody around: one big pot lies broken with a football among the pieces; Rayan stands over it with both hands on his head; the Whisper leans over his shoulder pointing away, his side of the picture tinted violet. Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). The Whisper from his attached sheet (lean cartoon figure, crimson oversized tee, smoke-grey jeans, spiky flame-shaped dark hair, amber eyes, sly comic grin, wisps of violet smoke, slightly translucent; playful, not scary, no horns). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Rayan, Whisper. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "The Whisper",
+   "text": "Run! Nobody saw you.",
+   "kind": "whisper"
+  },
+  "caption": "Then his ball hit the biggest pot.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 9,
+  "title": null,
+  "place": "Between the pots, father and son",
+  "who": [
+   "kareem",
+   "rayan"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": 8,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The same potters' village: Kareem crouches down to Rayan's height between the rows of clay pots, both hands on the boy's shoulders, serious but kind; Rayan looks at the ground, the broken pot beside them. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Kareem, Rayan. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Kareem",
+   "text": "Allah saw. One Day, He will ask us.",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": {
+   "num": 4,
+   "ar": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+   "en": "The Owner of the Day of Recompense."
+  },
+  "answer": null
+ },
+ {
+  "n": 10,
+  "title": null,
+  "place": "Potter's workshop door",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The shady doorway of a potter's thatched workshop, a potter's wheel and wet clay inside: Rayan holds out his own small handful of coins to a kind old potter woman in a clay-stained indigo wrapper and headscarf, his eyes honest and nervous; she smiles with surprise. Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Rayan appears once. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "It was me. I'm sorry.",
+   "kind": "speech"
+  },
+  "caption": "The hard thing, and the right thing.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 11,
+  "title": null,
+  "place": "Rope bridge above the forest",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. High above the misty rainforest, a long narrow rope bridge with wooden planks: Rayan stands frozen at the start, gripping both ropes, knees shaking, looking down between the planks, his father's black wristwatch, far too big, hanging loose on his left wrist. Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "I can't do it!",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 12,
+  "title": null,
+  "place": "Middle of the rope bridge",
+  "who": [
+   "kareem",
+   "salma",
+   "rayan"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "29471bde-aab5-4e86-8ca9-91c12748ca42",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": 11,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The same rope bridge high above the misty rainforest, sun breaking through: Rayan takes a brave step in the middle of the bridge; Kareem is in front of him walking backwards with open arms, Salma close behind him with her hands ready. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers). Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Kareem, Salma, Rayan. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Salma",
+   "text": "Ask Allah first. Then take one step.",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": {
+   "num": 5,
+   "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+   "en": "You alone we worship, and You alone we ask for help."
+  },
+  "answer": null
+ },
+ {
+  "n": 13,
+  "title": null,
+  "place": "Wide beach, windy late afternoon",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A wide golden beach in strong wind, painted fishing boats, rolling waves, late-afternoon sun: Rayan runs at full speed after a red kite whose string has slipped away, laughing, not looking back, his father's black wristwatch, far too big, hanging loose on his left wrist. Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Come back, kite!",
+   "kind": "speech"
+  },
+  "caption": "At last, the sea.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 14,
+  "title": null,
+  "place": "Empty beach, sea mist at nightfall",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A long empty beach at nightfall with thick blue sea mist, dark shapes of fishing boats: Rayan small and alone in the middle of the picture, the broken red kite under his arm, turning round, frightened. Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Mama? …Baba?",
+   "kind": "speech"
+  },
+  "caption": "When he looked up, everyone was gone.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 15,
+  "title": null,
+  "place": "On the sand between the boats",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": 14,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The same misty beach at night, sheltered between two painted wooden fishing boats: Rayan kneels on the sand, open hands raised in du'a in front of his chest, eyes closed, a tear on his cheek, his face calm; the black wristwatch lies forgotten on the sand. Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Guide us… to the straight path.",
+   "kind": "speech"
+  },
+  "caption": "This time, he didn't count the seconds.",
+  "verse": {
+   "num": 6,
+   "ar": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+   "en": "Guide us to the straight path."
+  },
+  "answer": null
+ },
+ {
+  "n": 16,
+  "title": null,
+  "place": "Shoreline, lanterns in the mist",
+  "who": [
+   "kareem",
+   "salma"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "29471bde-aab5-4e86-8ca9-91c12748ca42"
+  ],
+  "pair": 14,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The same misty beach at night: Salma and Kareem run towards us along the edge of the water, Salma in front holding up a bright lantern, her other arm reaching out, both faces full of relief. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers). Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Kareem, Salma. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Salma",
+   "text": "RAYAN!",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 17,
+  "title": null,
+  "place": "Path of lanterns to the fishing village",
+  "who": [
+   "kareem",
+   "salma",
+   "rayan"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "29471bde-aab5-4e86-8ca9-91c12748ca42",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The mist has cleared: a straight sandy path runs from the beach to a fishing village, lined on both sides by smiling fishermen and their families holding lanterns; seen from behind, Kareem, Salma and Rayan walk along it with their arms round each other, Rayan in the middle. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers). Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. The named characters appear once each: Kareem, Salma, Rayan. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": null,
+  "verse": {
+   "num": 7,
+   "ar": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+   "en": "The way of those on whom You have granted Your grace, not of those who earned Your anger, nor of those who went astray."
+  },
+  "answer": null
+ },
+ {
+  "n": 18,
+  "title": null,
+  "place": "Driftwood fire on the beach",
+  "who": [
+   "salma",
+   "rayan"
+  ],
+  "refs": [
+   "29471bde-aab5-4e86-8ca9-91c12748ca42",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Beside a small driftwood fire on the sand, clear starry sky and quiet waves: Rayan leans against Salma, wrapped in a woven blanket; she looks down at him, firelight on her face, telling him something precious. Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Salma, Rayan. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Salma",
+   "text": "Each time you say Al-Fatihah, Allah answers you.",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 19,
+  "title": null,
+  "place": "Prayer by the sea, moonlight",
+  "who": [
+   "kareem",
+   "salma",
+   "rayan"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "29471bde-aab5-4e86-8ca9-91c12748ca42",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. On mats on the sand by a calm moonlit sea, seen from behind at a respectful distance: Kareem stands in prayer in front as imam, Rayan stands beside him on his right, Salma stands in her own row behind them; all with hands folded, barefoot, very still. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers). Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Kareem, Salma, Rayan. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": "That night, he says every word slowly.",
+  "verse": null,
+  "answer": {
+   "text": "“I have divided the prayer into two halves between Myself and My servant, and My servant shall have what he asks for.”",
+   "lead": "Allah says in a hadith qudsi:",
+   "src": "Hadith Qudsi · Sahih Muslim 395"
+  }
+ },
+ {
+  "n": 20,
+  "title": null,
+  "place": "Fishing pier, sunrise",
+  "who": [
+   "kareem",
+   "rayan"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The end of a wooden fishing pier at pink sunrise, gulls above: Rayan holds out the black wristwatch to Kareem with both hands and a peaceful smile; Kareem, touched, closes his own hand over the boy's. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers). Rayan, the son, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Kareem, Rayan. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Here, Baba. I'm not racing any more.",
+   "kind": "speech"
+  },
+  "caption": "Al-Fatihah is not a race. You are talking to Allah, and He answers.",
+  "verse": null,
+  "answer": null
+ }
+]
