@@ -1,0 +1,456 @@
+[
+ {
+  "n": 1,
+  "title": "Say It Again",
+  "place": "Red road, giant baobab, sunrise",
+  "who": [
+   "jiddo",
+   "rayan"
+  ],
+  "refs": [
+   "f7ebb676-d3d8-4ca2-b629-c87be9bed900",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Epic wide shot: a red dirt road winds through golden savannah grass beneath one gigantic baobab tree at sunrise; Jiddo and Rayan are small on the road, walking hand in hand away from us, Jiddo carrying a round woven basket covered with a yellow cloth. Jiddo, the grandfather, from his attached sheet (70, white ankle-length thobe with stand collar, white knitted kufi with a thin gold band, cream shawl with gold embroidered border over both shoulders, short white beard, wooden bead bracelet, white socks, brown leather sandals). Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Jiddo, Rayan. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": "A journey through Surah Al-Fatihah",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 2,
+  "title": null,
+  "place": "Neighbourhood masjid steps, dawn",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The front steps of a small neighbourhood masjid with a green minaret at blue dawn, shoes lined up on the steps: medium shot of Rayan sitting on the lowest step tying his sneakers, cheeks puffed out, bored and grumpy. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Al-Fatihah AGAIN? We say it every day!",
+   "kind": "speech"
+  },
+  "caption": "After Fajr.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 3,
+  "title": null,
+  "place": "Masjid courtyard, neem tree",
+  "who": [
+   "jiddo"
+  ],
+  "refs": [
+   "f7ebb676-d3d8-4ca2-b629-c87be9bed900"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The masjid's sandy courtyard under a big neem tree, clay water pots in a row, first pink light through the leaves: medium shot of Jiddo turning back towards us, one eyebrow raised, amused, holding out an open hand in invitation. Jiddo, the grandfather, from his attached sheet (70, white ankle-length thobe with stand collar, white knitted kufi with a thin gold band, cream shawl with gold embroidered border over both shoulders, short white beard, wooden bead bracelet, white socks, brown leather sandals). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Jiddo",
+   "text": "Come on a journey with me, Rayan. Then ask me again.",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 4,
+  "title": null,
+  "place": "Family compound gate, morning",
+  "who": [
+   "kareem",
+   "salma",
+   "rayan"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "29471bde-aab5-4e86-8ca9-91c12748ca42",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Outside a blue metal compound gate with bougainvillea over the wall, bright early morning, a parked motorbike: Kareem kneels to tighten the straps of Rayan's backpack, Salma stands beside them holding out a round woven basket covered with a yellow cloth. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers, black watch on the left wrist). Salma, the mother, from her attached picture (35, rust-terracotta hijab, ankle-length kaftan in blue, burnt-orange and mustard African wax print, gold bangles on both wrists). Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Kareem, Salma, Rayan. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Kareem",
+   "text": "I'll meet you in the village before dark!",
+   "kind": "speech"
+  },
+  "caption": "Mama baked bread for Jiddo's old village.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 5,
+  "title": null,
+  "place": "Misty river bank, painted canoe",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A misty river bank with reeds and a long wooden canoe painted in bright patterns: Rayan has one foot in the wobbling canoe and one on the bank, arms out for balance, nervous and excited. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Bismillah!",
+   "kind": "speech"
+  },
+  "caption": "Every good thing starts with His Name.",
+  "verse": {
+   "num": 1,
+   "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+   "en": "In the Name of Allah, the Most Gracious, the Most Merciful."
+  },
+  "answer": null
+ },
+ {
+  "n": 6,
+  "title": null,
+  "place": "Middle of a wide river, sunrise",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The middle of a wide shining river at golden sunrise: Rayan kneels at the front of the painted canoe, mouth open in wonder, hundreds of white birds lifting off the water around him, silver fish jumping, a hippo's ears and eyes above the surface far behind. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Who takes care of ALL of them?",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": {
+   "num": 2,
+   "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+   "en": "All praise and thanks be to Allah, the Lord of all that exists."
+  },
+  "answer": null
+ },
+ {
+  "n": 7,
+  "title": null,
+  "place": "Green millet farm, sudden rain",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A green millet farm in sudden warm rain with sun still shining: Rayan crouches laughing under one giant banana leaf, sharing it with a mother goat and two tiny wet baby goats, raindrops sparkling on every plant. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": "Rain on every farm. Mercy for all creation.",
+  "verse": {
+   "num": 3,
+   "ar": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+   "en": "The Most Gracious, the Most Merciful."
+  },
+  "answer": null
+ },
+ {
+  "n": 8,
+  "title": null,
+  "place": "Crowded market, mango stall",
+  "who": [
+   "rayan",
+   "whisper"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698",
+   "6f45d356-f36f-4a05-8f68-755b6bc8a951"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A colourful village market, a mango stall with nobody behind it: Rayan looks down at too many coins in his open palm, a mango in his other hand; the Whisper leans over his shoulder grinning, his side of the picture tinted violet. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). The Whisper from his attached sheet (lean cartoon figure, crimson oversized tee, smoke-grey jeans, spiky flame-shaped dark hair, amber eyes, sly comic grin, wisps of violet smoke, slightly translucent; playful, not scary, no horns). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Rayan, Whisper. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "The Whisper",
+   "text": "She gave you too much. Keep it! Nobody saw.",
+   "kind": "whisper"
+  },
+  "caption": "At the market.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 9,
+  "title": null,
+  "place": "Dye yard, hanging indigo cloths",
+  "who": [
+   "rayan",
+   "whisper"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698",
+   "6f45d356-f36f-4a05-8f68-755b6bc8a951"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A narrow yard of hanging indigo and orange dyed cloths behind the market: Rayan stands firm, eyes closed, one fist holding the coins against his chest; behind him the Whisper bursts into thin violet smoke with a comic look of shock. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). The Whisper from his attached sheet (lean cartoon figure, crimson oversized tee, smoke-grey jeans, spiky flame-shaped dark hair, amber eyes, sly comic grin, wisps of violet smoke, slightly translucent; playful, not scary, no horns). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Rayan, Whisper. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "A‘udhu billahi minash-shaytanir-rajim!",
+   "kind": "speech"
+  },
+  "caption": "“I seek refuge with Allah from the cursed Shaytan.”",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 10,
+  "title": null,
+  "place": "Back at the mango stall, late morning",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": 8,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The same colourful market in bright late-morning sun, the mango stall still unattended: Rayan on tiptoe places the coins in a small calabash bowl on the stall counter, a quiet proud smile. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "One Day, I'll be asked about this.",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": {
+   "num": 4,
+   "ar": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+   "en": "The Owner of the Day of Recompense."
+  },
+  "answer": null
+ },
+ {
+  "n": 11,
+  "title": null,
+  "place": "Deep stone well, burning noon",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. An old round stone well in wide dry savannah under a white-hot sky, one thorn tree: Rayan leans back pulling a thick rope with all his strength, sneakers sliding in the dust, teeth clenched, face shining with sweat. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "It's… too… heavy!",
+   "kind": "speech"
+  },
+  "caption": "One deep well. One small boy.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 12,
+  "title": null,
+  "place": "The well, water at last",
+  "who": [
+   "jiddo",
+   "rayan"
+  ],
+  "refs": [
+   "f7ebb676-d3d8-4ca2-b629-c87be9bed900",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": 11,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The same old stone well: Jiddo stands behind Rayan and both pull the rope together, a full bucket swings up over the edge, cool water splashing and sparkling, both laughing. Jiddo, the grandfather, from his attached sheet (70, white ankle-length thobe with stand collar, white knitted kufi with a thin gold band, cream shawl with gold embroidered border over both shoulders, short white beard, wooden bead bracelet, white socks, brown leather sandals). Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Jiddo, Rayan. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": "Ask Allah first. Then pull.",
+  "verse": {
+   "num": 5,
+   "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+   "en": "You alone we worship, and You alone we ask for help."
+  },
+  "answer": null
+ },
+ {
+  "n": 13,
+  "title": null,
+  "place": "Crossroads in a dust storm",
+  "who": [
+   "jiddo",
+   "rayan"
+  ],
+  "refs": [
+   "f7ebb676-d3d8-4ca2-b629-c87be9bed900",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A lonely crossroads in a thick orange harmattan dust storm, three roads disappearing into the dust: Jiddo holds his shawl around Rayan like a shelter, bending down to speak to him, calm; Rayan clings to the basket, frightened. Jiddo, the grandfather, from his attached sheet (70, white ankle-length thobe with stand collar, white knitted kufi with a thin gold band, cream shawl with gold embroidered border over both shoulders, short white beard, wooden bead bracelet, white socks, brown leather sandals). Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Jiddo, Rayan. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Jiddo",
+   "text": "Rayan… what do you ask Allah for, every single day?",
+   "kind": "speech"
+  },
+  "caption": "Then the dust came, and the road disappeared.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 14,
+  "title": null,
+  "place": "Inside the dust storm",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": 13,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Inside the same orange dust storm: close-up of Rayan, hair blown sideways, both hands open in front of him in du'a, eyes suddenly wide and bright because he has understood something. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Guide us to the straight path!",
+   "kind": "speech"
+  },
+  "caption": "The words he was tired of saying.",
+  "verse": {
+   "num": 6,
+   "ar": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+   "en": "Guide us to the straight path."
+  },
+  "answer": null
+ },
+ {
+  "n": 15,
+  "title": null,
+  "place": "Straight road to the village, dusk",
+  "who": [
+   "rayan",
+   "kareem"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698",
+   "134fbc30-50c9-406e-8489-297a34cd901f"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The dust has cleared at violet dusk: one perfectly straight road runs to a village of round mud-brick houses with glowing windows; far down the road Kareem stands waving a bright lantern above his head; in the foreground Rayan, seen from behind, runs towards him with both arms up. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers, black watch on the left wrist). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Rayan, Kareem. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "BABA!",
+   "kind": "speech"
+  },
+  "caption": "The road was there all along.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 16,
+  "title": null,
+  "place": "Village square, shared bread",
+  "who": [
+   "jiddo",
+   "kareem",
+   "rayan"
+  ],
+  "refs": [
+   "f7ebb676-d3d8-4ca2-b629-c87be9bed900",
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. The village square at nightfall, strings of lanterns between round mud-brick houses: Jiddo, Kareem and Rayan sit in a wide circle on mats with smiling old men, women and children of the village, all sharing round loaves of bread from a round woven basket covered with a yellow cloth. Jiddo, the grandfather, from his attached sheet (70, white ankle-length thobe with stand collar, white knitted kufi with a thin gold band, cream shawl with gold embroidered border over both shoulders, short white beard, wooden bead bracelet, white socks, brown leather sandals). Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers, black watch on the left wrist). Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, rust-orange backpack, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. The named characters appear once each: Jiddo, Kareem, Rayan. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": null,
+  "verse": {
+   "num": 7,
+   "ar": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+   "en": "The way of those on whom You have granted Your grace, not of those who earned Your anger, nor of those who went astray."
+  },
+  "answer": null
+ },
+ {
+  "n": 17,
+  "title": null,
+  "place": "Campfire outside the village, stars",
+  "who": [
+   "jiddo"
+  ],
+  "refs": [
+   "f7ebb676-d3d8-4ca2-b629-c87be9bed900"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Beside a small campfire on a sandy hill outside the village, huge night sky: medium close-up of Jiddo leaning in, firelight on his face, one finger raised, about to tell a wonderful secret. Jiddo, the grandfather, from his attached sheet (70, white ankle-length thobe with stand collar, white knitted kufi with a thin gold band, cream shawl with gold embroidered border over both shoulders, short white beard, wooden bead bracelet, white socks, brown leather sandals). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Jiddo",
+   "text": "Now the secret. Each time you say it, Allah answers you.",
+   "kind": "speech"
+  },
+  "caption": null,
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 18,
+  "title": null,
+  "place": "Tiny mud-brick masjid, moonlight",
+  "who": [
+   "rayan"
+  ],
+  "refs": [
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Inside a tiny old mud-brick masjid with thick round pillars and wooden beams, moonlight falling through small windows onto palm-leaf mats: Rayan stands alone in prayer, hands folded on his chest, eyes lowered, completely still, no backpack, barefoot. Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, barefoot). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Exactly one named character in the picture. Leave calm empty space across the top quarter, and keep the bottom third simple, with faces and hands in the middle of the frame. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": "That night, he says every word slowly.",
+  "verse": null,
+  "answer": {
+   "text": "“I have divided the prayer into two halves between Myself and My servant, and My servant shall have what he asks for.”",
+   "lead": "Allah says in a hadith qudsi:",
+   "src": "Hadith Qudsi · Sahih Muslim 395"
+  }
+ },
+ {
+  "n": 19,
+  "title": null,
+  "place": "Round guest hut, before dawn",
+  "who": [
+   "kareem",
+   "rayan"
+  ],
+  "refs": [
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": null,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. Inside a round village guest hut before dawn, blue light at the door: Kareem lies half asleep on a mat, hair messy, one eye open; Rayan, wide awake and beaming, kneels beside him shaking his shoulder. Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers, black watch on the left wrist). Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, barefoot). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Kareem, Rayan. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": {
+   "speaker": "Rayan",
+   "text": "Baba! Wake up! It's time to say it AGAIN!",
+   "kind": "speech"
+  },
+  "caption": "The next morning.",
+  "verse": null,
+  "answer": null
+ },
+ {
+  "n": 20,
+  "title": null,
+  "place": "Path to the mud-brick masjid, sunrise",
+  "who": [
+   "jiddo",
+   "kareem",
+   "rayan"
+  ],
+  "refs": [
+   "f7ebb676-d3d8-4ca2-b629-c87be9bed900",
+   "134fbc30-50c9-406e-8489-297a34cd901f",
+   "089ec093-e2d0-431b-84b6-672f7e83f698"
+  ],
+  "pair": 18,
+  "prompt": "Stylised 3D animated feature film still, vertical 4:5, West Africa. A sandy path to the small mud-brick masjid at pink dawn, birds in the sky: seen from behind, Rayan pulls Jiddo and Kareem along by their hands, one on each side of him, running ahead, both men laughing. Jiddo, the grandfather, from his attached sheet (70, white ankle-length thobe with stand collar, white knitted kufi with a thin gold band, cream shawl with gold embroidered border over both shoulders, short white beard, wooden bead bracelet, white socks, brown leather sandals). Kareem, the father, from his attached sheet (38, short black curly hair, full black beard, sky-blue button-up shirt with sleeves rolled to the forearm, brown belt, dark charcoal trousers, brown loafers, black watch on the left wrist). Rayan, the grandson, from his attached sheet (boy of 9, big round black curly afro, light-blue crew-neck tee with a small gold crescent on the chest, dark-blue jeans rolled at the ankle, white sneakers with mustard laces). Big expressive eyes, soft rounded forms, rich materials, cinematic light and depth of field. One single full-frame picture, not a comic page, not a collage, no panels or borders. Only these named characters, one copy of each: Jiddo, Kareem, Rayan. Leave calm empty space across the top quarter and along the bottom edge. No text, no letters, no speech bubbles, no watermark.",
+  "bubble": null,
+  "caption": "They are not just the same words. They are you, talking to Allah.",
+  "verse": null,
+  "answer": null
+ }
+]

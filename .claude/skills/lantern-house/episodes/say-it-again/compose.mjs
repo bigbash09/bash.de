@@ -1,5 +1,4 @@
 // node compose.mjs [n ...]  : art/<n>.png + slides.json -> out/<nn>.png (2160x2700)
-// node compose.mjs --samples: mock-ups on existing Lights Out frames -> samples/
 import {createRequire} from 'module'; import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const D=path.dirname(fileURLToPath(import.meta.url)), F=path.join(D,'../../assets/fonts');
@@ -25,8 +24,8 @@ svg{position:absolute;inset:0}
 .ttl{position:absolute;top:80px;left:60px;right:60px;text-align:center;font-family:Young;font-size:118px;line-height:1.02;color:#fff4d6;text-shadow:0 4px 30px rgba(0,0,0,.6)}`;
 function html(s,art,pos){
  let h=`<style>${css}</style><img class="art" style="object-position:${pos.crop||'center'}" src="${uri(art)}">`;
- if(s.n===1) h+=`<div class="ttl">He Answers You</div>`;
- if(s.answer) h+=`<div class="ans"><div class="lead">${s.verse?'Allah says:':'Allah says in a hadith qudsi:'}</div><b>${s.answer.text}</b><i>${s.answer.src}</i></div>`;
+ if(s.title) h+=`<div class="ttl">${s.title}</div>`;
+ if(s.answer) h+=`<div class="ans"><div class="lead">${s.answer.lead}</div><b>${s.answer.text}</b><i>${s.answer.src}</i></div>`;
  if(s.verse) h+=`<div class="shade" style="height:${s.caption?700:620}px"></div><div class="verse"><div class="ar" lang="ar">${s.verse.ar}</div><div class="en">${s.verse.en}</div><div class="ref">Al-Fatihah 1:${s.verse.num}${s.caption?`</div><div class="en" style="font-size:34px;color:#ffe9b8">${s.caption}`:''}</div></div>`;
  else if(s.caption) h+=`<div class="shade" style="height:380px"></div><div class="cap">${s.caption}</div>`;
  if(s.bubble){const p={x:540,y:210,tx:540,ty:480,...pos};
@@ -39,10 +38,8 @@ function html(s,art,pos){
   bs.innerHTML=o}</script>`}
  return h}
 const a=process.argv.slice(2); let jobs;
-if(a[0]==='--samples'){const L=path.join(D,'../../assets/episodes/lights-out/');const S=n=>slides[n-1];
- jobs=[[S(5),L+'p9.png',{x:400,y:170,tx:560,ty:330,crop:'top'},'sample-speech'],[S(12),L+'p10.png',{crop:'top'},'sample-verse']]}
-else{jobs=slides.filter(s=>(!a.length||a.includes(String(s.n)))&&fs.existsSync(`${D}/art/${s.n}.png`)).map(s=>[s,`${D}/art/${s.n}.png`,place[s.n]||{},String(s.n).padStart(2,'0')])}
+jobs=slides.filter(s=>(!a.length||a.includes(String(s.n)))&&fs.existsSync(`${D}/art/${s.n}.png`)).map(s=>[s,`${D}/art/${s.n}.png`,place[s.n]||{},String(s.n).padStart(2,'0')])
 const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});
 for(const [s,art,pos,name] of jobs){await pg.setContent(html(s,art,pos));await pg.evaluate(()=>document.fonts.ready);
- const o=`${D}/${a[0]==='--samples'?'samples':'out'}/${name}.png`;await pg.screenshot({path:o});console.log(o)}
+ const o=`${D}/out/${name}.png`;await pg.screenshot({path:o});console.log(o)}
 await b.close();

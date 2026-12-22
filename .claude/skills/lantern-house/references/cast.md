@@ -16,8 +16,9 @@ animation, big expressive eyes, soft global illumination.
   prayer-bead bracelet; white socks and brown leather sandals (the turnaround sheet
   has socks; the single front view does not: socks are canon); short white beard
   and moustache, white side hair, large ears, warm smile lines.
-- **Personality:** patient, funny, wise. Opens with "Come, my son, let me tell
-  you something…". Hosts Seerah Nights on the rooftop.
+- **Personality:** patient, funny, wise. Opens with "Come, Rayan, let me tell
+  you something…". He is Rayan's GRANDFATHER and Kareem's father: he calls Rayan by
+  name (never "my son"); only Kareem is "my son" to him. Hosts Seerah Nights on the rooftop.
 
 ### Kareem, 38: the everyman (father)
 - **Look:** short black curly hair, full black beard; sky-blue button-up shirt
