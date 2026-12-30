@@ -157,10 +157,10 @@ namespace EDH
         IEnumerator LampLesson()
         {
             var lamp = room.Part("HandLamp"); var cast = room.Point("Cast").pos; var home = lamp.position; float t0 = 0, turned = 0, last = 0, close = 9; bool lit = false, circle = false; var warm = new Color(1f, 0.76f, 0.48f);
-            Narrator.Say("s1_lamp"); var show = Panel.Open("s1_lamp", cast + new Vector3(0.75f, 0.32f, 0.1f), 0.75f); var ring = Marker.At(home + Vector3.up * 0.3f, 0.18f); StartCoroutine(Dim(0.4f, 1.6f));
+            Narrator.Say("s1_lamp"); var show = Panel.Open("s1_lamp", cast + new Vector3(0.75f, 0.32f, 0.1f), 0.75f); var ring = Marker.At(home + Vector3.up * 0.3f, 0.18f); StartCoroutine(Dim(0.12f, 1.6f));
             var c = Carry.On(lamp, 0.9f, 0.13f, "lamp"); c.near = 0.22f; c.clickToPlace = false; c.Quick = () => circle = true;
             c.Taken = () => { if (ring != null) Destroy(ring.gameObject); if (!lit) { lit = true; Sfx.Play("lamp", 0.7f); } };
-            System.Action shine = () => { var p = lamp.position + lamp.rotation * new Vector3(0, -0.02f, 0); SceneLook.Lamp(p, warm, lit ? 0.55f : 0); };
+            System.Action shine = () => { var p = lamp.position + lamp.rotation * new Vector3(0, -0.02f, 0); SceneLook.Lamp(p, warm, lit ? 3.3f : 0); };
             while (turned < 150 || close > 0.6f)
             {
                 if (circle)
