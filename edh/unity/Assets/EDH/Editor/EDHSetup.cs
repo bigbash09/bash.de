@@ -14,12 +14,16 @@ using UnityEngine.XR.Management;
 
 namespace EDH.EditorTools
 {
-    /// <summary>Turns the files in this project into two finished scenes and a Quest build. Menu: EDH.</summary>
+    /// <summary>Turns the files in this project into finished scenes and a Quest build. Menu: EDH.</summary>
     public static class EDHSetup
     {
         const string Root = "Assets/EDH/", Gen = "Assets/EDH/Generated/", Res = "Assets/EDH/Resources/EDH/", Continue = "EDH.continue";
-        public const string HubScene = "Assets/Scenes/Hub.unity", StudioScene = "Assets/Scenes/Bauhaus1.unity", Apk = "Builds/ExperientialDesignHistory.apk";
-        public static bool Done { get { return File.Exists(HubScene) && File.Exists(StudioScene) && AssetDatabase.LoadAssetAtPath<GameObject>(Res + "Common.prefab") != null; } }
+        public const string Apk = "Builds/ExperientialDesignHistory.apk", Version = "1.1";
+        // each place: its file, what to call it while it is being made, and the script that runs it. The gallery comes first.
+        static readonly string[] Names = { "Hub", "Bauhaus1", "Kumasi", "Printing" }, Spoken = { "The gallery", "The Weimar studio", "The court in Kumasi", "The printing village" };
+        static readonly Type[] Flows = { typeof(HubFlow), typeof(BauhausFlow), typeof(CourtFlow), typeof(VillageFlow) };
+        static string ScenePath(string n) { return "Assets/Scenes/" + n + ".unity"; }
+        public static bool Done { get { return Names.All(n => File.Exists(ScenePath(n))) && AssetDatabase.LoadAssetAtPath<GameObject>(Res + "Common.prefab") != null; } }
         public static bool HasAndroid { get { return BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android); } }
 
         [MenuItem("EDH/1  Set up everything", priority = 1)]
@@ -68,17 +72,16 @@ namespace EDH.EditorTools
             Say("Interface materials", 0.15f);
             Interface("Panel", CompareFunction.LessEqual, 3000); Interface("PanelOnTop", CompareFunction.Always, 4000);
             Say("Shared models", 0.2f); var common = Room("Common", false); PrefabUtility.SaveAsPrefabAsset(common, Res + "Common.prefab"); UnityEngine.Object.DestroyImmediate(common);
-            Say("The gallery", 0.35f); Scene("Hub", HubScene, typeof(HubFlow));
-            Say("The Weimar studio", 0.7f); Scene("Bauhaus1", StudioScene, typeof(BauhausFlow));
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(HubScene, true), new EditorBuildSettingsScene(StudioScene, true) };
-            AssetDatabase.SaveAssets(); EditorSceneManager.OpenScene(HubScene);
+            for (int i = 0; i < Names.Length; i++) { Say(Spoken[i], 0.3f + 0.17f * i); Scene(Names[i], ScenePath(Names[i]), Flows[i]); }
+            EditorBuildSettings.scenes = Names.Select(n => new EditorBuildSettingsScene(ScenePath(n), true)).ToArray();
+            AssetDatabase.SaveAssets(); EditorSceneManager.OpenScene(ScenePath(Names[0]));
         }
 
         // ---- project settings ----
         static void Player()
         {
             PlayerSettings.companyName = "Experiential Design History"; PlayerSettings.productName = "Experiential Design History";
-            PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.edh.gallery"); PlayerSettings.bundleVersion = "0.1";
+            PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.edh.gallery"); PlayerSettings.bundleVersion = Version; PlayerSettings.Android.bundleVersionCode = 11;
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
@@ -236,7 +239,7 @@ namespace EDH.EditorTools
             var room = Room(n, true); room.AddComponent(flow);
             foreach (Transform t in room.transform) if (t.name.StartsWith("Static_") || t.name.StartsWith("Plain") || t.name.StartsWith("Glass")) GameObjectUtility.SetStaticEditorFlags(t.gameObject, StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
             var rig = new GameObject("Visitor"); var cam = new GameObject("Head") { tag = "MainCamera" }; cam.transform.SetParent(rig.transform, false); cam.transform.localPosition = new Vector3(0, 1.62f, 0);
-            var c = cam.AddComponent<Camera>(); c.clearFlags = CameraClearFlags.SolidColor; c.backgroundColor = n == "Hub" ? new Color(0.80f, 0.86f, 0.92f) : new Color(0.72f, 0.79f, 0.87f); c.allowHDR = false; c.nearClipPlane = 0.05f; c.farClipPlane = 160; c.fieldOfView = 70; cam.AddComponent<AudioListener>();
+            var c = cam.AddComponent<Camera>(); c.clearFlags = CameraClearFlags.SolidColor; c.backgroundColor = n == "Hub" ? new Color(0.80f, 0.86f, 0.92f) : new Color(0.72f, 0.79f, 0.87f); c.allowHDR = false; c.nearClipPlane = 0.05f; c.farClipPlane = 260; c.fieldOfView = 70; cam.AddComponent<AudioListener>();
             var extra = c.GetUniversalAdditionalCameraData(); extra.renderPostProcessing = false; extra.renderShadows = false;
             rig.AddComponent<Rig>().cam = c; var spawn = room.GetComponent<RoomInfo>().points.First(p => p.name == "Spawn"); rig.transform.SetPositionAndRotation(spawn.pos, Quaternion.Euler(0, spawn.yaw, 0));
             if (!EditorSceneManager.SaveScene(scene, path)) throw new Exception("Could not save " + path);
@@ -253,7 +256,7 @@ namespace EDH.EditorTools
             if (!HasAndroid) { NoAndroid(); return; }
             if (!Done) { EditorUtility.DisplayDialog("Set up first", "Choose EDH > 1  Set up everything, then build.", "OK"); return; }
             Directory.CreateDirectory("Builds");
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { HubScene, StudioScene }, locationPathName = Apk, target = BuildTarget.Android, targetGroup = BuildTargetGroup.Android, options = options });
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = Names.Select(ScenePath).ToArray(), locationPathName = Apk, target = BuildTarget.Android, targetGroup = BuildTargetGroup.Android, options = options });
             if (report.summary.result == BuildResult.Succeeded) { Debug.Log("EDH: built " + Apk + ", " + (report.summary.totalSize / 1048576) + " MB"); EditorUtility.RevealInFinder(Apk); }
             else EditorUtility.DisplayDialog("The build stopped", "The first red message in the Console window says why. If it mentions a device, check the cable and accept the prompt inside the headset, then try again.", "OK");
         }
@@ -271,7 +274,7 @@ namespace EDH.EditorTools
         void OnGUI()
         {
             var text = new GUIStyle(EditorStyles.wordWrappedLabel) { fontSize = 13 }; var big = new GUIStyle(EditorStyles.boldLabel) { fontSize = 17 }; var button = new GUIStyle(GUI.skin.button) { fontSize = 13, fixedHeight = 34 };
-            GUILayout.Space(12); GUILayout.Label("Build 1: the gallery and the Bauhaus studio", big); GUILayout.Space(8);
+            GUILayout.Space(12); GUILayout.Label("Version " + EDHSetup.Version + ": the gallery, the Bauhaus and Adinkra", big); GUILayout.Space(8);
             GUILayout.Label(EDHSetup.Done ? "Setup is finished. Connect your Quest 3S with its cable, accept the prompt inside the headset, then build." : "Press the button once. Unity prepares the scenes, the light and the headset settings. This can take several minutes the first time.", text); GUILayout.Space(12);
             if (GUILayout.Button(EDHSetup.Done ? "Set up again" : "Set up everything", button)) { Close(); EDHSetup.SetUp(); GUIUtility.ExitGUI(); }
             GUI.enabled = EDHSetup.Done; if (GUILayout.Button("Build and run on the headset", button)) { Close(); EDHSetup.BuildAndRun(); GUIUtility.ExitGUI(); }

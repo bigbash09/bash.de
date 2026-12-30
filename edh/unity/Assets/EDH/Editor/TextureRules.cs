@@ -6,7 +6,7 @@ namespace EDH.EditorTools
     /// <summary>Import settings for the project's own pictures and sounds, decided by folder.</summary>
     public class TextureRules : AssetPostprocessor
     {
-        public override uint GetVersion() { return 3; }
+        public override uint GetVersion() { return 4; }
 
         void OnPreprocessTexture()
         {
@@ -26,7 +26,7 @@ namespace EDH.EditorTools
         void OnPreprocessAudio()
         {
             if (!assetPath.StartsWith("Assets/EDH/")) return;
-            var i = (AudioImporter)assetImporter; bool shortSound = assetPath.Contains("/sound/") && !assetPath.Contains("gallery") && !assetPath.Contains("studio");
+            var i = (AudioImporter)assetImporter; bool shortSound = assetPath.Contains("/sound/") && !System.Array.Exists(new[] { "gallery", "studio", "court", "village" }, n => assetPath.EndsWith(n + ".ogg"));
             var s = i.defaultSampleSettings; s.loadType = shortSound ? AudioClipLoadType.DecompressOnLoad : AudioClipLoadType.CompressedInMemory;
             s.compressionFormat = AudioCompressionFormat.Vorbis; s.quality = 0.7f; i.defaultSampleSettings = s; i.forceToMono = true;
         }

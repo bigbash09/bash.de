@@ -5,9 +5,17 @@ TEXTURECUBE(_EDHCube); SAMPLER(sampler_EDHCube);
 float _EDHCubeRange;    // brightness that 1.0 in the cube stands for
 float _EDHExposure;     // room exposure; the light-and-dark study dims it
 float _EDHAmbient;
+float4 _EDHLampPos;     // a hand lamp: place, and 1 when it is lit
+float4 _EDHLampColour;
 
 float3 EdhCube(float3 d, float lod) { return SAMPLE_TEXTURECUBE_LOD(_EDHCube, sampler_EDHCube, d, lod).rgb * _EDHCubeRange; }
 float EdhLum(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }
+
+float3 EdhLamp(float3 N, float3 w)
+{
+    float3 d = _EDHLampPos.xyz - w; float r2 = dot(d, d);
+    return _EDHLampColour.rgb * (_EDHLampPos.w * saturate(dot(N, d) * rsqrt(max(r2, 1e-6))) / (0.03 + r2));
+}
 
 float3 EdhTonemap(float3 c)
 {

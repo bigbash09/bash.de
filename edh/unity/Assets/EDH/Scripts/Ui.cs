@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace EDH
 {
-    [Serializable] class UiButton { public string id; public float x, y, w, h; public bool toggle; }
+    [Serializable] class UiButton { public string id; public float x, y, w, h, wOn; public bool toggle, still; }
     [Serializable] class UiItem { public string name; public float w, h; public UiButton[] buttons; }
     [Serializable] class UiSheet { public UiItem[] panels, captions, labels; }
 
@@ -13,7 +13,7 @@ namespace EDH
     {
         static UiSheet sheet;
         static Mesh quad;
-        static Texture2D ring, dot, halo;
+        static Texture2D ring, dot, halo, soft;
         static Material normal, overlay;
 
         static UiSheet Sheet { get { if (sheet == null) sheet = JsonUtility.FromJson<UiSheet>(Resources.Load<TextAsset>("EDH/ui/ui").text); return sheet; } }
@@ -25,6 +25,8 @@ namespace EDH
         public static Texture2D Ring { get { if (ring == null) ring = Draw(256, r => Band(r, 0.80f, 0.94f)); return ring; } }
         public static Texture2D Dot { get { if (dot == null) dot = Draw(64, r => Band(r, -1f, 0.86f)); return dot; } }
         public static Texture2D Halo { get { if (halo == null) halo = Draw(128, r => Mathf.Max(Band(r, 0.52f, 0.66f), Band(r, -1f, 0.24f))); return halo; } }
+
+        public static Texture2D Soft { get { if (soft == null) soft = Draw(64, r => Mathf.Pow(Mathf.Clamp01(1 - r), 1.4f)); return soft; } }
 
         static float Band(float r, float a, float b) { return Mathf.Clamp01((r - a) * 28f) * Mathf.Clamp01((b - r) * 28f); }
         static Texture2D Draw(int n, Func<float, float> alpha)
@@ -66,6 +68,9 @@ namespace EDH
             var m = Mat(onTop); if (tex != null) m.SetTexture("_BaseMap", tex); r.material = m;
             var q = g.AddComponent<Picture>(); q.shown = r; return r;
         }
+
+        /// <summary>Material for dye on cloth.</summary>
+        public static Material Ink(Texture2D tex, Color c) { var m = Mat(false); if (tex != null) m.SetTexture("_BaseMap", tex); m.SetColor("_BaseColor", c); return m; }
 
         public static LineRenderer Line(string name, Transform parent, float width, Color c)
         {

@@ -12,6 +12,8 @@ def mat(n,c='cccccc',r=.5,m=0,coat=0):
     k=bpy.data.materials.new(n); k.use_nodes=True; nt=k.node_tree; i=nt.nodes['Principled BSDF'].inputs; i['Base Color'].default_value=(*hexc(c),1); i['Roughness'].default_value=r; i['Metallic'].default_value=m; i['Coat Weight'].default_value=coat; M[n]=k
     def tx(p,cs): t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(p,check_existing=True); t.image.colorspace_settings.name=cs; return t.outputs[0]
     if n in SIZE:
+        TX=globals()['TX'] if os.path.exists(f"{globals()['TX']}/{n}_BaseColor.jpg") else os.path.join(OUT,'studio_tex')
+        def tx(p,cs): t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(p,check_existing=True); t.image.colorspace_settings.name=cs; return t.outputs[0]
         nt.links.new(tx(f'{TX}/{n}_BaseColor.jpg','sRGB'),i['Base Color']); nm=nt.nodes.new('ShaderNodeNormalMap'); nt.links.new(tx(f'{TX}/{n}_Normal.png','Non-Color'),nm.inputs['Color']); nt.links.new(nm.outputs[0],i['Normal']); nt.links.new(tx(f'{TX}/{n}_Roughness.jpg','Non-Color'),i['Roughness'])
         if n=='Steel_Plate': i['Metallic'].default_value=1
     return k
@@ -54,10 +56,19 @@ box('TutorialCube',(0,0,0),(.17,.17,.17),mat('Cube_Red','c8372d',.22,coat=1),.02
 fr=Matrix.Translation((0,0,1.2))@Matrix.Rotation(-.16,4,'Y'); beam=mat('Studio_Beam'); paper=mat('Study_Paper','efe8d8',.85); steel=mat('Stand_Steel','b9bcc0',.3,1); F='StudyFrame'
 for s in(-1,1): box(F,(0,s*.335,0),(.035,.03,.5),beam,.002,T=fr); box(F,(0,0,s*.235),(.035,.7,.03),beam,.002,T=fr); box(F,(.002,s*.112,0),(.012,.012,.44),beam,.001,T=fr)
 box(F,(-.012,0,0),(.012,.66,.46),paper,.0,T=fr); box(F,(.002,0,0),(.012,.64,.012),beam,.001,T=fr)
-lathe(F,[(0,.0),(.16,0),(.165,.004),(.165,.014),(.158,.018),(.014,.02),(.012,.03),(.012,1.16),(0,1.165)],steel,Matrix.Translation((-.045,0,0))); box(F,(-.035,0,1.14),(.03,.12,.06),steel,.003)
+lathe('StudyStand',[(0,.0),(.16,0),(.165,.004),(.165,.014),(.158,.018),(.014,.02),(.012,.03),(.012,1.16),(0,1.165)],steel,Matrix.Translation((-.045,0,0))); box('StudyStand',(-.035,0,1.14),(.03,.12,.06),steel,.003)
 slots=[fr@Vector((.014,y,z)) for y in(-.224,0,.224) for z in(.112,-.112)]
 SC=[('Rough','Bark',.02),('Smooth','Glass_Blue',.012),('Hard','Steel_Plate',.008),('Soft','Felt_Grey',.022),('Light','PaperW',.004),('Dark','Cloth_Black',.008)]; mat('Glass_Blue','6f93a8',.05,coat=1); mat('PaperW','f6f2e8',.8)
 for i,(n,m,t) in enumerate(SC): box('Study_'+n,(0,0,0),(.17,.17,t),mat(m),min(.006,t*.3))
+# ---- things that travel between rooms ----
+AF=os.path.join(OUT,'africa_tex'); TX=AF; SIZE.update(Cotton_White=.5,Cotton_Russet=.5,Wood_Odum=1.); wh,ru,od=mat('Cotton_White'),mat('Cotton_Russet'),mat('Wood_Odum')
+for n,m in(('Cloth_White',wh),('Cloth_Russet',ru)):                                    # 1.2 x 0.9 m, lying flat, centre at the origin, top face at z = 0
+    box(n,(0,0,-.002),(1.2,.9,.004),m,0)
+    for k in range(40):
+        for s in(-1,1): box(n,(s*.619,-.44+.88*k/39,-.003),(.04,.006,.003),m,0,(0,0,.05*math.sin(k*2.3)))
+lathe('ClothStand',[(0,.0),(.16,0),(.165,.004),(.165,.014),(.158,.018),(.014,.02),(.012,.03),(.012,1.62),(0,1.625)],steel,Matrix.Translation((-.03,0,0))); lathe('ClothStand',[(0,-.64),(.011,-.64),(.011,.64),(0,.64)],steel,Matrix.Translation((-.012,0,1.6))@Matrix.Rotation(pi/2,4,'X'),14)
+box('NameTag',(0,0,0),(.13,.008,.055),mat('Tag_Card','efe8d8',.85),.002); box('NameTag',(0,-.0045,.0),(.10,.001,.006),mat('Tag_Ink','1d1a16',.6),0); box('NameTag',(0,-.0045,-.013),(.07,.001,.004),mat('Tag_Ink'),0); lathe('NameTag',[(.004,-.005),(.009,-.005),(.009,.005),(.004,.005),(.004,-.005)],mat('Brass_Ring','a5803f',.35,1),Matrix.Translation((0,0,.02))@Matrix.Rotation(pi/2,4,'X'),16)
+box('CompareTable',(0,0,.84),(.62,1.9,.04),od,.008); [box('CompareTable',(a*.24,b*.86,.41),(.05,.05,.82),od,.004) for a in(-1,1) for b in(-1,1)]
 R=Room('Common')
 for n,os_ in P.items():
     o=join(os_,n); o.hide_render=False; [setattr(x,'hide_render',x is not o) for x in W.objects]; bake_ao(o); R.add(o,name=n)

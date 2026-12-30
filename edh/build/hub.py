@@ -8,9 +8,8 @@ if 'Pedestals' in bpy.data.objects: bpy.data.objects.remove(bpy.data.objects['Pe
 for c in bpy.data.curves: 
     if c.name.startswith('txt'): c.resolution_u=5; c.bevel_resolution=3
     elif c.bevel_depth>0: c.bevel_resolution=3
+for o in list(hs.T.children): bpy.data.objects.remove(o)        # the title is made by letters.py
 bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
-for o in hs.C.objects:                                # the 25 letters share six colours, so six materials
-    if o.type=='FONT' and o.data.materials and o.data.materials[0].name.startswith('ttl'): o.data.materials[0]=bpy.data.materials['ttl%d'%(int(o.data.materials[0].name[3:])%6)]
 W=bpy.data.collections.new('EXPORT'); S.collection.children.link(W)
 def under(o,p):
     while o: 
@@ -24,7 +23,6 @@ for k,i in zip(['Africa','MiddleEast','Asia','WesternEurope','EasternEurope','Th
 geo=[o for o in S.objects if o.type in('MESH','CURVE','FONT') and not o.hide_render]; dyn={}
 for o in geo:
     if under(o,hs.gl): dyn.setdefault('Globe',[]).append(o)
-    elif under(o,hs.T): dyn.setdefault('Letter_%02d'%list(hs.T.children).index(o),[]).append(o)
     else:
         for k,e in arts.items():
             if under(o,e): dyn.setdefault('Artifact_'+k,[]).append(o)
@@ -37,6 +35,10 @@ for n,objs in dyn.items():
     for o in objs: m=world_mesh(o,dg); ensure_uv(m); parts.append(link(m,n,W))
     made[n]=join(parts,n)
     if n not in piv: piv[n]=Matrix.Translation(sum((Vector(c) for c in made[n].bound_box),Vector())/8)
+# ---- the floating title: centred behind the pedestals, every letter its own size ----
+LT=np.load(os.path.join(OUT,'letters.npz')); TX=9.75; TY=6.0; CANDY=['ff6f5e','ffd057','5cc27c','5b98f0','3fc6b4','ffa05e']; tm=[hs.mat('title%d'%i,hs.hexc(c),.2,coat=1) for i,c in enumerate(CANDY)]
+for i in range(25):
+    v,n,f,c=(LT[f'{k}{i}'] for k in 'vnfc'); me=bpy.data.meshes.new('L'); me.from_pydata(np.c_[v[:,2]+TX,v[:,0]+c[0]+TY,v[:,1]+c[1]].tolist(),[],f.tolist()); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); me.normals_split_custom_set_from_vertices(n[:,[2,0,1]].tolist()); me.materials.append(tm[[0,1,2,3,4,5][(i if i<12 else i-12 if i<18 else i-18)%6]]); ensure_uv(me); k='Letter_%02d'%i; made[k]=link(me,k,W); piv[k]=Matrix.Translation((TX,c[0]+TY,c[1]))
 # ---- the still things, by lightmap ----
 col=lambda o:o.users_collection[0].name
 grp=dict(G_Ceiling_Structure='b',G_Track_Lighting='b',G_HVAC='b',C_Shell='c',C_Floor='c',C_Ceiling='c',C_Doors='c',C_Fixtures='c',Context='d'); parts={k:[] for k in 'abcd'}
@@ -74,6 +76,8 @@ if not '--geometry' in sys.argv:
     if only=='abcd': panorama('Hub',(12.0,6.0,1.6),q(64,16))
     for m,n,v,ls in metal:
         [m.node_tree.links.remove(l) for l in list(n.inputs['Metallic'].links)]; n.inputs['Metallic'].default_value=0
+for n,o in made.items():                           # the letters move about, so they must not leave shadows behind
+    if n.startswith('Letter'): o.hide_render=True
 for o in seen:
     g=o.name.split('_')[1][0]; unwrap(o,{'a':.0035,'b':.0012,'c':.004,'d':.01}[g])
     if '--geometry' not in sys.argv and g in only: bake(o,size[g],samp[g],'Hub_'+g)
@@ -90,9 +94,9 @@ for n,o in made.items():
 for i,(k,e) in enumerate(arts.items()): x,y,f=hs.pos(i); R.point('Pedestal_'+k,(x,y,0),f)
 PINS=dict(bauhaus=(50.98,11.33),swiss=(47.37,8.54),cuneiform=(31.32,45.64),adinkra=(6.7,-1.6),hieroglyphs=(29.87,31.22),constructivism=(55.75,37.6),type=(36.64,127.49),maya=(17,-89.6))
 for k,(la,lo) in PINS.items(): R.point('Pin_'+k,hs.gl.matrix_world@hs.sph(la,lo,hs.R+(.13 if k=='bauhaus' else .07)),0)
-a_=math.radians(5); R.point('Study',(hs.ax-hs.AR*math.cos(a_),hs.ay+hs.AR*math.sin(a_),0),-a_)
-R.point('Spawn',(19.7,6.2,0),math.pi); R.point('Welcome',(17.3,5.45,1.5),math.atan2(6.2-5.45,19.7-17.3)); R.point('GlobeCentre',(hs.gx,hs.gy,hs.gz),0); R.point('Return',(12.6,6.8,0),math.pi)
-floor=[dict(min=u3((.45,.45,0)),max=u3((20.6,11.6,0)))]; block=[dict(pos=u3((*hs.pos(i)[:2],0)),r=.62) for i in range(6)]+[dict(pos=u3((hs.gx,hs.gy,0)),r=.72),dict(pos=u3((hs.ax-hs.AR*math.cos(a_),hs.ay+hs.AR*math.sin(a_),0)),r=.4)]
-part=[o for o in S.objects if o.name.startswith(('Movable_Wall_Panels','Reception_Counter_Base'))]; boxes=[]
+a_=math.radians(27); R.point('Study',(hs.ax-hs.AR*math.cos(a_),hs.ay+hs.AR*math.sin(a_),0),-a_)
+R.point('Spawn',(19.7,6.2,0),math.pi); R.point('Welcome',(17.3,5.45,1.5),math.atan2(6.2-5.45,19.7-17.3)); R.point('GlobeCentre',(hs.gx,hs.gy,hs.gz),0); R.point('Return',(12.75,7.0,0),math.pi+.25); b_=math.radians(-49); R.point('Cloth',(hs.ax-hs.AR*math.cos(b_),hs.ay+hs.AR*math.sin(b_),0),-b_); R.point('Compare',(11.75,5.95,0),0)
+floor=[dict(min=u3((.45,.45,0)),max=u3((20.6,11.6,0)))]; block=[dict(pos=u3((*hs.pos(i)[:2],0)),r=.62) for i in range(6)]+[dict(pos=u3((hs.gx,hs.gy,0)),r=.72),*[dict(pos=u3((hs.ax-hs.AR*math.cos(q_),hs.ay+hs.AR*math.sin(q_),0)),r=.4) for q_ in(a_,b_)]]
+boxes0=[dict(min=u3((9.35,3.2,0)),max=u3((10.15,8.8,3)))]; part=[o for o in S.objects if o.name.startswith(('Movable_Wall_Panels','Reception_Counter_Base'))]; boxes=boxes0
 for o in part: c=[o.matrix_world@Vector(v) for v in o.bound_box]; boxes.append(dict(min=u3([min(v[i] for v in c)-.35 for i in range(3)]),max=u3([max(v[i] for v in c)+.35 for i in range(3)])))
 R.save(extra={'globe':dict(coat=.6)},floor=floor,block=block,blockBoxes=boxes,exposure=2**.35,ambient=1.0)

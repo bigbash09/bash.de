@@ -105,13 +105,23 @@ namespace EDH
             if (panel != null) { Shut(); return; }
             if (Rig.I.Blind) return;
             Narrator.I.Pause(true);
-            panel = Panel.Open("menu", Rig.I.InFront(1.15f, 0, Rig.I.Head.position.y - 0.12f), 0.8f, id =>
+            panel = Panel.Open("menu", Spot(), 0.95f, id =>
             {
                 if (id == "captions") { Session.Captions = !Session.Captions; Session.Save(); Narrator.I.Refresh(); return; }
                 Shut();
                 if (id == "recentre") Rig.I.Place(Rig.I.Feet, RoomInfo.I.Point("Spawn").yaw);
                 if (id == "gallery") { Session.returning = true; Travel.To("Hub", "gallery"); }
+                if (id == "passport") Passport.Show();
+                if (id == "new") Restart();
             });
+        }
+        static Vector3 Spot() { return Rig.I.InFront(1.15f, 0, Rig.I.Head.position.y - 0.12f); }
+
+        /// <summary>Ask first, then clear the passport and start the visit again.</summary>
+        public void Restart()
+        {
+            Shut();
+            panel = Panel.Open("new", Spot(), 0.95f, id => { Shut(); if (id == "yes") { Session.NewVisitor(); Travel.To("Hub", "gallery"); } });
         }
         void Shut() { if (panel != null) panel.Close(); panel = null; Narrator.I.Pause(false); }
     }
@@ -144,26 +154,27 @@ namespace EDH
         protected abstract System.Collections.IEnumerator Run();
 
         /// <summary>Open a card beside something, on whichever side has room, and read its line aloud. Only one card is open at a time.</summary>
-        protected Panel Show(string id, Vector3 about, float width, System.Action<string> pressed, string line = null)
+        protected Panel Show(string id, Vector3 about, float width, System.Action<string> pressed, string line = null, float wide = 0.3f)
         {
             Shut();
-            card = Panel.Open(id, Beside(about), width, pressed);
+            card = Panel.Open(id, Beside(about, wide), width, pressed);
             if (line != null) Narrator.Say(line);
             return card;
         }
         protected void Shut() { if (card != null) card.Close(); card = null; }
 
-        Vector3 Beside(Vector3 about)
+        Vector3 Beside(Vector3 about, float wide)
         {
             var head = Rig.I.Head.position; var d = about - head; d.y = 0;
-            float far = Mathf.Clamp(d.magnitude * 0.75f, 0.75f, 1.3f); d = d.sqrMagnitude < 0.01f ? Rig.I.transform.forward : d.normalized;
-            foreach (float turn in new[] { 32f, -32f, 0f })
-            {
-                var dir = Quaternion.Euler(0, turn, 0) * d; var p = head + dir * far; p.y = Mathf.Max(head.y - 0.1f, 1.0f);
-                RaycastHit hit;
-                if (turn == 0f || !Physics.SphereCast(head, 0.25f, dir, out hit, far)) return p;
-            }
-            return head + d;
+            float away = d.magnitude, far = Mathf.Clamp(away * 0.75f, 0.75f, 1.3f); d = d.sqrMagnitude < 0.01f ? Rig.I.transform.forward : d.normalized;
+            float from = Mathf.Max(32f, (Mathf.Atan2(wide * 0.5f, away) + Mathf.Atan2(0.45f, far)) * Mathf.Rad2Deg);         // clear of the thing it is about
+            foreach (float near in new[] { 1f, 0.8f })
+                foreach (float turn in new[] { from, -from, from + 16, -from - 16, from + 34, -from - 34, from + 56, -from - 56, from + 84, -from - 84 })
+                {
+                    var dir = Quaternion.Euler(0, turn, 0) * d; if (!Rig.I.Free(dir, far * near, 0.45f)) continue;
+                    var p = head + dir * (far * near); p.y = Mathf.Max(head.y - 0.1f, 1.0f); return p;
+                }
+            return head + d * 0.7f;
         }
 
         /// <summary>Glide a part to a place and turn.</summary>
@@ -182,33 +193,62 @@ namespace EDH
         {
             Floating.Paint(t.GetComponentsInChildren<Renderer>(), new MaterialPropertyBlock(), g);
         }
+
+        /// <summary>Wait for something to happen. After twenty quiet seconds the guide speaks up and a ring shows where to go.</summary>
+        protected System.Collections.IEnumerator Until(System.Func<bool> done, System.Func<Vector3> where = null)
+        {
+            float since = Time.time; Marker ring = null;
+            while (!done())
+            {
+                if (Narrator.I.Talking || WristMenu.I.IsOpen || Hand.lastUsed > since) { since = Time.time; if (ring != null && !Narrator.I.Talking) { Destroy(ring.gameObject); ring = null; } }
+                if (Time.time - since > 20f) { since = Time.time + 25f; Narrator.Say("nudge"); if (where != null && ring == null) ring = Marker.At(where(), 0.26f); }
+                yield return null;
+            }
+            if (ring != null) Destroy(ring.gameObject);
+        }
+
+        protected static System.Collections.IEnumerator Dim(float to, float seconds)
+        {
+            float from = SceneLook.I.dim; for (float k = 0; k < 1; k += Time.deltaTime / seconds) { SceneLook.I.dim = Mathf.Lerp(from, to, Mathf.SmoothStep(0, 1, k)); yield return null; }
+            SceneLook.I.dim = to;
+        }
+
+        /// <summary>A printed sign that floats in the room and faces the visitor.</summary>
+        protected static Transform Sign(string id, Vector3 pos, float width, float yaw = 1000f)
+        {
+            var d = Ui.Label("sign_" + id); float s = width / d.w; var t = Ui.Quad("Sign " + id, Ui.Picture("label_sign_" + id), d.w * s, d.h * s, null, false, 6).transform.parent;
+            t.position = pos; if (yaw > 999f) t.gameObject.AddComponent<FaceVisitor>(); else t.rotation = Quaternion.Euler(0, yaw, 0); return t;
+        }
+
+        /// <summary>A copy of a part from the shared models.</summary>
+        public static Transform Shared(string part, Transform parent = null)
+        {
+            var t = Resources.Load<GameObject>("EDH/Common").transform.Find(part); if (t == null) { Debug.LogError("EDH: no shared part called " + part); return new GameObject(part).transform; }
+            var g = Instantiate(t.gameObject, parent, false); g.name = part; g.transform.localPosition = Vector3.zero; g.transform.localRotation = Quaternion.identity; return g.transform;
+        }
     }
+
+    public class FaceVisitor : MonoBehaviour { void LateUpdate() { transform.rotation = Ui.Facing(transform.position); } }
 
     /// <summary>The upright frame that holds a contrast study: three pairs of scraps.</summary>
     public static class StudyFrame
     {
         public static readonly string[] Scraps = { "Rough", "Smooth", "Hard", "Soft", "Light", "Dark" };
 
-        /// <summary>Put a copy of a finished study at a point, facing the way the point faces.</summary>
-        public static Transform Display(RoomPoint at, string study)
+        public const float Height = 1.2f;      // middle of the frame above the floor when it is on its stand
+
+        /// <summary>A copy of the visitor's study. Its centre is the middle of the frame, and it faces along +X.</summary>
+        public static Transform Build(string study)
         {
-            var common = Resources.Load<GameObject>("EDH/Common"); var info = common.GetComponent<RoomInfo>();
-            var root = new GameObject("Your contrast study").transform;
-            Copy(common, "StudyFrame", root);
+            var info = Resources.Load<GameObject>("EDH/Common").GetComponent<RoomInfo>(); var root = new GameObject("Your contrast study").transform; var down = Vector3.down * Height;
+            Flow.Shared("StudyFrame", root).localPosition = down;
             var names = study.Split(',');
             for (int i = 0; i < names.Length && i < 6; i++)
             {
-                var s = Copy(common, "Study_" + names[i], root); var slot = info.Point("Study_" + (i + 1)); if (s == null) continue;
-                Vector3 p; Quaternion q; Slot(slot, out p, out q); s.localPosition = p; s.localRotation = q;
+                if (System.Array.IndexOf(Scraps, names[i]) < 0) continue;
+                var s = Flow.Shared("Study_" + names[i], root); Vector3 p; Quaternion q; Slot(info.Point("Study_" + (i + 1)), out p, out q); s.localPosition = p + down; s.localRotation = q;
             }
-            root.SetPositionAndRotation(at.pos, Quaternion.Euler(0, at.yaw - 90f, 0));      // the frame is modelled facing +X
             return root;
-        }
-
-        static Transform Copy(GameObject common, string part, Transform to)
-        {
-            var t = common.transform.Find(part); if (t == null) { Debug.LogError("EDH: no part called " + part); return null; }
-            var g = Object.Instantiate(t.gameObject, to, false); g.name = part; g.transform.localPosition = Vector3.zero; g.transform.localRotation = Quaternion.identity; return g.transform;
         }
 
         /// <summary>Where a scrap lies when it is fixed into a slot: flat side out.</summary>

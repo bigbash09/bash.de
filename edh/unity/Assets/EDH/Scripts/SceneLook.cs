@@ -14,7 +14,17 @@ namespace EDH
         static readonly int Cube = Shader.PropertyToID("_EDHCube"), Range = Shader.PropertyToID("_EDHCubeRange"),
             Exposure = Shader.PropertyToID("_EDHExposure"), Ambient = Shader.PropertyToID("_EDHAmbient");
 
-        void OnEnable() { I = this; Apply(); }
+        static readonly int LampPos = Shader.PropertyToID("_EDHLampPos"), LampColour = Shader.PropertyToID("_EDHLampColour");
+
+        void OnEnable() { I = this; Lamp(Vector3.zero, Color.black, 0); Apply(); }
+        void OnDisable() { Lamp(Vector3.zero, Color.black, 0); }
+
+        /// <summary>One small moving light, for the hand lamp. Strength 0 switches it off.</summary>
+        public static void Lamp(Vector3 at, Color colour, float strength)
+        {
+            Shader.SetGlobalVector(LampPos, new Vector4(at.x, at.y, at.z, strength > 0 ? 1 : 0)); Shader.SetGlobalVector(LampColour, new Vector4(colour.r, colour.g, colour.b, 0) * strength);
+        }
+
         void Update() { Apply(); }
 
         void Apply()

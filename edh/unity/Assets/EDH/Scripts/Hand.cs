@@ -16,6 +16,11 @@ namespace EDH
         public bool Tracked { get; private set; }
         public Clickable Hover { get; private set; }
         public Clickable Held { get; private set; }
+        public Tool tool;                       // a stamp or comb in this hand
+        public bool Trigger { get; private set; }
+        public Vector3 Aim { get; private set; }   // where the pointer lands
+        public Collider AimedAt { get; private set; }
+        public static float lastUsed;           // when any trigger was last pulled
 
         Ray ray;
         bool down;
@@ -64,8 +69,8 @@ namespace EDH
             Stick = stick; Menu = menu;
 
             float dist = 2.5f; Clickable c = null;
-            RaycastHit hit;
-            bool struck = Tracked && !Rig.I.Blind && Physics.Raycast(ray, out hit, Reach) && Struck(hit, ref dist, ref c);
+            RaycastHit hit = default(RaycastHit);
+            bool struck = Tracked && !Rig.I.Blind && Physics.Raycast(ray, out hit, Reach) && Struck(hit, ref dist, ref c); AimedAt = struck ? hit.collider : null; Aim = ray.origin + ray.direction * dist;
             if (Held != null) c = Held;
             if (c != Hover)
             {
@@ -78,6 +83,7 @@ namespace EDH
                     Sfx.Play("hover", 0.35f); Buzz(0.15f, 0.02f);
                 }
             }
+            Trigger = trigger; if (trigger) lastUsed = Time.time;
             if (trigger && !down && Hover != null)
             {
                 Held = Hover; Buzz(0.5f, 0.04f);
@@ -92,7 +98,7 @@ namespace EDH
             if (Held != null && !Held.On) Held = null;
             down = trigger;
 
-            bool show = Tracked && !mouse && !Rig.I.Aiming(this) && !Rig.I.Blind;
+            bool show = Tracked && !mouse && (tool == null || tool.Click) && !Rig.I.Aiming(this) && !Rig.I.Blind;
             line.enabled = show;
             if (show) { line.positionCount = 2; line.SetPosition(0, ray.origin + ray.direction * 0.06f); line.SetPosition(1, ray.origin + ray.direction * (struck ? dist : 1.6f)); }
             dot.gameObject.SetActive(struck && (show || mouse));

@@ -35,7 +35,7 @@ namespace EDH
             space = new GameObject("Space").transform;
             space.SetParent(transform, false);
             cam.transform.SetParent(space, false);
-            cam.nearClipPlane = 0.05f; cam.farClipPlane = 160f;
+            cam.nearClipPlane = 0.05f; cam.farClipPlane = 260f;
             var common = Resources.Load<GameObject>("EDH/Common");
             left = MakeHand("Left hand", XRNode.LeftHand, false, common, "Hand_L");
             right = MakeHand("Right hand", XRNode.RightHand, false, common, "Hand_R");
@@ -132,8 +132,25 @@ namespace EDH
         /// <summary>A spot in front of the visitor at a comfortable reading height.</summary>
         public Vector3 InFront(float ahead, float side, float height)
         {
-            var f = Vector3.ProjectOnPlane(Head.forward, Vector3.up).normalized; if (f.sqrMagnitude < 0.1f) f = transform.forward;
+            var f = Clear(ahead);
             var p = Head.position + f * ahead + Vector3.Cross(Vector3.up, f) * side; p.y = height; return p;
+        }
+
+        /// <summary>Straight ahead, or the nearest direction where a panel would not end up inside a wall.</summary>
+        Vector3 Clear(float ahead)
+        {
+            var f = Vector3.ProjectOnPlane(Head.forward, Vector3.up).normalized; if (f.sqrMagnitude < 0.1f) f = transform.forward;
+            foreach (float turn in new[] { 0f, 30f, -30f, 60f, -60f, 90f, -90f, 125f, -125f, 180f }) { var d = Quaternion.Euler(0, turn, 0) * f; if (Free(d, ahead + 0.2f, 0.75f)) return d; }
+            return f;
+        }
+
+        /// <summary>Is there room for a panel this far away in this direction, without a wall or a table in front of it?</summary>
+        public bool Free(Vector3 dir, float far, float half)
+        {
+            var r = Vector3.Cross(Vector3.up, dir); RaycastHit hit;
+            foreach (float side in new[] { -half, 0f, half }) foreach (float up in new[] { -0.42f, 0f, 0.2f })
+                { var way = dir * far + r * side + Vector3.up * up; if (Physics.Raycast(new Ray(Head.position, way), out hit, way.magnitude) && hit.collider.GetComponent<Clickable>() == null) return false; }
+            return true;
         }
 
         public bool Aiming(Hand h) { return aiming == h; }

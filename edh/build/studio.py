@@ -119,7 +119,7 @@ def easel(x,y,face,w,h,art,z=1.0,main=False):
     b=empty((-.01,0,z+h/2),0,'board',e); b.rotation_euler=(0,-.1,0); box((-.016,0,0),(.022,w+.03,h+.03),pine,'easel',b); 
     if art: quad(w,h,mat('Art_'+art,img=art,r=.85),(.0,0,0),0,b)
     return b
-table(1.75,5.6,1.9,.85); table(4.05,5.3,1.7,.95,.80); table(6.6,7.95,.8,1.7,.78); stool(1.2,6.35,.3); stool(2.4,4.85,.9); stool(4.9,6.15,.2); stool(5.85,7.7,.5); stool(3.1,6.25,1.1)
+table(1.75,5.6,1.9,.85); table(4.05,5.3,1.7,.95,.80); table(6.6,7.95,.8,1.7,.78); stool(1.2,6.35,.3); stool(2.4,4.85,.9); stool(4.9,6.15,.2); stool(4.95,9.25,.5); stool(3.1,6.25,1.1)
 easel(2.35,8.35,-1.95,.62,.78,'study_2'); easel(6.7,1.75,2.35,.62,.78,'study_5')
 # shelves on the south wall with jars, tools, boxes and casts
 for z in(1.45,1.9): 
@@ -136,8 +136,8 @@ def coat(x,c,l):
 coat(5.65,'3a3f45',1.05); coat(6.35,'5b4634',.95); lathe((5.3,.14,1.72),[(.0,.1),(.08,.1),(.1,.02),(.17,.0),(.17,-.008),(.09,.0)],mat('Hat','2c2926',.9),'hat',rot=(-.9,0,0))
 # studies pinned on the east wall and works on the side table
 for i,(y,z,s,k) in enumerate([(6.3,2.15,.52,1),(6.95,2.2,.5,3),(7.6,2.1,.54,4),(8.25,2.2,.48,2),(6.6,1.55,.4,5),(7.3,1.5,.42,2)]): quad(s,s*1.25,mat('Art_study_%d'%k,img='study_%d'%k,r=.85),(X-.006,y,z),pi,tilt=0).rotation_euler[1]=random.uniform(-.03,.03)
-for i,(px,py) in enumerate([(6.45,7.35),(6.7,7.5),(6.5,8.5)]): lathe((px,py,.78),[(0,.003),(.05,.003),(.055,.13),(.05,.13),(.045,.01)],terra if i else iron,'pot'); [tube([(px,py,.8),(px+random.uniform(-.07,.07),py+random.uniform(-.07,.07),1.02+random.uniform(0,.1))],.005,pine,'brush') for _ in range(6)]
-for i in range(6): box((6.65+random.uniform(-.05,.05),8.1+random.uniform(-.03,.03),.784+i*.003),(.42,.56,.002),paper,'sheet',bevel=0,rot=(0,0,random.uniform(-.15,.15)))
+for i,(px,py) in enumerate([(6.82,7.3),(6.86,7.55),(6.84,8.62)]): lathe((px,py,.78),[(0,.003),(.05,.003),(.055,.13),(.05,.13),(.045,.01)],terra if i else iron,'pot'); [tube([(px,py,.8),(px+random.uniform(-.07,.07),py+random.uniform(-.07,.07),1.02+random.uniform(0,.1))],.005,pine,'brush') for _ in range(6)]
+for i in range(6): box((6.78+random.uniform(-.03,.03),8.1+random.uniform(-.03,.03),.784+i*.003),(.3,.5,.002),paper,'sheet',bevel=0,rot=(0,0,random.uniform(-.15,.15)))
 lathe((1.35,5.75,.78),[(0,.003),(.05,.003),(.055,.13),(.05,.13),(.045,.01)],terra,'pot'); [tube([(1.35,5.75,.8),(1.35+random.uniform(-.07,.07),5.75+random.uniform(-.07,.07),1.03)],.005,pine,'brush') for _ in range(5)]; box((1.0,5.5,.785),(.4,.52,.008),paper,'sheet',bevel=0,rot=(0,0,.2))
 # hanging lamps
 for i,(x,y) in enumerate([(4.05,5.3),(1.75,5.6),(6.6,7.7)]):
@@ -175,11 +175,29 @@ def prism(pts,d):
 for n,y,pts in[('Shape_Triangle',3.32,[(-.2,-.17),(.2,-.17),(0,.19)]),('Shape_Square',2.75,[(-.165,-.165),(.165,-.165),(.165,.165),(-.165,.165)]),('Shape_Circle',2.18,[(.185*math.cos(2*pi*i/56),.185*math.sin(2*pi*i/56)) for i in range(56)])]:
     z=1.26+max(-q[1] for q in pts); p=dyn(n,(X-.12,y,z)); new(prism(pts,.05),mat(n+'_M','e9e4d8',.75),n,(-.025,0,0),(0,0,0),p,bevel=.005,smooth=False)
 #  the contrast study: an upright frame with six places, six scraps in front
-fr=empty((4.05,5.52,1.06),-pi/2,'fr'); fr.rotation_euler=(0,-.16,-pi/2); [box((0,s*.335,0),(.035,.03,.5),beam,'fr',fr) for s in(-1,1)]; [box((0,0,s*.235),(.035,.7,.03),beam,'fr',fr) for s in(-1,1)]; box((-.012,0,0),(.012,.66,.46),paper,'fr',fr); [box((.002,s,0),(.012,.012,.44),beam,'fr',fr) for s in(-.112,.112)]; box((.002,0,0),(.012,.64,.012),beam,'fr',fr); box((-.14,0,-.17),(.26,.04,.03),beam,'fr',fr); bpy.context.view_layer.update()
+fr=dyn('Frame',(4.05,5.52,1.06),-pi/2); fr.rotation_euler=(0,-.16,-pi/2); [box((0,s*.335,0),(.035,.03,.5),beam,'fr',fr) for s in(-1,1)]; [box((0,0,s*.235),(.035,.7,.03),beam,'fr',fr) for s in(-1,1)]; box((-.012,0,0),(.012,.66,.46),paper,'fr',fr); [box((.002,s,0),(.012,.012,.44),beam,'fr',fr) for s in(-.112,.112)]; box((.002,0,0),(.012,.64,.012),beam,'fr',fr); box((-.14,0,-.17),(.26,.04,.03),beam,'fr',fr); bpy.context.view_layer.update()
 slots=[fr.matrix_world@Vector((.014,y,z)) for y in(-.224,0,.224) for z in(.112,-.112)]
 SC=[('Scrap_Rough','Bark',.02),('Scrap_Smooth','Glass_Blue',.012),('Scrap_Hard','Steel_Plate',.008),('Scrap_Soft','Felt_Grey',.022),('Scrap_Light','PaperW',.004),('Scrap_Dark','Cloth_Black',.008)]; mat('Glass_Blue','6f93a8',.05,coat=1); mat('PaperW','f6f2e8',.8)
 for i,j in enumerate([0,3,4,1,2,5]):
     n,m,t=SC[j]; p=dyn(n,(3.48+i*.228,5.06+.03*math.sin(i*2.2),.80+t/2+.002)); w=.17; box((0,0,0),(w,w,t),mat(m),n,p,bevel=min(.006,t*.3),rot=(0,0,.12*math.sin(i*3.1)))
+#  a plaster form and a hand lamp: light makes the form
+box((3.75,7.95,.52),(.34,.34,1.04),pine,'plinth',bevel=.008); box((3.75,7.95,1.05),(.40,.40,.03),beam,'plinth',bevel=.006); p=dyn('Cast',(3.75,7.95,1.065)); mt_=mat('Plaster_Form','eee9dd',.82)
+def form(b):
+    n,m_=72,44; R0=[]
+    for j in range(m_+1):
+        t=pi*j/m_; row=[]
+        for i in range(n):
+            a=2*pi*i/n; tw=a*3+2.6*math.cos(t)+.0; g=.5+.5*math.cos(tw); r=(.150-.045*(1-g)**1.6*math.sin(t)); row.append(b.verts.new((r*math.sin(t)*math.cos(a),r*math.sin(t)*math.sin(a),.21-.205*math.cos(t)*1.0)))
+        R0.append(row)
+    for A_,B_ in zip(R0,R0[1:]):
+        for i in range(n): b.faces.new((A_[i],A_[(i+1)%n],B_[(i+1)%n],B_[i]))
+    bmesh.ops.remove_doubles(b,verts=b.verts,dist=1e-5); bmesh.ops.recalc_face_normals(b,faces=b.faces)
+new(bm(form),mt_,'form',(0,0,.0),(0,0,0),p,True); lathe((0,0,0),[(.02,0),(.09,0),(.088,.018),(.02,.02)],mt_,'form',p)
+box((3.18,7.95,.36),(.26,.26,.72),pine,'lampstand',bevel=.008); p=dyn('HandLamp',(3.18,7.95,.84)); lathe((0,0,0),[(.012,.10),(.034,.10),(.085,-.01),(.088,-.008),(.038,.106),(.03,.125),(.012,.13)],mat('Enamel_Green'),'hl',p); cyl((0,0,.17),.014,.10,beam,'hl',p,v=16); ball((0,0,.03),.026,mat('Lamp_Bulb','ffd9a0',e=9),'hl',p,seg=12); tube([(0,0,.22),(.0,.02,.245),(.0,.045,.24)],.005,brass,'hl',p)
+#  find the strongest contrast: three pairs on the side table, and a hook for finished work on the west wall
+for i,(ma,mb) in enumerate((('Felt_Grey','Wool_Ochre'),('PaperW','Cloth_Black'),('Studio_Pine','Bark'))):
+    p=dyn('Pair_%d'%(i+1),(6.44,7.42+i*.42,.895)); p.rotation_euler=(0,-.22,pi); box((0,0,0),(.014,.34,.21),beam,'pb',p,bevel=.003); [box((.012,s_*.081,0),(.012,.15,.17),mat(m_),'pb',p,bevel=.002) for s_,m_ in((-1,ma),(1,mb))]; box((-.045,0,-.07),(.09,.05,.05),beam,'pb',p,rot=(0,.22,0))
+cyl((.03,6.9,1.905),.006,.06,brass,'hook2',rot=(0,pi/2,0)); ball((.062,6.9,1.905),.011,brass,'hook2',seg=10)
 #  small ledge that explains nothing: chairs, rug of paper scraps
 for i in range(10): box((random.uniform(2.8,5.4),random.uniform(3.9,4.5),.003),(random.uniform(.04,.12),random.uniform(.04,.1),.001),[paper,ink,mat('ScrapRed','b23a2e',.8)][i%3],'bits',bevel=0,rot=(0,0,random.uniform(0,6)))
 # ---- light: a pale winter sky to the north ----
@@ -219,11 +237,11 @@ for o in geo:
     elif material_info(m.materials[0])['kind'] in('glass','unlit'): other.setdefault('Glass' if material_info(m.materials[0])['kind']=='glass' else 'Plain',[]).append(x)
     else: stat.append(x)
 for o in geo: o.hide_render=True
-P={n:Matrix.Translation(e.matrix_world.translation) if not n.startswith('Tone') else e.matrix_world.copy() for n,e in piv.items()}
+P={n:Matrix.Translation(e.matrix_world.translation) if not n.startswith(('Tone','Frame','Pair')) else e.matrix_world.copy() for n,e in piv.items()}
 made={n:join(v,n) for n,v in dynp.items()}; oth={n:join(v,n) for n,v in other.items()}
 if view:
     if 'Glass' in oth: oth['Glass'].hide_render=True
-    V=dict(room=((4.0,.7,1.65),(4.0,7,1.35),17),west=((4.2,3.9,1.6),(0,4.4,1.6),20),table=((4.05,3.7,1.65),(4.05,5.5,.95),28),east=((4.6,4.0,1.6),(8,3.6,1.5),20),door=((5,5.2,1.6),(0,8.4,1.3),20))
+    V=dict(cast=((3.6,6.7,1.55),(3.6,7.95,1.1),30),pairs=((5.5,7.95,1.55),(6.6,7.85,.9),24),room=((4.0,.7,1.65),(4.0,7,1.35),17),west=((4.2,3.9,1.6),(0,4.4,1.6),20),table=((4.05,3.7,1.65),(4.05,5.5,.95),28),east=((4.6,4.0,1.6),(8,3.6,1.5),20),door=((5,5.2,1.6),(0,8.4,1.3),20))
     S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.3; S.cycles.samples=16; S.cycles.use_denoising=True; S.render.resolution_x,S.render.resolution_y=800,500; S.render.image_settings.file_format='JPEG'
     for n in view[0][7:].split(','):
         l,t,f=V[n]; c=bpy.data.cameras.new(n); c.lens=f; c.clip_start=.03; o=bpy.data.objects.new(n,c); S.collection.objects.link(o); o.location=l; o.rotation_euler=(Vector(t)-Vector(l)).to_track_quat('-Z','Y').to_euler(); S.camera=o; S.render.filepath=f'{OUT}/st_{n}.jpg'; bpy.ops.render.render(write_still=True)
@@ -239,6 +257,6 @@ R.add(o,lightmap='Bauhaus1_a',name='Static_a'); [R.add(x,name=n) for n,x in oth.
 for n,x in made.items():
     [setattr(y,'hide_render',True) for y in made.values()]; x.hide_render=False; bake_ao(x)
     R.add(x,P[n],name=n)
-R.point('Spawn',(4.0,1.5,0),pi/2); R.point('Programme',(.05,3.0,1.73),0); R.point('Timetable',(.04,5.2,1.86),0); R.point('MaterialBox',(1.95,5.45,.95),-pi/2); R.point('Tones',tones.translation,-2.0); R.point('Shapes',(X-.12,2.75,1.45),pi); R.point('Make',(4.05,5.4,1.06),-pi/2); R.point('Door',(.0,8.6,1.2),0)
+R.point('Spawn',(4.0,1.5,0),pi/2); R.point('Programme',(.05,3.0,1.73),0); R.point('Timetable',(.04,5.2,1.86),0); R.point('MaterialBox',(1.95,5.45,.95),-pi/2); R.point('Tones',tones.translation,-2.0); R.point('Shapes',(X-.12,2.75,1.45),pi); R.point('Make',(4.05,5.4,1.06),-pi/2); R.point('Door',(.0,8.6,1.2),0); R.point('Wall',(.045,6.9,1.62),0); R.point('Cast',(3.75,7.95,1.28),-pi/2); R.point('Pairs',(6.44,7.84,.9),pi); R.point('Lamp',(3.18,7.95,.84),-pi/2)
 for i,s in enumerate(slots): R.point('Slot_%d'%(i+1),s,-pi/2,tilt=round(math.degrees(.16),1))
-R.save(floor=[dict(min=u3((.4,.45,0)),max=u3((7.6,9.6,0)))],block=[dict(pos=u3((x,y,0)),r=r) for x,y,r in[(7.35,4.55,.5),(2.35,8.35,.55),(6.7,1.75,.5),(5.55,7.25,.5),(1.2,6.35,.3),(2.4,4.85,.3),(4.9,6.15,.3),(5.85,7.7,.3),(3.1,6.25,.3)]],blockBoxes=[dict(min=u3((x-w/2-.18,y-d/2-.18,0)),max=u3((x+w/2+.18,y+d/2+.18,1))) for x,y,w,d in[(1.75,5.6,1.9,.85),(4.05,5.3,1.7,.95),(6.6,7.95,.8,1.7)]],exposure=2**.3,ambient=1.2)
+R.save(floor=[dict(min=u3((.4,.45,0)),max=u3((7.6,9.6,0)))],block=[dict(pos=u3((x,y,0)),r=r) for x,y,r in[(7.35,4.55,.5),(2.35,8.35,.55),(6.7,1.75,.5),(5.55,7.25,.5),(1.2,6.35,.3),(2.4,4.85,.3),(4.9,6.15,.3),(4.95,9.25,.3),(3.75,7.95,.34),(3.1,6.25,.3)]],blockBoxes=[dict(min=u3((x-w/2-.18,y-d/2-.18,0)),max=u3((x+w/2+.18,y+d/2+.18,1))) for x,y,w,d in[(1.75,5.6,1.9,.85),(4.05,5.3,1.7,.95),(6.6,7.95,.8,1.7)]],exposure=2**.3,ambient=1.2)
