@@ -5,6 +5,13 @@ H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(H,'
 from textures import noise,srgb,save_set,blur_wrap,rng
 T.OUT=os.path.join(H,'out','africa_tex'); os.makedirs(T.OUT,exist_ok=True); UI=os.path.join(H,'out','ui')
 only=set(sys.argv[1:]); want=lambda *n: not only or bool(only&set(n))
+def leafy(f):
+    """fresh green, and the leaf colour carried into the clear pixels so that far-away leaves do not turn brown"""
+    from PIL import Image; import numpy as np; from scipy.ndimage import gaussian_filter
+    a=np.asarray(Image.open(f).convert('RGBA')).astype(np.float32); m=(a[...,3]>200).astype(np.float32); c=a[...,:3].copy(); c*=np.array([.93,1.16,.95])
+    near=np.zeros_like(c); w=np.zeros_like(m)
+    for g in(2,8,40): k=gaussian_filter(m,g); b=np.dstack([gaussian_filter(c[...,j]*m,g) for j in range(3)])/np.maximum(k,1e-6)[...,None]; t=(w==0)&(k>.02); near[t]=b[t]; w[t]=1
+    near[w==0]=c[m>0].mean(0); c=np.where(m[...,None]>0,c,near); Image.fromarray(np.dstack([np.clip(c,0,255),a[...,3]]).astype(np.uint8),'RGBA').save(f)
 def flat(c,N): return np.broadcast_to(srgb(c)[None,None],(N,N,3)).copy()
 def lerp(a,b,t): return a*(1-t[...,None])+b*t[...,None]
 def smooth(x,a,b): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
@@ -64,7 +71,9 @@ if want('cloth'):
         k=np.asarray(ink)/255.; n=noise(1024,2.0,seed)[:Hh,:W] if W<=1024 else np.tile(noise(1024,2.0,seed),(2,2))[:Hh,:W]; w=np.tile(weave(1024,256),(2,2))[:Hh,:W]; A=srgb(c)[None,None]*(.9+.08*w+.03*n)[...,None]; A=A*(1-.93*k[...,None])+srgb('#17100c')*.93*k[...,None]; Image.fromarray((np.clip(A,0,1)*255).astype(np.uint8)).save(f'{T.OUT}/{name}.jpg',quality=93)
     printed('Adinkra_Russet','#8f3a20',['adinkrahene','dwennimmen'],171); printed('Adinkra_White','#ece3d0',['sankofa','akofena'],181); printed('Adinkra_Clay','#a9713a',['adinkrahene','sankofa','dwennimmen'],191)
 if want('leaf'):
-    def save(n,im): im.save(f'{T.OUT}/{n}.png')
+    def save(n,im):
+        im.save(f'{T.OUT}/{n}.png')
+        if n.startswith('Leaf_'): leafy(f'{T.OUT}/{n}.png')
     r=rng(201); W,Hh=512,1024; im=Image.new('RGBA',(W*2,Hh*2),(60,82,34,0)); d=ImageDraw.Draw(im)         # palm frond: rib with drooping leaflets, tip at the top
     for i in range(74):
         t=i/73; y=2*Hh*(.985-t*.93); L=W*.94*np.sin(np.pi*min(1,.16+t*.92))**.7

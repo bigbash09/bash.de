@@ -17,13 +17,13 @@ def fill(a,mask,n=64):
     low=a/np.maximum(m,1e-6)[...,None]*(m>0)[...,None]+(m==0)[...,None]*a[m>0].mean(0)
     for a,m in reversed(pyr): low=low.repeat(2,0).repeat(2,1); low=np.where(m[...,None]>0,a,low)
     return low
-def outline(room,lm,N):
+def outline(room,lm,N,skip=None):
     """which light map pixels lie on a surface, from the room file (the bake also smears noisy edge pixels outwards)"""
     b=open(f'{O}/rooms/{room}.edhroom','rb').read(); n=int.from_bytes(b[8:12],'little'); d=json.loads(b[12:12+n]); st=12+n; im=Image.new('1',(N,N)); dr=ImageDraw.Draw(im)
     for m in d['meshes']:
         if m['lightmap']!=lm: continue
         p=np.frombuffer(b,np.float32,m['verts']*11,st+m['vo']).reshape(-1,11)[:,8:10]*[N,-N]+[-.5,N-.5]
-        for q in p[np.concatenate([np.frombuffer(b,np.uint32,s['count'],st+s['io']) for s in m['subs']]).reshape(-1,3)].tolist(): dr.polygon([tuple(x) for x in q],fill=1)
+        for q in p[np.concatenate([np.frombuffer(b,np.uint32,s['count'],st+s['io']) for s in m['subs'] if not(skip and s['mat'].startswith(skip))]).reshape(-1,3)].tolist(): dr.polygon([tuple(x) for x in q],fill=1)
     return np.array(im)
 def around(a,mask,sig):
     """average of nearby surface pixels"""
@@ -49,7 +49,8 @@ def room(n):
     stitch(f'{O}/rooms/{n}.edhroom',f'{D}/{n}.edhroom')
     meta={}
     for p in sorted(glob.glob(f'{O}/raw/{n}_[a-z].npy')):
-        a=np.load(p); k=os.path.basename(p)[:-4]; m=a[...,3]>0; c=np.minimum(a[...,:3],40); u=outline(n,k,len(a)); fit=(u&m).sum()/u.sum(); assert fit>.98,(k,'does not match its room file',fit); u&=m; c=strips(c,u)
+        a=np.load(p); k=os.path.basename(p)[:-4]; al=a[...,3]; m=al>(.25 if ((al>0)&(al<.99)).any() else 0)     # cut-out leaves: the clear parts hold no light
+        c=np.minimum(a[...,:3],40); u=outline(n,k,len(a)); v=outline(n,k,len(a),'Leaf'); fit=(v&m).sum()/v.sum(); assert fit>.98,(k,'does not match its room file',fit); u&=m; c=strips(c,u)
         s_,ok=around(c,u,3.); one=np.maximum(denoise(fill(np.where(u[...,None],c,s_),u|ok)),0)      # first pass: only to get clean borders
         e,g=grow(one,u,9); two=np.maximum(denoise(fill(np.where(u[...,None],c,e),g)),0); c,g=grow(two,u); c=fill(c,g); m=u; R=float(np.clip(np.percentile(c[m],99.8),2,8)); meta[k]=round(R,3)
         Image.fromarray(dither(c,R)).save(f'{D}/{k}.png'); print(k,c.shape,'range %.2f'%R)
