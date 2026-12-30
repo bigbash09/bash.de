@@ -33,12 +33,16 @@ F='05_3D_models/First_Gallery/'
 put(KIT+'/first/RRB_Gallery.blend',F+'Blender/RRB_Gallery.blend')
 put(KIT+'/first/RRB_Gallery.fbx',F+'Models/RRB_Gallery.fbx'); put(G3+'/Models/RRB_Gallery.glb',F+'Models/RRB_Gallery.glb')
 for x in('blend','glb'): put(f'{GAL}/output/rrb_gallery_structure.{x}',f'{F}Plain_structure/rrb_gallery_structure.{x}')
-seen=set()
+seen=set(); small=[]
 for d in(GAL+'/textures',E+'/build/out/studio_tex',E+'/build/out/africa_tex'):
     for f in sorted(glob.glob(d+'/*.*')):
         n=os.path.basename(f)
         if 'MetallicSmoothness' in n or n in seen: continue
-        seen.add(n); put(f,'06_Textures/'+n)
+        seen.add(n)
+        if n.endswith('_Normal.png'): os.makedirs(OUT+'/06_Textures',exist_ok=True); small.append((f,f'{OUT}/06_Textures/{n[:-3]}jpg'))   # nearly the same pixels, a quarter of the size
+        else: put(f,'06_Textures/'+n)
+
+with Pool(3) as p: list(p.map(lambda a: subprocess.run(['convert',a[0],'-sampling-factor','4:4:4','-quality','96',a[1]],check=True),small))
 
 # ---- 7: audio, as .ogg (what the app plays) and .mp3 (opens anywhere)
 sec=lambda f: float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)

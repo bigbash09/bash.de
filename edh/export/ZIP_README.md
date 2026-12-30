@@ -10,7 +10,7 @@ Figma board: https://www.figma.com/design/Bqi1h7cWDZLbegfBzrDBmk
 | `03_UI` | All 53 panels, and the buttons, labels and captions |
 | `04_Flows_and_structure` | Flow charts, floor plan, and every step as a spreadsheet |
 | `05_3D_models` | The first gallery and the five VR sets. Each set is one file, and every object is also on its own in `objects` |
-| `06_Textures` | Every surface at full size |
+| `06_Textures` | Every surface as separate pictures: colour, roughness, and a normal map for the bumps |
 | `07_Audio` | 92 narration lines and 29 sounds. Open `Listen.html` to read and play them in order |
 | `08_Pictures` | Rooms, objects, first gallery, story slides |
 | `09_Documents` | Story slides as PDF, the proposal, two Unity guides |
