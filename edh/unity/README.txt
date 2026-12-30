@@ -1,5 +1,5 @@
 EXPERIENTIAL DESIGN HISTORY
-Build 1 for Meta Quest 3S: the gallery and the first Bauhaus studio
+Version 1.1 for Meta Quest 3S: the gallery, the first Bauhaus studio, and Adinkra
 Unity 2022.3.62f3 LTS
 
 
@@ -11,8 +11,9 @@ BEFORE YOU START (once)
 
 
 SET UP THE PROJECT
-1. Unzip EDH_Quest_Build1.zip somewhere with a short path, such as Documents.
-2. Unity Hub > Add > Add project from disk > choose the EDH_Quest_Build1 folder. Open it with 2022.3.62f3.
+1. Unzip EDH_Quest_v1.1.zip somewhere with a short path, such as Documents.
+   Use a new folder. Do not unzip it over version 1.0.
+2. Unity Hub > Add > Add project from disk > choose the EDH_Quest_v1.1 folder. Open it with 2022.3.62f3.
    The first opening takes several minutes.
 3. A small window appears. Press "Set up everything" and wait for the message that says it is done.
    If the window does not appear: menu EDH > 1  Set up everything.
@@ -30,9 +31,16 @@ PUT IT ON THE HEADSET
 
 
 IN THE HEADSET
-Trigger (yellow)       point and click, hold to pick up
+Trigger (yellow)       point and click; hold to pick up and carry
+                       Quick click instead of holding: the thing goes to its ring by itself, or you click a ring next.
+Stamps and comb        hold the trigger and use your own hand: dip, press straight down, lift.
+                       Or click once: the stamp hovers where you point. Trigger = press. Point away and click to put it back.
 Thumbstick (blue)      push forward to aim, let go to step there; left or right to turn
-Left wrist button      pause, return to the gallery, captions
+Left wrist button      pause, passport, gallery, captions, new visitor
+
+
+FOR THE NEXT VISITOR
+Left wrist button > New visitor. It clears the passport and everything made so far.
 
 
 IF SOMETHING GOES WRONG
