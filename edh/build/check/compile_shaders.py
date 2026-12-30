@@ -1,5 +1,5 @@
 import re,subprocess,sys,glob,os
-D='/home/user/bash.de/edh/unity/Assets/EDH/Shaders'; bad=0
+D=os.path.abspath(__file__+'/../../../unity/Assets/EDH/Shaders'); bad=0
 for f in sorted(glob.glob(D+'/*.shader')):
     s=open(f).read(); n=os.path.basename(f)
     for i,b in enumerate(re.findall(r'HLSLPROGRAM(.*?)ENDHLSL',s,re.S)):

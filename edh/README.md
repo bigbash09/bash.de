@@ -4,6 +4,7 @@
 |---|---|
 | `unity/` | The Unity 2022.3.62f3 project: scripts, shaders, one-click setup. Its rooms, light, pictures and sounds are made by `build/` and not kept in git. |
 | `build/` | Everything that makes those files. |
+| `export/` | Saves every asset for people without the project: 3D files, vector graphics, Figma pages, and one folder with it all (`pack.py`). |
 | `preview/` | The gallery scene (`hub_scene.py`) and preview renders. |
 
 ## Remaking the content (Blender 5 as a Python module, Node with Playwright)
@@ -22,7 +23,7 @@ python build/assemble.py --zip                                          # build/
 ## Checks
 
 `build/check/view.js` draws the finished files with the headset's formulas. `compile_scripts.py` and `compile_shaders.py`
-compile the C# and shaders against an unpacked copy of Unity's own libraries (paths at the top of each file).
+compile the C# and shaders against an unpacked copy of Unity's own libraries: set `UNITY_LIBS` for the scripts, and run the shader check from a folder that holds `Packages/`.
 
 `check_names.py` makes sure every line, panel, sound, point and part the scripts ask for exists.
 

@@ -1,11 +1,12 @@
 import subprocess,glob,os,sys
-U='/tmp/claude-0/s/449457044483/scratchpad/u'; D=U+'/ed/opt/unity/Editor/Data'; B=D+'/Resources/PackageManager/BuiltInPackages'; K=U+'/pk'; O=U+'/cs/out'; P='/home/user/bash.de/edh/unity/Assets/EDH'
+U=os.environ.get('UNITY_LIBS','unity_libs')  # folder with an unpacked Unity editor (ed/) and its packages (pk/)
+D=U+'/ed/opt/unity/Editor/Data'; B=D+'/Resources/PackageManager/BuiltInPackages'; K=U+'/pk'; O=U+'/cs/out'; P=os.path.abspath(__file__+'/../../../unity/Assets/EDH')
 ref=[*glob.glob(D+'/NetStandard/ref/2.1.0/*.dll'),*glob.glob(D+'/NetStandard/compat/2.1.0/shims/*/*.dll')]; eng=glob.glob(D+'/Managed/UnityEngine/*.dll'); eng=[e for e in eng if 'UnityEditor' not in os.path.basename(e)]; ed=glob.glob(D+'/Managed/UnityEngine/UnityEditor*.dll')
 fw=glob.glob(D+'/UnityReferenceAssemblies/unity-4.8-api/*.dll')+glob.glob(D+'/UnityReferenceAssemblies/unity-4.8-api/Facades/*.dll')
 base='UNITY_2022_3_OR_NEWER;UNITY_2022_3_62;UNITY_2022_3;UNITY_2022;UNITY_2022_2_OR_NEWER;UNITY_2022_1_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_1_OR_NEWER;UNITY_2020_3_OR_NEWER;UNITY_2020_2_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2019_4_OR_NEWER;UNITY_2019_3_OR_NEWER;UNITY_2019_2_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_5_3_OR_NEWER;ENABLE_VR;ENABLE_XR;ENABLE_LEGACY_INPUT_MANAGER;ENABLE_VR_MODULE;ENABLE_XR_MODULE;USING_ANIMATION_MODULE;XR_MGMT_GTE_320;ENABLE_BURST_1_0_0_OR_NEWER;UNITY_64;CSHARP_7_3_OR_NEWER;ENABLE_PROFILER;NET_STANDARD_2_1;UNITY_ANDROID'
 def cs(name,dirs,refs=[],editor=False,extra='',excl=(),out=None):
     src=[f for d in dirs for f in glob.glob(d+'/**/*.cs',recursive=True) if not any(x in f for x in excl)]; out=out or name; full=editor=='full'
-    r=(fw if full else ref)+eng+(ed if editor else [])+[f'{O}/{x}.dll' for x in refs]+(['/tmp/claude-0/s/449457044483/scratchpad/u/cs/../pk/com.unity.burst-1.8.21/Unity.Burst.Unsafe.dll'] if editor else [])
+    r=(fw if full else ref)+eng+(ed if editor else [])+[f'{O}/{x}.dll' for x in refs]+([U+'/pk/com.unity.burst-1.8.21/Unity.Burst.Unsafe.dll'] if editor else [])
     if name in('Core','URP','Coll'): r+=[]
     a=['-target:library','-nologo','-noconfig','-nostdlib+','-unsafe+','-langversion:9.0','-deterministic','-nowarn:0169,0649,0414,0618,0612,0108,0109,1701,1702,0436,0067,1591,8632,0162,0219,0168,0282,3021,0660,0661',f'-out:{O}/{out}.dll','-define:'+base+(';UNITY_EDITOR;UNITY_EDITOR_64;UNITY_EDITOR_LINUX' if editor else '')+extra]+['-r:'+x for x in r]+src
     open(f'{O}/{out}.rsp','w').write('\n'.join('"%s"'%x if ' ' in x else x for x in a)); p=subprocess.run([D+'/NetCoreRuntime/dotnet',D+'/DotNetSdkRoslyn/csc.dll','@'+f'{O}/{out}.rsp'],capture_output=True,text=True); L=[l for l in p.stdout.split('\n') if 'error' in l or ('/EDH/' in l and 'warning' in l)]

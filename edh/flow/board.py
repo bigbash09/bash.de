@@ -113,14 +113,11 @@ def table(x,y,cols,rows):
     add(type='table',x=x,y=y,size='body',cols={f'c{i+1}':{'at':i+1,'w':w} for i,w in enumerate(cols)},rows={f'r{j+1}':dict(at=j+1,**{f'c{i+1}':v for i,v in enumerate(r)}) for j,r in enumerate(rows)});box['t']=(x,y,cols,rows)
 table(X2,ty,[250,500,500],rows)
 px=X2+1400;text(px,ty-110,'What gets built when','title')
-table(px,ty,[190,780],[('Build','What you can try'),('Build 1, tested','Gallery, tour, globe and pedestals, Bauhaus stage 1 as a walk-through'),('Build 2, next','New look, passport, pick-up lesson, challenges with hints, Bauhaus stage 1 as a full lesson, all of Adinkra, the finish'),('Build 3','Bauhaus stages 2 to 5, to master')])
-qy=ty+330;text(px,qy,'Open questions','large',groups=['q1'])
-for i,(a,p) in enumerate([('Is this the right split between Build 2 and Build 3?','Yes, or what to move'),('Keep all five Bauhaus stages?','Yes, or which to drop'),('Who can check the Adinkra lesson and record the Twi?','A name')]):
-    text(px,qy+56+i*74,a,'body',900,groups=['q1']);text(px,qy+82+i*74,'','body',900,placeholder=p,groups=['q1'])
+table(px,ty,[190,780],[('Build','What you can try'),('Build 1, tested','Gallery, tour, globe and pedestals, Bauhaus stage 1 as a walk-through'),('Version 1.1, built','New look, passport, pick-up lesson, challenges with hints, Bauhaus stage 1 as a full lesson, all of Adinkra, the finish'),('Coming next','Bauhaus stages 2 to 5, to master')])
 # write
 shutil.rmtree('out',ignore_errors=True);os.makedirs('out')
 order=[i for i,k in els if k['type']=='container']+[i for i,k in els if k['type']!='container']
 json.dump(dict(v=1,title='Experiential Design History: VR flow, step by step',order=order),open('out/meta.json','w'))
 for i,k in els:json.dump({a:(round(b) if isinstance(b,float) else [round(v) if isinstance(v,float) else v for v in b] if isinstance(b,list) else b) for a,b in k.items()},open(f'out/{i}.json','w'),ensure_ascii=False)
 json.dump([dict(id=i,**k) for i,k in els],open('all.json','w'),ensure_ascii=False)
-print(len(els),'elements',TOTAL,'x',max(bend,qy+300),'bauhaus bottom',bend,'table',ty)
+print(len(els),'elements',TOTAL,'x',bend,'bauhaus bottom',bend,'table',ty)
