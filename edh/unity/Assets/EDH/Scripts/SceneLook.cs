@@ -10,11 +10,12 @@ namespace EDH
         public Cubemap cube;
         public float cubeRange = 16f, exposure = 1.27f, ambient = 1f;
         [Range(0.05f, 1.5f)] public float dim = 1f;
+        public Vector3 sunDirection; public Color sunColour = Color.black;      // only outdoors, only for things that move
 
         static readonly int Cube = Shader.PropertyToID("_EDHCube"), Range = Shader.PropertyToID("_EDHCubeRange"),
             Exposure = Shader.PropertyToID("_EDHExposure"), Ambient = Shader.PropertyToID("_EDHAmbient");
 
-        static readonly int LampPos = Shader.PropertyToID("_EDHLampPos"), LampColour = Shader.PropertyToID("_EDHLampColour");
+        static readonly int LampPos = Shader.PropertyToID("_EDHLampPos"), LampColour = Shader.PropertyToID("_EDHLampColour"), SunDir = Shader.PropertyToID("_EDHSunDir"), SunColour = Shader.PropertyToID("_EDHSunColour");
 
         void OnEnable() { I = this; Lamp(Vector3.zero, Color.black, 0); Apply(); }
         void OnDisable() { Lamp(Vector3.zero, Color.black, 0); }
@@ -33,6 +34,7 @@ namespace EDH
             Shader.SetGlobalFloat(Range, cubeRange);
             Shader.SetGlobalFloat(Exposure, exposure * dim);
             Shader.SetGlobalFloat(Ambient, ambient);
+            Shader.SetGlobalVector(SunDir, sunDirection); Shader.SetGlobalVector(SunColour, new Vector4(sunColour.r, sunColour.g, sunColour.b, 0));
         }
     }
 }

@@ -66,7 +66,7 @@ Shader "EDH/Surface"
                         irr *= clamp(EdhLum(EdhCube(N, 6)) / max(EdhLum(EdhCube(G, 6)), 0.01), 0.5, 1.6);
                     #endif
                 #else
-                    float3 irr = EdhCube(N, 7) * _EDHAmbient * i.ao; float occ = i.ao;
+                    float3 irr = (EdhCube(N, 7) * _EDHAmbient + _EDHSunColour.rgb * saturate(dot(N, _EDHSunDir.xyz))) * i.ao; float occ = i.ao;
                 #endif
                 irr += EdhLamp(N, i.w) * i.ao;
                 float3 c = base.rgb * (1 - _Metal) * irr + EdhSpecular(N, V_, lerp(0.04, base.rgb, _Metal), _Rough, occ);

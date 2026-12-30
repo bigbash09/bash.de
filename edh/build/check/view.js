@@ -11,7 +11,7 @@ vec3 Tone(vec3 c){c=max(c*exposure,vec3(0.));mat3 a=transpose(mat3(.842479,.0784
 vec3 x=clamp((log2(max(a*c,vec3(1e-6)))+12.47393)/16.5,0.,1.),x2=x*x,x4=x2*x2;x=15.5*x4*x2-40.14*x4*x+31.96*x4-6.868*x2*x+.4298*x2+.1191*x-.00232;x=pow(max(x,vec3(0.)),vec3(1.18));float l=Lum(x);x=l+1.12*(x-l);return clamp(b*x,0.,1.);}
 vec3 Spec(vec3 N,vec3 V,vec3 f0,float r,float o){float nv=clamp(dot(N,V),0.,1.);vec4 q=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float a=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;vec2 ab=vec2(-1.04,1.04)*a+q.zw;return Cube(reflect(-V,N),r*6.)*(f0*ab.x+ab.y)*o;}\`;
 const vs='in vec3 position;in vec3 normal;in vec4 tangent;in vec2 uv;in vec2 lm;in float ao;uniform mat4 modelMatrix,viewMatrix,projectionMatrix;out vec3 w,n;out vec4 t;out vec2 u,l;out float o;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=mat3(modelMatrix)*normal;t=vec4(mat3(modelMatrix)*tangent.xyz,tangent.w);u=uv;l=lm;o=ao;gl_Position=projectionMatrix*viewMatrix*p;}';
-const fs_=\`precision highp float;in vec3 w,n;in vec4 t;in vec2 u,l;in float o;out vec4 frag;uniform vec3 cameraPosition;uniform sampler2D baseMap,bumpMap,bakedMap;uniform vec3 baseColor;uniform float rough,metal,bakedRange,strength;uniform vec4 lampPos;uniform vec3 lampCol;\${common}
+const fs_=\`precision highp float;in vec3 w,n;in vec4 t;in vec2 u,l;in float o;out vec4 frag;uniform vec3 cameraPosition;uniform sampler2D baseMap,bumpMap,bakedMap;uniform vec3 baseColor;uniform float rough,metal,bakedRange,strength;uniform vec4 lampPos;uniform vec3 lampCol;uniform vec3 sunDir,sunCol;\${common}
 void main(){vec4 B=texture(baseMap,u);vec3 base=lin(B.rgb)*lin(baseColor);vec3 V=normalize(cameraPosition-w);
 #ifdef UNLIT
 frag=vec4(Tone(base*strength),1.);return;
@@ -32,7 +32,7 @@ vec3 irr=lin(texture(bakedMap,l).rgb)*bakedRange;float oc=clamp(Lum(irr)/max(Lum
 irr*=clamp(Lum(Cube(N,6.))/max(Lum(Cube(G,6.)),.01),.5,1.6);
 #endif
 #else
-vec3 irr=Cube(N,7.)*ambient*o;float oc=o;
+vec3 irr=(Cube(N,7.)*ambient+sunCol*clamp(dot(N,sunDir),0.,1.))*o;float oc=o;
 #endif
 vec3 ld=lampPos.xyz-w;float r2=dot(ld,ld);irr+=lampCol*(lampPos.w*clamp(dot(N,ld)*inversesqrt(max(r2,1e-6)),0.,1.)/(.03+r2))*o;
 frag=vec4(Tone(base*(1.-metal)*irr+Spec(N,V,mix(vec3(.04),base,metal),rough,oc)),1.);}\`;
@@ -44,7 +44,7 @@ const rooms={};
 async function room(name,look){const b=await(await fetch('/A/Rooms/'+name+'.edhroom')).arrayBuffer(),dv=new DataView(b),n=dv.getInt32(8,true),d=JSON.parse(new TextDecoder().decode(new Uint8Array(b,12,n))),st=12+n;
  let U=look;if(!U){const c=await(await fetch('/A/Light/'+name+'.edhcube')).arrayBuffer(),cv=new DataView(c),N=cv.getInt32(4,true),M=cv.getInt32(8,true);let at=16;const faces=[];for(let f=0;f<6;f++)faces.push([]);for(let m=0;m<M;m++)for(let f=0;f<6;f++){const s=Math.max(N>>m,1);faces[f].push({data:new Uint8Array(c,at,s*s*4),width:s,height:s});at+=s*s*4}
   const C=new THREE.CubeTexture(faces.map(m=>{const t=new THREE.DataTexture(m[0].data,N,N);t.needsUpdate=true;return t}));C.mipmaps=[];for(let m=1;m<M;m++)C.mipmaps.push({image:faces.map(f=>({image:f[m]}))});C.format=THREE.RGBAFormat;C.type=THREE.UnsignedByteType;C.minFilter=THREE.LinearMipmapLinearFilter;C.magFilter=THREE.LinearFilter;C.generateMipmaps=false;C.flipY=false;C.colorSpace=THREE.NoColorSpace;C.needsUpdate=true;
-  U={cube:{value:C},cubeRange:{value:cv.getFloat32(12,true)},exposure:{value:d.exposure},ambient:{value:d.ambient},lampPos:{value:new THREE.Vector4()},lampCol:{value:new THREE.Color()}};U.light=await(await fetch('/A/Light/'+name+'_light.json')).json()}
+  U={cube:{value:C},cubeRange:{value:cv.getFloat32(12,true)},exposure:{value:d.exposure},ambient:{value:d.ambient},lampPos:{value:new THREE.Vector4()},lampCol:{value:new THREE.Color()},sunDir:{value:new THREE.Vector3(...(d.sun||[0,0,0]).slice(0,3))},sunCol:{value:new THREE.Vector3(...(d.sun||[0,0,0,0,0,0]).slice(3))}};U.light=await(await fetch('/A/Light/'+name+'_light.json')).json()}
  const mats={},md=Object.fromEntries(d.materials.map(m=>[m.name,m]));
  async function mat(k,lm){const id=k+lm;if(mats[id])return mats[id];const m=md[k],df={};if(m.kind=='unlit')df.UNLIT=1;if(m.kind=='glass')df.GLASS=1;if(m.kind=='cutout')df.CUT=1;if(m.normal)df.BUMP=1;if(lm)df.BAKED=1;const s=x=>'/A/Textures/'+x.replace(/\\.[^.]+$/,'');
   return mats[id]=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:vs,fragmentShader:fs_,defines:df,transparent:m.kind=='glass',depthWrite:m.kind!='glass',side:m.kind=='glass'?THREE.DoubleSide:THREE.FrontSide,uniforms:{...U,baseMap:{value:m.base?await tex(s(m.base),1):white},bumpMap:{value:m.normal?await tex(s(m.normal),1):white},bakedMap:{value:lm?await tex('/A/Light/'+lm+'.png',0):white},bakedRange:{value:lm?U.light.maps.find(x=>x.name==lm).range:1},baseColor:{value:new THREE.Vector3(...m.color)},rough:{value:m.rough+(0.12-m.rough)*Math.min(m.coat||0,1)},metal:{value:m.metal},strength:{value:m.emission}}})}

@@ -216,7 +216,7 @@ namespace EDH.EditorTools
             info.floor = Boxes(d.floor); info.blockBoxes = Boxes(d.blockBoxes); info.block = (d.block ?? new DiscData[0]).Select(b => new RoomDisc { pos = RoomData.V(b.pos), r = b.r }).ToArray();
             if (lit)
             {
-                var look = root.AddComponent<SceneLook>(); look.cube = Cube(n); look.cubeRange = light.cubeRange; look.exposure = d.exposure; look.ambient = d.ambient;
+                var look = root.AddComponent<SceneLook>(); look.cube = Cube(n); look.cubeRange = light.cubeRange; look.exposure = d.exposure; look.ambient = d.ambient; if (d.sun != null && d.sun.Length == 6) { look.sunDirection = new Vector3(d.sun[0], d.sun[1], d.sun[2]); look.sunColour = new Color(d.sun[3], d.sun[4], d.sun[5]); }
             }
             return root;
         }

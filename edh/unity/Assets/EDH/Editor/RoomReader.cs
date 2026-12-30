@@ -13,7 +13,7 @@ namespace EDH.EditorTools
     [Serializable] public class BoxData { public float[] min, max; }
     [Serializable] public class RoomData
     {
-        public string name; public MeshData[] meshes; public MatData[] materials; public PointData[] points; public BoxData[] floor, blockBoxes; public DiscData[] block; public float exposure, ambient;
+        public string name; public MeshData[] meshes; public MatData[] materials; public PointData[] points; public BoxData[] floor, blockBoxes; public DiscData[] block; public float exposure, ambient; public float[] sun;
         [NonSerialized] public byte[] bytes; [NonSerialized] public int start;
 
         /// <summary>'EDHR', version, JSON length, JSON, then vertex and index buffers.</summary>

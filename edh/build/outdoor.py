@@ -42,7 +42,7 @@ def ball(l,r,m,name='ball',parent=None,s=(1,1,1),seg=16,rot=(0,0,0)):
     def f(b): bmesh.ops.create_uvsphere(b,u_segments=seg,v_segments=max(seg//2,4),radius=r); bmesh.ops.scale(b,vec=s,verts=b.verts)
     return new(bm(f),m,name,l,rot,parent,True)
 def lathe(l,prof,m,name='lathe',parent=None,v=28,rot=(0,0,0),uv=False):
-    if sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(prof,prof[1:]+prof[:1]))<0: prof=prof[::-1]
+    if sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(prof,prof[1:]+prof[:1]))<0 or (len(prof)==2 and prof[1][0]>prof[0][0]): prof=prof[::-1]      # a flat disc (dye, water) looks up
     me=bm(lambda b:[b.faces.new((a[i],a[(i+1)%v],c[(i+1)%v],c[i])) for R in [[[b.verts.new((r*math.cos(2*pi*i/v),r*math.sin(2*pi*i/v),z)) for i in range(v)] for r,z in prof]] for a,c in zip(R,R[1:]) for i in range(v)])
     return new(me,m,name,l,rot,parent,True)
 def tube(pts,r,m,name='tube',parent=None,cyc=False,res=2,rad=None):
@@ -124,6 +124,7 @@ def sky(img,power):
     for l in me.loops: j,i=divmod(l.vertex_index,n+1); uv[l.index].uv=(1-i/n+.25,1-(pi/2-(-.12+(pi/2+.12)*j/m))/pi)
     me['fit']=1; o=new(me,mat('Sky',img=img,e=power),'SKY',(0,0,0),smooth=True); return o
 def light(sun,color,direction,skyimg,power):
+    global SUN; d=Vector(direction).normalized(); SUN=[round(v,4) for v in(d.x,d.z,d.y,*[c*sun/pi*.85 for c in color])]        # for things that move: Unity axes, then colour
     w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; nt=w.node_tree; g=nt.nodes['Background']; t=nt.nodes.new('ShaderNodeTexEnvironment'); t.image=bpy.data.images.load(f'{TX}/{skyimg}',check_existing=True); nt.links.new(t.outputs[0],g.inputs[0]); g.inputs[1].default_value=power
     l=bpy.data.lights.new('sun','SUN'); l.energy=sun; l.color=color; l.angle=.03; o=bpy.data.objects.new('sun',l); C.objects.link(o); o.rotation_euler=(-Vector(direction)).to_track_quat('-Z','Y').to_euler()
 # ---- finish ----
@@ -170,4 +171,4 @@ def finish(name,piv,views,pano,points,cams,keep_rot=(),size=2048,samples=64,**sa
     R.add(o,lightmap=name+'_a',name='Static_a'); [R.add(x,name=n) for n,x in oth.items()]
     for n,x in made.items(): [setattr(y,'hide_render',True) for y in made.values()]; x.hide_render=False; bake_ao(x); R.add(x,P[n],name=n)
     for n,a in points.items(): R.point(n,*a)
-    R.save(**save)
+    R.save(sun=SUN,**save)

@@ -96,7 +96,7 @@ if want('sky'):
         for k,(base,amp,hz) in enumerate([(.13,.05,.62),(.085,.065,.36),(.02,.085,.12)]):                       # three hazy lines of forest, the nearest rising from the edge of the clearing
             x=np.zeros(W)+base
             for _ in range([170,130,120][k]): cx,w,hh=r.uniform(0,W),r.uniform(12,44)*(1+k*.45),r.uniform(.2,1.)*amp; dx=np.abs((np.arange(W)-cx+W/2)%W-W/2); x=np.maximum(x,base+hh*np.sqrt(np.clip(1-(dx/w)**2,0,1)))
-            x+=.007*noise(2048,1.0,seed+5+k)[0]; lf=noise(2048,1.25,seed+8+k)[:Hh]; cl=noise(2048,1.9,seed+18+k)[:Hh]; m=smooth(x[None]+.006*lf-el,-.001,.002); fc=srgb(forest)[None,None]*(.86+.26*lf+.2*cl)[...,None]*(.55+.6*smooth(el-x[None],-.16,0))[...,None]; hzc=srgb(hor)*.82; fc=fc*(1-hz)+hzc*hz; A=lerp(A,fc,m*np.ones((1,W)))
+            x+=.007*noise(2048,1.0,seed+5+k)[0]; lf=noise(2048,1.25,seed+8+k)[:Hh]; cl=noise(2048,1.9,seed+18+k)[:Hh]; m=smooth(x[None]+.006*lf-el,-.001,.002); fc=srgb(forest)[None,None]*np.clip(.96+.07*lf+.16*cl,.55,1.4)[...,None]*(.55+.6*smooth(el-x[None],-.16,0))[...,None]; hzc=srgb(hor)*.82; fc=fc*(1-hz)+hzc*hz; A=lerp(A,fc,m*np.ones((1,W)))
         g=smooth(-el,.085,.12)*np.ones((1,W)); A=lerp(A,np.broadcast_to(srgb('#8a5a3a'),A.shape),g); A=np.clip(A,0,1); Image.fromarray((A*255+rng(1).random(A.shape)*.9).clip(0,255).astype(np.uint8)).save(f'{T.OUT}/{name}.jpg',quality=94)
     sky('Sky_Kumasi','#3f7fc4','#dfe6e2',.9,.9,'#4c6a34',301,.25); sky('Sky_Village','#5b93cb','#ece2cc',-1.0,.75,'#5a7238',331,.45)
 if want('silk'):

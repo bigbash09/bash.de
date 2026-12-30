@@ -7,6 +7,8 @@ float _EDHExposure;     // room exposure; the light-and-dark study dims it
 float _EDHAmbient;
 float4 _EDHLampPos;     // a hand lamp: place, and 1 when it is lit
 float4 _EDHLampColour;
+float4 _EDHSunDir;      // outdoors: straight sunlight for things that move (the ground and houses have it baked in)
+float4 _EDHSunColour;
 
 float3 EdhCube(float3 d, float lod) { return SAMPLE_TEXTURECUBE_LOD(_EDHCube, sampler_EDHCube, d, lod).rgb * _EDHCubeRange; }
 float EdhLum(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }
