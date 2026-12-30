@@ -36,7 +36,7 @@ for n,objs in dyn.items():
     made[n]=join(parts,n)
     if n not in piv: piv[n]=Matrix.Translation(sum((Vector(c) for c in made[n].bound_box),Vector())/8)
 # ---- the floating title: centred behind the pedestals, every letter its own size ----
-LT=np.load(os.path.join(OUT,'letters.npz')); TX=9.75; TY=6.0; CANDY=['ff6f5e','ffd057','5cc27c','5b98f0','3fc6b4','ffa05e']; tm=[hs.mat('title%d'%i,hs.hexc(c),.2,coat=1) for i,c in enumerate(CANDY)]
+LT=np.load(os.path.join(OUT,'letters.npz')); TX=9.75; TY=6.0; CANDY=['ff7d6c','ffd966','6cce8f','6ba4f6','50d0be','ffac70']; tm=[hs.mat('title%d'%i,hs.hexc(c),.2,coat=1) for i,c in enumerate(CANDY)]
 for i in range(25):
     v,n,f,c=(LT[f'{k}{i}'] for k in 'vnfc'); me=bpy.data.meshes.new('L'); me.from_pydata(np.c_[v[:,2]+TX,v[:,0]+c[0]+TY,v[:,1]+c[1]].tolist(),[],f.tolist()); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); me.normals_split_custom_set_from_vertices(n[:,[2,0,1]].tolist()); me.materials.append(tm[[0,1,2,3,4,5][(i if i<12 else i-12 if i<18 else i-18)%6]]); ensure_uv(me); k='Letter_%02d'%i; made[k]=link(me,k,W); piv[k]=Matrix.Translation((TX,c[0]+TY,c[1]))
 # ---- the still things, by lightmap ----
@@ -95,8 +95,8 @@ for i,(k,e) in enumerate(arts.items()): x,y,f=hs.pos(i); R.point('Pedestal_'+k,(
 PINS=dict(bauhaus=(50.98,11.33),swiss=(47.37,8.54),cuneiform=(31.32,45.64),adinkra=(6.7,-1.6),hieroglyphs=(29.87,31.22),constructivism=(55.75,37.6),type=(36.64,127.49),maya=(17,-89.6))
 for k,(la,lo) in PINS.items(): R.point('Pin_'+k,hs.gl.matrix_world@hs.sph(la,lo,hs.R+(.13 if k=='bauhaus' else .07)),0)
 a_=math.radians(27); R.point('Study',(hs.ax-hs.AR*math.cos(a_),hs.ay+hs.AR*math.sin(a_),0),-a_)
-R.point('Spawn',(19.7,6.2,0),math.pi); R.point('Welcome',(17.3,5.45,1.5),math.atan2(6.2-5.45,19.7-17.3)); R.point('GlobeCentre',(hs.gx,hs.gy,hs.gz),0); R.point('Return',(12.75,7.0,0),math.pi+.25); b_=math.radians(-49); R.point('Cloth',(hs.ax-hs.AR*math.cos(b_),hs.ay+hs.AR*math.sin(b_),0),-b_); R.point('Compare',(11.75,5.95,0),0)
+R.point('Spawn',(19.7,6.2,0),math.pi); R.point('Welcome',(17.62,7.55,1.5),math.atan2(6.2-7.55,19.7-17.62)); R.point('GlobeCentre',(hs.gx,hs.gy,hs.gz),0); R.point('Return',(12.75,7.0,0),math.pi+.25); b_=math.radians(-49); R.point('Cloth',(hs.ax-hs.AR*math.cos(b_),hs.ay+hs.AR*math.sin(b_),0),-b_); R.point('Compare',(11.75,5.95,0),0)
 floor=[dict(min=u3((.45,.45,0)),max=u3((20.6,11.6,0)))]; block=[dict(pos=u3((*hs.pos(i)[:2],0)),r=.62) for i in range(6)]+[dict(pos=u3((hs.gx,hs.gy,0)),r=.72),*[dict(pos=u3((hs.ax-hs.AR*math.cos(q_),hs.ay+hs.AR*math.sin(q_),0)),r=.4) for q_ in(a_,b_)]]
 boxes0=[dict(min=u3((9.35,3.2,0)),max=u3((10.15,8.8,3)))]; part=[o for o in S.objects if o.name.startswith(('Movable_Wall_Panels','Reception_Counter_Base'))]; boxes=boxes0
 for o in part: c=[o.matrix_world@Vector(v) for v in o.bound_box]; boxes.append(dict(min=u3([min(v[i] for v in c)-.35 for i in range(3)]),max=u3([max(v[i] for v in c)+.35 for i in range(3)])))
-R.save(extra={'globe':dict(coat=.6)},floor=floor,block=block,blockBoxes=boxes,exposure=2**.35,ambient=1.0)
+R.save(extra={'globe':dict(coat=.6),**{'title%d'%i:dict(color=[round(int(c[k:k+2],16)/255*1.25,4) for k in(0,2,4)]) for i,c in enumerate(CANDY)}},floor=floor,block=block,blockBoxes=boxes,exposure=2**.35,ambient=1.0)
