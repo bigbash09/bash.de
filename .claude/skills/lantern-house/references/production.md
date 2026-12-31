@@ -24,11 +24,11 @@
     first attached image") plus only the sheets of the characters in that shot.
     The set, props and light stayed consistent across all 7 panels first time.
     `nano_banana_2` runs as nano_banana_flash at 1k (768x1376), 1.5 credits each.
-- **Animating an episode (lesson from episode 1):** never animate each panel on its
-  own (that gives a slideshow of hard cuts). Make one MAGI-2 clip per link, panel N
-  as `start_image` and panel N+1 as `end_image`, describing the action in between
-  and the camera move; the clips then join seamlessly. MAGI-2 minimum is 4 s
-  (about 10 credits), so 7 panels make a ~25 s story: plan the Standard tier.
+- **Animating an episode:** never animate each panel on its own, and don't just link panels
+  either: episodes 2 and 3 did that and still had visible jump cuts. Use the
+  `seamless-transitions` skill: plan a hand-over for every pair of scenes, make one MAGI-2
+  clip per join (picture N as `start_image`, picture N+1 as `end_image`), trim the frozen
+  tails, and join with its scripts. MAGI-2 minimum is 4 s (about 10 credits).
   No speech bubbles in the video. Epidemic Sound downloads need the host
   `pdn.epidemicsound.com` allowed in the environment.
 - **Gemini TTS** (`gemini-2.5-flash-preview-tts`, free tier, network secret on
