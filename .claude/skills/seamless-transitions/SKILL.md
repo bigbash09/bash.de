@@ -83,7 +83,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/join.py plan.json picture.mp4 --plan-only   
 python3 ${CLAUDE_SKILL_DIR}/scripts/join.py plan.json picture.mp4               # about 0.1 s per frame on 4 cores
 ```
 
-- It drops the frozen tails, retimes to 30 fps, and morphs 10 frames across each join by following the motion.
+- It drops the frozen tails, retimes to 30 fps, and morphs `overlap` frames across each join by following the motion.
 - `"ease": true` when the camera changes direction at the join to the next clip (forward, then back). It
   slows both sides so it feels like a breath, not a bounce. Leave it out when the direction is the same.
 - `"speed": 0.6` slows a calm clip down. This saves credits on long, quiet shots; don't use it on fast action.
@@ -95,10 +95,13 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/join.py plan.json picture.mp4               
 1. Run `check.py` on the finished picture track: it should list no sudden jumps.
 2. For every join, look at frames from about 6 before to 6 after, side by side. Look for doubled edges,
    a colour shift, or an object that moves sideways.
-3. Fix a bad join by changing `overlap` (4 to 6 for busy motion, 12 to 16 for slow) or adding `ease`.
+3. Fix a bad join by changing `overlap` on the first of the two clips, or adding `ease`. Use 3 for legs,
+   hands, faces and anything else with thin moving parts (10 gave a spider ghost legs, 3 was clean),
+   5 for one big object, 10 for scenery and camera moves. A person at a join always gets 3.
    Regenerate a clip only if the clip itself is wrong.
 
 ## 7. Sound carries it too
 
 Start the next scene's sound 0.5 to 1 second before its picture and let the last one fade under it.
-Text on screen fades in and out; two texts never overlap.
+Text on screen fades in and out; two texts never overlap,
+and a title leaves before an object floats behind it.

@@ -2,7 +2,7 @@
 
 Explainer in the what-if 3D style, not a family episode: no characters, no people. Verse: Al-'Ankabut
 29:41, in full. Storyboard approved, animated with MAGI-2 as one unbroken shot (see the
-`seamless-transitions` skill). About 87 s, 1080 x 1920, 30 fps.
+`seamless-transitions` skill). 87 s, 1080 x 1920, 30 fps.
 
 ## Lesson
 Everything people lean on instead of Allah is a spider's house: lovely to look at, no shelter at all.
