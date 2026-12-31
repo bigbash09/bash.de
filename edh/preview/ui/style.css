@@ -1,0 +1,6 @@
+@font-face{font-family:J;src:url(../fonts/Jost-Regular.ttf);font-weight:400}@font-face{font-family:J;src:url(../fonts/Jost-Medium.ttf);font-weight:500}@font-face{font-family:J;src:url(../fonts/Jost-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}body{font-family:J;color:#1b1a17;background:#fbf1dc}
+.p{position:relative;padding:76px 84px;width:100vw;height:100vh;display:flex;flex-direction:column}
+h1{font-weight:700;font-size:92px;line-height:.98;letter-spacing:-.02em}svg{align-self:flex-start}p{font-size:41px;font-weight:500;line-height:1.32;max-width:25em}
+.b{display:inline-block;background:#1b1a17;color:#f7f3ea;font-weight:500;font-size:38px;padding:24px 46px;border-radius:14px}.b.s{background:none;color:#1b1a17;box-shadow:inset 0 0 0 4px #1b1a17}
+.row{display:flex;gap:26px;align-items:center;margin-top:auto}

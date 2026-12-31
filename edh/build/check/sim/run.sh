@@ -1,0 +1,3 @@
+# play some rooms at the same time.   bash run.sh "village hands" "village badly" ...
+J=("$@"); . ${EDH_WORK:?set EDH_WORK to the folder that holds env.sh}/env.sh; D=$S/u/ed/opt/unity/Editor/Data; export LENGTHS=$S/u/lengths.json
+for j in "${J[@]}"; do set -- $j; ( { echo "=== $j"; timeout ${T:-100} $D/NetCoreRuntime/dotnet $S/u/sim/sim.dll $S/u/simA $1 $2 2>&1 || true; } > "$S/u/sim/$1_$2.txt" ) & done; wait; for j in "${J[@]}"; do set -- $j; if [ -n "$FULL" ]; then cat $S/u/sim/$1_$2.txt; else grep "===\|FAIL\|!!\|PASSED\|xception" $S/u/sim/$1_$2.txt | cut -c1-330 | head -${N:-14}; tail -1 $S/u/sim/$1_$2.txt | cut -c1-200; fi; done
